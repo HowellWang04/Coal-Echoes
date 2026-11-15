@@ -2,7 +2,15 @@
 
 English | [中文](README.zh-CN.md)
 
-Coal Echoes (煤火回声) is a first-person narrative exploration game, made as a portfolio piece for a USC game design graduate application. With his grandfather's old diary and a group photo from the day his grandfather joined the plant, the protagonist returns to an abandoned coal washing plant in northwest China. In 1980, his grandfather and a coworker agreed that on a night they were both off, they would ride an empty coal bucket back up the ropeway and watch the plant's lights from the ridge. A daughter's first birthday, a flood that washed out a tower, shifts that never lined up: "next time" kept slipping until the plant closed in 1988. Following the diary, taking photos and keeping a scrapbook, the protagonist finds the route the coworker drew on the back of an old work ticket, gets the ropeway moving again after decades, rides a bucket up the mountain, and on the moonlit ridge photographs the plant under the stars, placing the photo in the same scrapbook as his grandfather's old group photo.
+Coal Echoes is a narrative exploration game played in first person. Carrying their late grandfather’s diary and an old group photo, the protagonist returns to an abandoned coal washing plant in northwest China.
+
+The protagonist photographs traces of the past, keeps a scrapbook, and rides the old coal ropeway up to the ridge where the grandfather and his coworker had planned to watch the plant’s lights, a trip they never made.
+
+The ending does not bring the lights back. The plant has gone quiet, and the mountain has taken it in under the moon and the wind. That peace does not erase the people who left. They were here. The protagonist sees what remains, remembers it, and carries it home for the next generation.
+
+Coal Echoes is a quiet remembrance of the ordinary people who spent decades working at plants like this one. My grandfather was one of them.
+
+Keywords: Narrative Exploration · Photography · Scrapbook · Grandfather's Diary · Coal Industry · Industrial Heritage · Northwest China · Family Memory
 
 ## Opening the project
 
@@ -45,6 +53,6 @@ Open with Unity 6000.4.6f1. The main scene, and the only scene in the build list
 - [Art resource list](Docs/art-resources.md): art assets needed for each level and what they are for
 - [Sound effects](Docs/sound-effects.md): sound effects and ambience for each level
 - Level specs: [opening and level one](Docs/Specs/Levels/opening-level-one-spec.md), [level two](Docs/Specs/Levels/level-two-spec.md), [level three](Docs/Specs/Levels/level-three-spec.md), [level four](Docs/Specs/Levels/level-four-spec.md)
-- System specs: [echo system](Docs/Specs/Systems/echo-system-spec.md), [echo targeting](Docs/Specs/Systems/echo-targeting-spec.md), [moonlight](Docs/Specs/Systems/moonlight-spec.md)
+- System specs: [echo system](Docs/Specs/Systems/echo-system-spec.md), [echo targeting](Docs/Specs/Systems/echo-targeting-spec.md), [moonlight](Docs/Specs/Systems/moonlight-spec.md), [UI sound](Docs/Specs/Systems/ui-sound-spec.md)
 - [Grandpa's diary](Docs/json-grandpa-diary.md): the diary text, source of the diary JSON
 - [Tech stack](Docs/tech-stack.en.md)
