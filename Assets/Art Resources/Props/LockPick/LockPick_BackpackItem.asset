@@ -18,6 +18,8 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d610332aa27c96349a5d0e13cd2f1dcd, type: 3}
   inspectPrefab: {fileID: 3931998125616948927, guid: fac5b691e47706049832bbbab478cc8c,
     type: 3}
-  inspectDistance: 0.25
+  inspectDistance: 0.2
+  inspectMinDistance: 0.06
+  inspectMaxDistance: 0.3
   inspectScale: 1
-  inspectRotationOffset: {x: 0, y: 0, z: 0}
+  inspectRotationOffset: {x: 90, y: 0, z: 0}

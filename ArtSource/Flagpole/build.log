@@ -1,0 +1,33 @@
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:86: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:410: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  rope_mat = bpy.data.materials.new('Flagpole_Rope'); rope_mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:529: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  sand_mat = bpy.data.materials.new('SandDune'); sand_mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:611: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  final.use_nodes = True
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\Flagpole\\Exports\\Flagpole.fbx'
+export finished in 0.0244 sec.
+ASSET_SAVED {"assets": [{"name": "Flagpole_Plinth", "min_xyz_m": [-1.15, -1.15, -0.07], "max_xyz_m": [1.15, 1.15, 0.58], "triangles": 224, "zero_area_faces": 0, "uv_layers": ["UVMap"], "materials": ["Flagpole_Concrete"]}, {"name": "Flagpole_Pole", "min_xyz_m": [-0.15, -0.15, 0.58], "max_xyz_m": [0.15, 0.15, 10.011], "triangles": 3072, "zero_area_faces": 0, "uv_layers": ["UVMap"], "materials": ["Flagpole_PaintedSteel"]}, {"name": "Flagpole_Rope", "min_xyz_m": [-0.2506, -0.0896, 0.7545], "max_xyz_m": [-0.0446, 0.1034, 9.7764], "triangles": 3148, "zero_area_faces": 0, "uv_layers": ["UVMap"], "materials": ["Flagpole_Rope"]}, {"name": "Flagpole_Sand", "min_xyz_m": [-2.1, -2.4, -0.0162], "max_xyz_m": [2.16, 1.44, 0.294], "triangles": 5250, "zero_area_faces": 0, "uv_layers": ["UVMap"], "materials": ["SandDune"]}], "layout": {"top_of_finial_m": 10.011, "plinth_top_m": 0.58, "step_top_m": 0.18, "step_width_m": 2.3, "tier_width_m": 1.4, "tube_diameters_mm": [114.0, 89.0, 60.0], "section_tops_m": [4.2, 7.6, 9.86], "pulley_z_m": 9.74, "cleats_z_m": [1.56, 1.26], "broken_halyard_end_z_m": 6.119999885559082}, "blender_version": "5.2.3 LTS", "method": "Independent background Blender process, procedural paint and concrete baked in Cycles", "unity_verified": false}
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:678: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  floor_mat = bpy.data.materials.new('Studio_Ground'); floor_mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Scripts\build_flagpole.py:685: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('OvercastSky'); world.use_nodes = True; scene.world = world
+00:17.953  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Previews\Flagpole_Overall.png'
+00:20.984  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Previews\Flagpole_Base.png'
+00:22.906  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Previews\Flagpole_Top.png'
+00:25.343  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Flagpole\Previews\Flagpole_Cleats.png'
+Info: Saved as "Flagpole.blend"
+BUILD_COMPLETE
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

@@ -13,7 +13,7 @@
 - `people-prompt.md`：给外部生图工具加人物的 prompt、上传哪张图和挑图要点。
 - `Generated/`：人物生成结果，生成图都是 1672 × 941。`group-photo-v2.png` 是定稿（十二人两排，人比透视正确的大小大约 1.6 倍），`group-photo-v2-composite.png` 是它贴回原渲染后的 3840 彩色成图，也是做旧的输入。其余是没选的：`group-photo-v1*` 用的是门卫室墙面修好前的背景，`group-photo-v2-2.png` 只有十人，`group-photo-v2-3.png` 未选，`group-photo-mcp-test.png` 是换漆前的测试图。
 - `Scripts/composite_people.py`：把生成图里的人物贴回原渲染。SIFT 加单应变换对齐到 `Background/gate_d16_y5_f42.png`，用人群以外的地面算一张平滑增益图把生成图校到原渲染的明暗，再按差异取人物：每一列从人群最高的差异点填到最低点，人与人之间露出的是对齐好的生成背景；脚下比原渲染暗的地面当作阴影一起贴。1920 尺度第 470 行以上一律用原渲染，横幅不会被改。
-- `Scripts/make_group_photo.py`：把彩色成图做成旧照，先取画面中间 80%（等于同一站位换成竖直视野约 34 度的标准镜头，两根门柱都在，门卫室只剩右边一条），再做全色黑白片、暖调褪色、颗粒、暗角、灰尘划痕、手写日期 1980.10.3、白边泛黄、折痕；输出不透明的 1920 × 1080。`Scripts/make_placeholder.py` 是旧占位图的生成脚本。
+- `Scripts/make_group_photo.py`：把彩色成图做成旧照，先取画面中间 80%（等于同一站位换成竖直视野约 34 度的标准镜头，两根门柱都在，门卫室只剩右边一条），再做全色黑白片、暖调褪色、颗粒、暗角、灰尘划痕、手写日期 1980.10.3、边缘泛黄、折痕；不带相纸白边，照片铺满不透明的 1920 × 1080。`Scripts/make_placeholder.py` 是旧占位图的生成脚本。
 - `Scripts/make_retake_circle.py`：泛光圆圈的贴图，参数给 `Assets/Art Resources/Props/GroupPhoto/RetakeCircle.png`，同时写出旁边的自发光贴图 `RetakeCircle_Emissive.png`。
 - `Previews/`：机位和横幅字体的对比图、无人背景的做旧试样。`GateRender_Base.png` 是旧占位图用的现状渲染。
 
@@ -29,5 +29,5 @@
 - 生图对人物大小和人数不可靠，每次多出几张再挑，挑图看 `people-prompt.md` 末尾。
 - 合照保持 16:9，贴图开 Read/Write；已拿过合照的存档里相册存的是当时的图，换图后要清存档才会换。
 - 重拍机位要重新校时，在 Scene 视图对好画面后选中 `Group Photo Retake View` 执行 GameObject > Align With View，再把泛光圆圈挪到它正下方（贴花比地面高 0.4 米）；圆圈不会自动跟着走。重渲合照背景不会改重拍机位。
-- 相册缩略图不带透明通道，旧照不能做异形花边。
+- 相册缩略图不带透明通道，旧照不能做异形花边；合照不加相纸白边，相册和手账里只显示照片本身，相框由 UI 统一加。
 - HDRP 贴花的自发光只取贴图颜色、不看透明度，`RetakeCircle.mat` 的 Emissive Map 要用颜色已乘透明度的 `RetakeCircle_Emissive.png`；换成 `RetakeCircle.png` 会让整个投影方块发出淡橙色的光。

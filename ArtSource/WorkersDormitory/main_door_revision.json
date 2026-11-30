@@ -1,0 +1,139 @@
+{
+  "unchanged_source_meshes": 142,
+  "split_meshes": [
+    "MainEntranceLeaves__FrameGreen",
+    "MainEntrancePanels__FrameGreen",
+    "MainEntranceGlass__Glass2",
+    "MainEntranceMullions__FrameGreen",
+    "MainEntranceHandles__FrameGrey"
+  ],
+  "hinges": {
+    "MainDoorLeft_Hinge": [
+      [
+        -1.399999976158142,
+        -4.887499809265137,
+        0.47999998927116394
+      ],
+      80.0
+    ],
+    "MainDoorRight_Hinge": [
+      [
+        1.399999976158142,
+        -4.887499809265137,
+        0.47999998927116394
+      ],
+      -80.0
+    ]
+  },
+  "exported_groups": {
+    "Dorm_FrameBrown": [
+      14952,
+      [
+        "Dorm_FrameBrown"
+      ]
+    ],
+    "Dorm_Glass0": [
+      406,
+      [
+        "Dorm_Glass0"
+      ]
+    ],
+    "Dorm_Glass1": [
+      486,
+      [
+        "Dorm_Glass1"
+      ]
+    ],
+    "Dorm_Glass2": [
+      641,
+      [
+        "Dorm_Glass2"
+      ]
+    ],
+    "Dorm_Glass3": [
+      513,
+      [
+        "Dorm_Glass3"
+      ]
+    ],
+    "Dorm_Concrete": [
+      15716,
+      [
+        "Dorm_Concrete"
+      ]
+    ],
+    "Dorm_Interior": [
+      1742,
+      [
+        "Dorm_Interior"
+      ]
+    ],
+    "Dorm_FrameGrey": [
+      9520,
+      [
+        "Dorm_FrameGrey"
+      ]
+    ],
+    "Dorm_Glass4": [
+      594,
+      [
+        "Dorm_Glass4"
+      ]
+    ],
+    "Dorm_Glass5": [
+      401,
+      [
+        "Dorm_Glass5"
+      ]
+    ],
+    "Dorm_FrameGreen": [
+      9520,
+      [
+        "Dorm_FrameGreen"
+      ]
+    ],
+    "Dorm_BuffBrick": [
+      916,
+      [
+        "Dorm_BuffBrick"
+      ]
+    ],
+    "Dorm_Roof": [
+      8,
+      [
+        "Dorm_Roof"
+      ]
+    ],
+    "Dorm_SillRunoff.002": [
+      136,
+      [
+        "Dorm_SillRunoff.002"
+      ]
+    ],
+    "Dorm_RearDoorLeaf": [
+      984,
+      [
+        "Dorm_FrameGreen",
+        "Dorm_Glass2",
+        "Dorm_FrameBrown",
+        "Dorm_FrameGrey"
+      ]
+    ],
+    "Dorm_MainDoorLeftLeaf": [
+      736,
+      [
+        "Dorm_FrameGreen",
+        "Dorm_Glass2",
+        "Dorm_FrameGrey"
+      ]
+    ],
+    "Dorm_MainDoorRightLeaf": [
+      736,
+      [
+        "Dorm_FrameGreen",
+        "Dorm_Glass2",
+        "Dorm_FrameGrey"
+      ]
+    ]
+  }
+}

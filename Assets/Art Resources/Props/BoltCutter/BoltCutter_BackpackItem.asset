@@ -19,5 +19,8 @@ MonoBehaviour:
   inspectPrefab: {fileID: 7683825441834231665, guid: 9a59f0a3cb10506438ae952b249d899b,
     type: 3}
   inspectDistance: 1
+  inspectMinDistance: 0.45
+  inspectMaxDistance: 1.5
   inspectScale: 1
   inspectRotationOffset: {x: 0, y: 0, z: 0}
+  material: 1

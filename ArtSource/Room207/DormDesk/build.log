@@ -1,0 +1,30 @@
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Scripts\build_dorm_desk.py:68: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Scripts\build_dorm_desk.py:359: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  final.use_nodes = True
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+Info: Baking map saved to internal image, save it externally or pack it
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\Room207\\DormDesk\\Exports\\DormDesk.fbx'
+export finished in 0.0192 sec.
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\Room207\\DormDesk\\Exports\\DormDeskDrawer.fbx'
+export finished in 0.0077 sec.
+ASSET_SAVED {"assets": [{"name": "DormDesk", "min_xyz_m": [-0.55, -0.2975, 0.0], "max_xyz_m": [0.55, 0.275, 0.78], "triangles": 2660, "zero_area_faces": 0, "uv_layers": ["UVMap"]}, {"name": "DormDeskDrawer", "min_xyz_m": [-0.4945, -0.2975, 0.639], "max_xyz_m": [-0.018, 0.1895, 0.732], "triangles": 1028, "zero_area_faces": 0, "uv_layers": ["UVMap"]}], "layout": {"desk_size_m": [1.1, 0.55, 0.78], "drawer_opening_centre_x": -0.25625, "drawer_inner_floor_z": 0.645, "drawer_inner_y_from_front_face": [0.02, 0.448], "drawer_inner_width": 0.4505, "front_face_y": -0.2705}, "blender_version": "5.2.3 LTS", "method": "Independent background Blender process, procedural paint baked in Cycles", "unity_verified": false}
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Scripts\build_dorm_desk.py:413: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  floor_mat = bpy.data.materials.new('Studio_Concrete'); floor_mat.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Scripts\build_dorm_desk.py:419: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('SoftStudio'); world.use_nodes = True; scene.world = world
+01:23.734  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Previews\DormDesk_Overall.png'
+01:27.640  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Room207\DormDesk\Previews\DormDesk_Drawer.png'
+Info: Saved as "DormDesk.blend"
+BUILD_COMPLETE
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

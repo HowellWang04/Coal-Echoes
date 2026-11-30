@@ -1,0 +1,33 @@
+﻿blender.exe : D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Props\OilCan\Scripts\build_oilcan.
+py:67: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+At line:1 char:397
++ ... ps\OilCan"; & 'D:\Application\Steam\steamapps\common\Blender\blender. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Development\... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=bpy.data.materials.new(name); m.use_nodes=True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Props\OilCan\Scripts\build_oilcan.py:272: Deprec
+ationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=bpy.data.worlds.new('SoftStudio');world.use_nodes=True;scene.world=world
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\Props\\OilCan\\Exports\\OilCan.fbx'
+export finished in 0.0303 sec.
+INFO Draco is available, use library at D:\Application\Steam\steamapps\common\Blender\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Application\Steam\steamapps\common\Blender\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+23:35:11 | INFO: Starting glTF 2.0 export
+23:35:11 | INFO: Extracting primitive: OilCan_Mesh
+23:35:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:35:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:35:11 | INFO: Primitives created: 2
+23:35:11 | INFO: Finished glTF 2.0 export in 0.18478608131408691 s
+
+Info: Saved as "OilCan.blend"
+ASSET_SAVED {"asset": "OilCan", "blender_version": "5.2.3 LTS", "dimensions_xyz_m": [0.22322455048561096, 0.11760000139474869, 0.20377090573310852], "min_xyz_m": [-0.07036396861076355, -0.058800000697374344, 0.0], "triangles": 7004, "nonmanifold_edges": 0, "zero_area_faces": 0, "materials": ["OilCan_RedPaint", "OilCan_Brass"], "unity_verified": false, "method": "Independent background Blender process"}
+00:04.984  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Props\OilCan\Previews\OilCan_Overall.png'
+00:07.984  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Props\OilCan\Previews\OilCan_DentSide.png'
+00:09.250  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Props\OilCan\Previews\OilCan_Icon.png'
+BUILD_COMPLETE
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

@@ -16,9 +16,11 @@
 
 `CoalQualityTechnician_Faded.mat` 与 `CoalQualityTechnician_Faded_Decal.prefab` 是女化验员对应的颜色贴花材质和投影预制体。
 
+`CoalWashWorker_Poster.png`、`CoalQualityTechnician_Poster.png` 和同名材质是把这两个人物合成进旧宣传画的版本，由 `ArtSource/WallPosters/make_wall_posters.py` 生成，场景里用的是这一版。
+
 ## 与其他部分的关系
 
-预制体通过材质引用贴图，接收墙面的凹凸和粗糙度保留。主场景 `In-Scene Objects/工厂围墙/Gate Wall Murals` 下各放了一个实例，都在从厂外看大门左边的围墙上、贴在朝厂外的一面，高度一致。男检修工在再往左一个柱子外侧那段长墙上，靠近柱子；女化验员在这根柱子和大门门柱之间的短墙上，稍偏门柱一侧，不居中。Decal Projector 尺寸在场景里改过。
+预制体通过材质引用贴图，接收墙面的凹凸和粗糙度保留。主场景 `In-Scene Objects/工厂围墙/Gate Wall Murals` 下各放了一个实例，换成海报材质后并排贴在从厂外看大门左边、柱子和门柱之间的短墙上，左边检修工，右边化验员，高度和角度略有出入。尺寸、透明度和材质都是场景里的覆盖，见 `ArtSource/WallPosters/`。
 
 ## 注意
 

@@ -2,6 +2,9 @@
 by an HDRP decal in front of the factory gate. Alpha carries the shape; colour is a pale gold close
 to the echo viewfinder's yellow. The ring sits at 0.43 of the texture width, so a 2.8 m projector
 draws it about 1.2 m out from the centre, matching the echo's stand radius.
+HDRP decals take emission from the map's colour and ignore its alpha, so the emissive map is a second
+file, <output>_Emissive.png, with the colour already multiplied by alpha; the full colour of the first
+file would light the whole projector square.
 Usage: python make_retake_circle.py <output.png>
 """
 import sys
@@ -22,3 +25,7 @@ rgb = rgb * (1 - .25 * core[..., None]) + .25 * core[..., None]   # the thin cor
 img = np.dstack([rgb, alpha])
 Image.fromarray((img * 255).astype(np.uint8), 'RGBA').save(sys.argv[1])
 print('saved', sys.argv[1])
+
+emissive_path = sys.argv[1][:-len('.png')] + '_Emissive.png'
+Image.fromarray((rgb * alpha[..., None] * 255).astype(np.uint8), 'RGB').save(emissive_path)
+print('saved', emissive_path)

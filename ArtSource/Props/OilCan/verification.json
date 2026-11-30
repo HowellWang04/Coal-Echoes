@@ -1,0 +1,23 @@
+{
+  "asset": "OilCan",
+  "blender_version": "5.2.3 LTS",
+  "dimensions_xyz_m": [
+    0.22322455048561096,
+    0.11760000139474869,
+    0.20377090573310852
+  ],
+  "min_xyz_m": [
+    -0.07036396861076355,
+    -0.058800000697374344,
+    0.0
+  ],
+  "triangles": 7004,
+  "nonmanifold_edges": 0,
+  "zero_area_faces": 0,
+  "materials": [
+    "OilCan_RedPaint",
+    "OilCan_Brass"
+  ],
+  "unity_verified": false,
+  "method": "Independent background Blender process"
+}

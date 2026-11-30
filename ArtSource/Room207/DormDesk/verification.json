@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "name": "DormDesk",
+      "min_xyz_m": [
+        -0.55,
+        -0.2975,
+        0.0
+      ],
+      "max_xyz_m": [
+        0.55,
+        0.275,
+        0.78
+      ],
+      "triangles": 2660,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "DormDeskDrawer",
+      "min_xyz_m": [
+        -0.4945,
+        -0.2975,
+        0.639
+      ],
+      "max_xyz_m": [
+        -0.018,
+        0.1895,
+        0.732
+      ],
+      "triangles": 1028,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ]
+    }
+  ],
+  "layout": {
+    "desk_size_m": [
+      1.1,
+      0.55,
+      0.78
+    ],
+    "drawer_opening_centre_x": -0.25625,
+    "drawer_inner_floor_z": 0.645,
+    "drawer_inner_y_from_front_face": [
+      0.02,
+      0.448
+    ],
+    "drawer_inner_width": 0.4505,
+    "front_face_y": -0.2705
+  },
+  "blender_version": "5.2.3 LTS",
+  "method": "Independent background Blender process, procedural paint baked in Cycles",
+  "unity_verified": false
+}

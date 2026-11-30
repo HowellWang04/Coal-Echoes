@@ -1,11 +1,11 @@
 """Turn a colour image of the gate into the 1980 Group Photo print the player carries: a
-black-and-white silver print on panchromatic film, toned and faded by forty-six years, with a
-white border, the date written into the corner, and the wear of a photo kept in a drawer.
+black-and-white silver print on panchromatic film, toned and faded by forty-six years, with the
+date written into the corner and the wear of a photo kept in a drawer. The print is borderless,
+so the album and scrapbook show only the photograph.
 The render's 42-degree view is wider than the standard lens a group photo of the time was taken
 with, so the print shows only the middle of it, as a narrower lens from the same spot would.
-The album shows photos at 16:9 and stores them without alpha, so the whole print including its
-straight-cut border is an opaque 1920 x 1080; the image is scaled to the print width and trimmed
-top and bottom, more from the ground than the sky.
+The album shows photos at 16:9 and stores them without alpha, so the print is an opaque
+1920 x 1080 the same shape as the cropped render.
 Usage: python make_group_photo.py <colour.png> <output.png>
 """
 import os
@@ -15,12 +15,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.ndimage import gaussian_filter
 
 TOTAL = (1920, 1080)
-BORDER = 78                       # white margin around the image
 CROP = .8                         # share of the render the lens takes in, about 34 degrees vertical
 CROP_LEFT, CROP_TOP = .069, .116  # where that window starts: both gate pillars stay in
 src, out = sys.argv[1], sys.argv[2]
 rng = np.random.default_rng(19801003)
-inner_w, inner_h = TOTAL[0] - 2 * BORDER, TOTAL[1] - 2 * BORDER
+inner_w, inner_h = TOTAL
 
 # ---- the photograph ----
 img = Image.open(src).convert('RGB')
@@ -66,17 +65,15 @@ lum = .05 + lum * .9
 tone = np.dstack([lum * .99 + .01, lum * .93 + .025, lum * .80 + .05])
 photo = Image.fromarray((np.clip(tone, 0, 1) * 255).astype(np.uint8))
 
-# The date was written on the negative, so it prints white in the lower right corner.
+# The date was written on the negative, so it prints white in the lower right corner, kept clear
+# of the album frame, which covers about 48 px of the top and bottom edges and rounds the corners.
 draw = ImageDraw.Draw(photo)
 font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                           '../../../../Assets/Art Resources/UI/NewspaperMenu/Fonts/MaShanZheng-Regular.ttf'), 40)
-draw.text((w - 200, h - 70), '1980.10.3', font=font, fill=(232, 226, 210))
+draw.text((w - 230, h - 120), '1980.10.3', font=font, fill=(232, 226, 210))
 
 # ---- the print ----
-paper = np.ones((TOTAL[1], TOTAL[0], 3), np.float32) * np.array([240, 235, 221], np.float32) / 255
-canvas = Image.fromarray((paper * 255).astype(np.uint8))
-canvas.paste(photo, (BORDER, BORDER))
-p = np.asarray(canvas, np.float32) / 255
+p = np.asarray(photo, np.float32) / 255
 H, W = p.shape[:2]
 YY, XX = np.mgrid[0:H, 0:W]
 # Yellowing: blotchy, stronger toward the edges where hands held it.
@@ -86,14 +83,6 @@ edge = np.clip(1 - np.minimum.reduce([XX, YY, W - XX, H - YY]) / 160, 0, 1)
 yellow = .03 + .05 * blotch + .07 * edge
 p = p * (1 - yellow[..., None] * np.array([.0, .35, 1.0]))
 p *= 1 - .05 * edge[..., None]
-# Foxing spots on the white border.
-for _ in range(26):
-    cy, cx = rng.integers(0, H), rng.integers(0, W)
-    if BORDER < cx < W - BORDER and BORDER < cy < H - BORDER:
-        continue
-    s = rng.uniform(2, 7)
-    spot = np.exp(-((YY - cy) ** 2 + (XX - cx) ** 2) / (2 * s * s)) * rng.uniform(.08, .2)
-    p *= 1 - spot[..., None] * np.array([.2, .45, .8])
 # A soft crease across one corner, where it was once bent.
 dist = (XX * .62 + YY * .78 - 1700) / 2
 crease = np.exp(-dist ** 2) * .10 - np.exp(-(dist - 2) ** 2 / 4) * .05
