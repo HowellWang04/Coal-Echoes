@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class ScrapBookUIManager : MonoBehaviour
@@ -8,6 +9,13 @@ public class ScrapBookUIManager : MonoBehaviour
     [Header("Category Buttons")]
     [SerializeField] private Button photoCategoryBtn;
     [SerializeField] private Button decoCategoryBtn;
+
+    [Header("Deco Dropdown (opened by the deco category button)")]
+    [SerializeField] private GameObject decoDropdown;
+    [SerializeField] private Button allDecosBtn;
+    [SerializeField] private Button stickerDecosBtn;
+    [SerializeField] private Button stampDecosBtn;
+    [SerializeField] private Button textBoxDecosBtn;
 
     [Header("Element Scroll Content， which is also the topbar in the scrap book UI")]
     [SerializeField] private Transform elementContent;
@@ -33,6 +41,10 @@ public class ScrapBookUIManager : MonoBehaviour
 
     private enum Category { Photo, Decoration }
     private Category currentCategory = Category.Photo;
+    private DecoType? decoFilter; // null shows every deco preset
+
+    private TMP_Text decoCategoryLabel;
+    private string allDecosLabel; // the label set in the scene, shown while the filter is All
 
     private readonly List<GameObject> spawnedElements = new();
     private readonly Dictionary<string, Texture2D> thumbCache = new();
@@ -42,6 +54,12 @@ public class ScrapBookUIManager : MonoBehaviour
     private void Awake()
     {
         GameSaveManager.SavesCleared += HandleSavesCleared;
+
+        if (decoCategoryBtn != null)
+        {
+            decoCategoryLabel = decoCategoryBtn.GetComponentInChildren<TMP_Text>();
+            allDecosLabel = decoCategoryLabel.text;
+        }
     }
 
     private void OnDestroy()
@@ -64,7 +82,11 @@ public class ScrapBookUIManager : MonoBehaviour
             scrapBookCanvas.SetPhotoElementPrefab(photoElementPrefab);
 
         if (photoCategoryBtn != null) photoCategoryBtn.onClick.AddListener(() => SwitchCategory(Category.Photo));
-        if (decoCategoryBtn != null) decoCategoryBtn.onClick.AddListener(() => SwitchCategory(Category.Decoration));
+        if (decoCategoryBtn != null) decoCategoryBtn.onClick.AddListener(ToggleDecoDropdown);
+        if (allDecosBtn != null) allDecosBtn.onClick.AddListener(() => SelectDecoFilter(null, allDecosBtn));
+        if (stickerDecosBtn != null) stickerDecosBtn.onClick.AddListener(() => SelectDecoFilter(DecoType.Sticker, stickerDecosBtn));
+        if (stampDecosBtn != null) stampDecosBtn.onClick.AddListener(() => SelectDecoFilter(DecoType.Stamp, stampDecosBtn));
+        if (textBoxDecosBtn != null) textBoxDecosBtn.onClick.AddListener(() => SelectDecoFilter(DecoType.TextBox, textBoxDecosBtn));
         if (prevPageBtn != null) prevPageBtn.onClick.AddListener(() => TurnPage(-1));
         if (nextPageBtn != null) nextPageBtn.onClick.AddListener(() => TurnPage(1));
 
@@ -90,8 +112,13 @@ public class ScrapBookUIManager : MonoBehaviour
     {
         if (photoCategoryBtn != null) photoCategoryBtn.onClick.RemoveAllListeners();
         if (decoCategoryBtn != null) decoCategoryBtn.onClick.RemoveAllListeners();
+        if (allDecosBtn != null) allDecosBtn.onClick.RemoveAllListeners();
+        if (stickerDecosBtn != null) stickerDecosBtn.onClick.RemoveAllListeners();
+        if (stampDecosBtn != null) stampDecosBtn.onClick.RemoveAllListeners();
+        if (textBoxDecosBtn != null) textBoxDecosBtn.onClick.RemoveAllListeners();
         if (prevPageBtn != null) prevPageBtn.onClick.RemoveAllListeners();
         if (nextPageBtn != null) nextPageBtn.onClick.RemoveAllListeners();
+        if (decoDropdown != null) decoDropdown.SetActive(false);
 
         if (ScrapBookDataManager.Instance != null)
         {
@@ -114,12 +141,16 @@ public class ScrapBookUIManager : MonoBehaviour
         }
     }
 
-    private void TurnPage(int delta)
+    public void TurnPage(int delta)
     {
         if (scrapBookCanvas == null) return;
 
-        scrapBookCanvas.ShowPage(Mathf.Clamp(scrapBookCanvas.CurrentPage + delta, 0, pageCount - 1));
+        int target = Mathf.Clamp(scrapBookCanvas.CurrentPage + delta, 0, pageCount - 1);
+        if (target == scrapBookCanvas.CurrentPage) return;
+
+        scrapBookCanvas.ShowPage(target);
         RefreshPageUI();
+        UISoundPlayer.Play(UISound.PaperTurn);
     }
 
     private void RefreshPageUI()
@@ -127,7 +158,7 @@ public class ScrapBookUIManager : MonoBehaviour
         if (scrapBookCanvas == null) return;
 
         int page = scrapBookCanvas.CurrentPage;
-        if (pageText != null) pageText.text = $"{page + 1} / {pageCount}";
+        if (pageText != null) pageText.text = $"{page + 1} of {pageCount}"; // the handwriting font's 1 looks like a slash
         if (prevPageBtn != null) prevPageBtn.interactable = page > 0;
         if (nextPageBtn != null) nextPageBtn.interactable = page < pageCount - 1;
     }
@@ -147,6 +178,37 @@ public class ScrapBookUIManager : MonoBehaviour
         RefreshCurrentCategory();
     }
 
+    private void ToggleDecoDropdown()
+    {
+        if (decoDropdown != null) decoDropdown.SetActive(!decoDropdown.activeSelf);
+    }
+
+    // The deco button label names the chosen type, or goes back to the scene label for All.
+    private void SelectDecoFilter(DecoType? filter, Button option)
+    {
+        decoFilter = filter;
+        if (decoCategoryLabel != null)
+            decoCategoryLabel.text = filter.HasValue ? option.GetComponentInChildren<TMP_Text>().text : allDecosLabel;
+        decoDropdown.SetActive(false);
+
+        currentCategory = Category.Decoration;
+        RefreshCurrentCategory();
+    }
+
+    private void Update()
+    {
+        // Click anywhere else to close the dropdown. The deco button is left to its own toggle.
+        if (decoDropdown == null || !decoDropdown.activeSelf) return;
+
+        var mouse = Mouse.current;
+        if (mouse == null || !(mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)) return;
+
+        Vector2 point = mouse.position.ReadValue();
+        if (!RectTransformUtility.RectangleContainsScreenPoint((RectTransform)decoDropdown.transform, point)
+            && !RectTransformUtility.RectangleContainsScreenPoint((RectTransform)decoCategoryBtn.transform, point))
+            decoDropdown.SetActive(false);
+    }
+
     private void RefreshCurrentCategory()
     {
         ClearSpawned();
@@ -161,6 +223,9 @@ public class ScrapBookUIManager : MonoBehaviour
     {
         if (ScrapBookDataManager.Instance == null) return;
 
+        Vector2 elementSize = GetAlbumPhotoElementSize();
+        SetElementCellSize(elementSize);
+
         var photos = ScrapBookDataManager.Instance.Photos;
         for (int i = 0; i < photos.Count; i++)
         {
@@ -173,13 +238,8 @@ public class ScrapBookUIManager : MonoBehaviour
             GameObject go = Instantiate(photoElementPrefab, elementContent);
             go.name = fileName;
 
-            Vector2 elementSize = GetAlbumPhotoElementSize();
             ScrapBookPhotoVisual.Configure(go, thumb, elementSize);
-
-            var le = go.GetComponent<LayoutElement>();
-            if (le == null) le = go.AddComponent<LayoutElement>();
-            le.preferredWidth = elementSize.x;
-            le.preferredHeight = elementSize.y;
+            go.GetComponent<PhotoThumbItem>().MatchFrameTo(fileName);
 
             if (EchoPhotoStorage.Load(fileName).Count > 0)
                 go.GetComponent<EchoPhotoMark>().Show();
@@ -189,6 +249,12 @@ public class ScrapBookUIManager : MonoBehaviour
 
             spawnedElements.Add(go);
         }
+    }
+
+    // The top bar wraps its elements into rows of equal cells and scrolls them vertically.
+    private void SetElementCellSize(Vector2 size)
+    {
+        elementContent.GetComponent<GridLayoutGroup>().cellSize = size;
     }
 
     private Vector2 GetAlbumPhotoElementSize()
@@ -202,20 +268,18 @@ public class ScrapBookUIManager : MonoBehaviour
     {
         if (decoPresets == null) return;
 
+        SetElementCellSize(new Vector2(80, 80));
+
         foreach (var preset in decoPresets)
         {
             Debug.Log($"[ScrapBook] preset: {preset?.presetName}, icon: {preset?.icon}, type: {preset?.decoType}");
             if (preset == null || preset.icon == null) continue;
+            if (decoFilter.HasValue && preset.decoType != decoFilter.Value) continue;
 
             GameObject go = new GameObject(preset.presetName);
             go.transform.SetParent(elementContent, false);
 
-            var rt = go.AddComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(80, 80);
-
-            var le = go.AddComponent<LayoutElement>();
-            le.preferredWidth = 80;
-            le.preferredHeight = 80;
+            go.AddComponent<RectTransform>();
 
             var image = go.AddComponent<Image>();
             image.sprite = preset.icon;
@@ -279,9 +343,10 @@ public class ScrapBookUIManager : MonoBehaviour
 
         RenderTexture.active = rt;
 
-        Texture2D dst = new Texture2D(tw, th, TextureFormat.RGB24, false);
+        // The thumbnail is drawn smaller than it is stored, so it carries mipmaps to keep its edges clean.
+        Texture2D dst = new Texture2D(tw, th, TextureFormat.RGB24, true) { filterMode = FilterMode.Trilinear };
         dst.ReadPixels(new Rect(0, 0, tw, th), 0, 0, false);
-        dst.Apply(false);
+        dst.Apply(true);
 
         RenderTexture.active = prev;
         RenderTexture.ReleaseTemporary(rt);

@@ -28,6 +28,7 @@ public sealed class UIButtonTweenFeedback : MonoBehaviour,
     private bool isFocused;
     private bool isTabActive;
     private bool useSidebarSettings;
+    private bool playsOwnSound;
 
     private void Awake()
     {
@@ -43,6 +44,11 @@ public sealed class UIButtonTweenFeedback : MonoBehaviour,
     public void UseSidebarSettings()
     {
         useSidebarSettings = true;
+    }
+
+    public void UseOwnSound()
+    {
+        playsOwnSound = true;
     }
 
     public void SetTabActive(bool active)
@@ -86,7 +92,10 @@ public sealed class UIButtonTweenFeedback : MonoBehaviour,
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (button == null || !button.IsInteractable()) return;
+        if (button == null) return;
+
+        PlayClickSound(eventData);
+        if (!button.IsInteractable()) return;
 
         isPressed = true;
         AnimateToCurrentState();
@@ -109,6 +118,15 @@ public sealed class UIButtonTweenFeedback : MonoBehaviour,
         isFocused = false;
         isPressed = false;
         AnimateToCurrentState();
+    }
+
+    // Sidebar tabs turn paper when they open, so only a locked one sounds here.
+    private void PlayClickSound(PointerEventData eventData)
+    {
+        if (playsOwnSound || eventData.button != PointerEventData.InputButton.Left) return;
+
+        if (!button.IsInteractable()) UISoundPlayer.Play(UISound.Press);
+        else if (!useSidebarSettings) UISoundPlayer.Play(UISound.PencilStroke);
     }
 
     private void AnimateToCurrentState()

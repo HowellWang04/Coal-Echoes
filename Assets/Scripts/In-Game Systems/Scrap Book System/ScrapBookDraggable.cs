@@ -17,8 +17,8 @@ public class ScrapBookDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler
     private Canvas rootCanvas;
     private ScrapBookCanvas scrapBookCanvas;
 
-    // A photo was dropped onto the ScrapBook page by the player.
-    public static event Action OnPhotoPlaced;
+    // A photo, given by its file name, was dropped onto the ScrapBook page by the player.
+    public static event Action<string> OnPhotoPlaced;
 
     // Setup for photo elements: thumb for ghost preview, fileName for loading full res on drop
     public void SetupPhoto(string fileName, Texture2D thumb, ScrapBookCanvas canvas)
@@ -69,10 +69,11 @@ public class ScrapBookDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
 
-        // Build the ghost exactly as the element will be placed (an Echo photo with its note), at its placed on-screen size.
+        // Build the ghost as the element will be placed, at its placed on-screen size; an Echo photo's note is only
+        // a dashed outline here, so the page shows where it will go without the writing.
         if (photoThumb != null)
         {
-            ghostContent = (RectTransform)scrapBookCanvas.CreatePhotoVisual(photoThumb, photoFileName, dragGhost.transform).transform;
+            ghostContent = (RectTransform)scrapBookCanvas.CreatePhotoVisual(photoThumb, photoFileName, dragGhost.transform, true).transform;
 
             // Placed photos start at the top bar's on-screen width (see OnEndDrag)
             float topBarWidth = ((RectTransform)transform).rect.width * transform.lossyScale.x;
@@ -98,6 +99,7 @@ public class ScrapBookDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler
         ghostGroup.blocksRaycasts = false;
 
         UpdateGhost(eventData);
+        UISoundPlayer.Play(UISound.PaperSlide);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -114,6 +116,7 @@ public class ScrapBookDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler
         Destroy(dragGhost);
         dragGhost = null;
         ghostContent = null;
+        UISoundPlayer.Play(fits ? UISound.PaperDrop : UISound.Press);
 
         // Any part outside the page (an Echo photo's note included): nothing is placed, the element stays in the top bar.
         if (!fits) return;
@@ -135,7 +138,11 @@ public class ScrapBookDraggable : MonoBehaviour, IBeginDragHandler, IDragHandler
                 float placedWidth = ((RectTransform)placed.transform).rect.width * placed.transform.lossyScale.x;
                 placed.GetComponent<ScrapBookElement>().SetScale(topBarWidth / placedWidth);
 
-                OnPhotoPlaced?.Invoke();
+                // An Echo photo's note arrives in steps: note, tape, then the writing.
+                var note = placed.GetComponentInChildren<EchoNoteReveal>();
+                if (note != null) note.Play();
+
+                OnPhotoPlaced?.Invoke(photoFileName);
             }
             return;
         }

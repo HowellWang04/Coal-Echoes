@@ -1,0 +1,61 @@
+{
+  "hints": [
+    {
+      "hintId": "T4.1",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T4.1_go_to_ridge",
+          "text": "Go up to the ridge Jianguo marked with a cross",
+          "subtasks": [
+            { "taskId": "T4.1_find_boardwalk", "text": "Find the boardwalk behind the station" },
+            { "taskId": "T4.1_reach_ridge", "text": "Follow the boardwalk up the hill" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T4.2",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T4.2_diary_last_page", "text": "Read the last page of Grandpa's Diary" }
+      ]
+    },
+    {
+      "hintId": "T4.3",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T4.3_photo_dormitory",
+          "text": "Zoom in on Grandpa's dormitory down at the plant",
+          "subtasks": [
+            { "taskId": "T4.3_frame_dormitory", "text": "Raise Focal Length until the dormitory is close in the frame" },
+            { "taskId": "T4.3_focus_dormitory", "text": "Push Focus Distance far out until the dormitory is sharp" },
+            { "taskId": "T4.3_take_photo", "text": "Take the photo when the frame turns yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T4.4",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T4.4_photo_night_view", "text": "Zoom back out and take one photo of the plant below and the stars above" }
+      ]
+    },
+    {
+      "hintId": "T4.5",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T4.5_night_photo",
+          "text": "Put tonight's two Echo photos in the Scrapbook",
+          "subtasks": [
+            { "taskId": "T4.5_add_to_scrapbook", "text": "Add the dormitory photo and the night view photo, both marked ECHO, from the Photo Album to the Scrapbook" },
+            { "taskId": "T4.5_place_in_scrapbook", "text": "Switch to the Scrapbook tab and place them both, beside the Group Photo if you like" }
+          ]
+        }
+      ]
+    }
+  ]
+}

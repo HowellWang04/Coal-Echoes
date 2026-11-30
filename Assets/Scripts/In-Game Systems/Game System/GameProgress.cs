@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Level progress the other saves do not cover: the hint showing and its ticked tasks,
-// the inner monologue lines already played, and the tool use points already used.
+// Level progress the other saves do not cover: the level being played, the hint showing and its
+// ticked tasks, the inner monologue lines already played, and the tool use points already used.
 public static class GameProgress
 {
     [Serializable]
     private class SaveData
     {
+        public int level = 1;
         public int hintIndex = -1;
         public List<string> doneTasks = new();
         public List<string> playedMonologues = new();
@@ -24,11 +25,22 @@ public static class GameProgress
 
     public static bool Exists => File.Exists(FilePath);
 
-    // -1 until the first hint has shown.
+    // 1 until level 2 starts at the factory gate; finishing a level does not move it on by itself.
+    public static int Level => Data.level;
+    // -1 until the first hint of the level has shown.
     public static int HintIndex => Data.hintIndex;
     public static IReadOnlyList<string> DoneTasks => Data.doneTasks;
     public static IReadOnlyList<string> PlayedMonologues => Data.playedMonologues;
     public static bool IsUsed(string pointId) => Data.usedPoints.Contains(pointId);
+
+    // The new level's hints start from the first one with nothing ticked.
+    public static void StartLevel(int level)
+    {
+        Data.level = level;
+        data.hintIndex = -1;
+        data.doneTasks.Clear();
+        Save();
+    }
 
     public static void SetHint(int index)
     {

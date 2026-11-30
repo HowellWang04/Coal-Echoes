@@ -26,6 +26,8 @@ public class InspectSystemManager : MonoBehaviour
     [Header("Detection Distance")]
     [SerializeField] private float maxDistance = 3f;
     [SerializeField] private float dotDistance = 8f;
+    // The diary pickup and use points also count when the crosshair is this many degrees off them.
+    [SerializeField] private float lookAngle = 15f;
 
 
     [Header("Dot Pulse")]
@@ -41,7 +43,16 @@ public class InspectSystemManager : MonoBehaviour
         public Collider col;
     }
 
+    // One of the two is set.
+    private struct LookEntry
+    {
+        public GrandpaDiaryPickup pickup;
+        public ItemUsePoint usePoint;
+        public Collider[] cols;
+    }
+
     private ItemEntry[] entries;
+    private LookEntry[] lookEntries;
     private InspectableItem currentTarget;
     private Vector3 promptWorldPos;
     private RectTransform dotRect;
@@ -63,6 +74,14 @@ public class InspectSystemManager : MonoBehaviour
                 item = all[i],
                 col  = all[i].GetComponentInChildren<Collider>()
             };
+
+        var pickups = FindObjectsByType<GrandpaDiaryPickup>(FindObjectsInactive.Include);
+        var usePoints = FindObjectsByType<ItemUsePoint>(FindObjectsInactive.Include);
+        lookEntries = new LookEntry[pickups.Length + usePoints.Length];
+        for (int i = 0; i < pickups.Length; i++)
+            lookEntries[i] = new LookEntry { pickup = pickups[i], cols = pickups[i].GetComponentsInChildren<Collider>(true) };
+        for (int i = 0; i < usePoints.Length; i++)
+            lookEntries[pickups.Length + i] = new LookEntry { usePoint = usePoints[i], cols = usePoints[i].GetComponentsInChildren<Collider>(true) };
     }
 
     private void Update()
@@ -85,13 +104,14 @@ public class InspectSystemManager : MonoBehaviour
         {
             if (entries[i].item == null) continue;
              if (!entries[i].item.gameObject.activeInHierarchy) continue;
+            if (!entries[i].item.Allowed) continue;
              
             float dist = Vector3.Distance(camPos, entries[i].item.transform.position);
             if (dist > dotDistance) continue;
 
             Vector3 checkPos = entries[i].col != null ? entries[i].col.bounds.center : entries[i].item.transform.position;
             if (!IsInViewport(checkPos)) continue;
-            if (IsBlocked(camPos, checkPos, entries[i].item)) continue;
+            if (IsBlocked(camPos, checkPos, entries[i].item.transform)) continue;
 
             if (dist < bestDist)
             {
@@ -134,15 +154,12 @@ public class InspectSystemManager : MonoBehaviour
         }
     }
 
-    // F interactions found by looking straight at them: the diary pickup and tool use points.
+    // F interactions found by looking at them: the diary pickup and tool use points.
     private bool TryShowLookInteraction()
     {
-        Ray ray = playerCamera.ViewportPointToRay(new Vector3(.5f, .5f, 0f));
-        if (!Physics.Raycast(ray, out RaycastHit hit, maxDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-            return false;
+        FindLookTarget(out var pickup, out var usePoint);
 
-        var pickup = hit.collider.GetComponentInParent<GrandpaDiaryPickup>();
-        if (pickup != null && pickup.IsAvailable)
+        if (pickup != null)
         {
             promptWorldPos = pickup.PromptPosition;
             ShowPrompt(true, true);
@@ -155,8 +172,7 @@ public class InspectSystemManager : MonoBehaviour
             return true;
         }
 
-        var usePoint = hit.collider.GetComponentInParent<ItemUsePoint>();
-        if (usePoint != null && usePoint.IsAvailable)
+        if (usePoint != null)
         {
             promptWorldPos = usePoint.PromptPosition;
             ShowPrompt(true, true);
@@ -172,11 +188,53 @@ public class InspectSystemManager : MonoBehaviour
         return false;
     }
 
+    // What the crosshair is on; failing that, the available one nearest the crosshair within lookAngle,
+    // measured to the closest point of its colliders' bounds and only if nothing stands in between.
+    private void FindLookTarget(out GrandpaDiaryPickup pickup, out ItemUsePoint usePoint)
+    {
+        pickup = null;
+        usePoint = null;
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(.5f, .5f, 0f));
+        if (Physics.Raycast(ray, out RaycastHit hit, maxDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            pickup = hit.collider.GetComponentInParent<GrandpaDiaryPickup>();
+            if (pickup != null && pickup.IsAvailable) return;
+            pickup = null;
+            usePoint = hit.collider.GetComponentInParent<ItemUsePoint>();
+            if (usePoint != null && usePoint.IsAvailable) return;
+            usePoint = null;
+        }
+
+        float bestAngle = lookAngle;
+        foreach (var entry in lookEntries)
+        {
+            Component target = entry.pickup != null ? entry.pickup : entry.usePoint;
+            if (target == null || !target.gameObject.activeInHierarchy) continue;
+            if (entry.pickup != null ? !entry.pickup.IsAvailable : !entry.usePoint.IsAvailable) continue;
+
+            foreach (var col in entry.cols)
+            {
+                if (col == null || !col.enabled || col.isTrigger || !col.gameObject.activeInHierarchy) continue;
+                Vector3 along = ray.origin + ray.direction * Vector3.Dot(col.bounds.center - ray.origin, ray.direction);
+                Vector3 point = col.bounds.ClosestPoint(along);
+                Vector3 toPoint = point - ray.origin;
+                if (toPoint.magnitude > maxDistance) continue;
+                float angle = Vector3.Angle(ray.direction, toPoint);
+                if (angle >= bestAngle) continue;
+                if (IsBlocked(ray.origin, point, target.transform)) continue;
+
+                bestAngle = angle;
+                pickup = entry.pickup;
+                usePoint = entry.usePoint;
+            }
+        }
+    }
+
     // Walls and closed doors hide what is behind them, such as the Bolt Cutter in the locked guardhouse.
-    private bool IsBlocked(Vector3 from, Vector3 to, InspectableItem item)
+    private bool IsBlocked(Vector3 from, Vector3 to, Transform target)
     {
         return Physics.Linecast(from, to, out RaycastHit hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-            && !hit.transform.IsChildOf(item.transform);
+            && !hit.transform.IsChildOf(target);
     }
 
     private bool IsInViewport(Vector3 worldPos)

@@ -16,6 +16,12 @@ namespace Controller.FinalCharacterController
         public float deceleration = 25f;
         public float gravity = -9.81f;
 
+        [Header("Stop When Control Is Taken")]
+        // Share of the walking speed left over the glide, from 1 when a UI or monologue takes control to 0.
+        // Drops fast at first and eases into the stop.
+        public AnimationCurve stopCurve = new AnimationCurve(new Keyframe(0f, 1f, 0f, -2f), new Keyframe(1f, 0f, 0f, 0f));
+        public float stopDuration = 0.4f;
+
         [Header("Look")]
         public float lookSensitivity = 0.15f;
         public float lookLimit = 85f;
@@ -24,9 +30,14 @@ namespace Controller.FinalCharacterController
         [SerializeField] private bool allowControl = true;
 
 
-        private Vector3 playerFinalVelocity;            
-        private float yaw;                   
-        private float pitch;                 
+        private bool allowMovement = true;
+        private Vector3 playerFinalVelocity;
+        private Vector3 stopStartVelocity;
+        private float stopElapsed;
+        private float yaw;
+        private float pitch;
+        // Tangent of half the field of view the game starts with, which lookSensitivity is tuned for.
+        private float baseLookTangent;
 
         private PlayerInputProvider inputProvider;
         private InputAction movementAction;
@@ -37,7 +48,19 @@ namespace Controller.FinalCharacterController
         public bool AllowControl
         {
             get => allowControl;
-            set => allowControl = value;
+            set => SetPlayerMovementControl(value);
+        }
+
+        // Locks walking but leaves looking around, for riding a cableway bucket. The CharacterController is off
+        // meanwhile, so whatever carries the player can move the Transform.
+        public bool AllowMovement
+        {
+            get => allowMovement;
+            set
+            {
+                allowMovement = value;
+                characterController.enabled = value;
+            }
         }
 
         public bool IsGrounded => characterController.isGrounded;
@@ -48,6 +71,8 @@ namespace Controller.FinalCharacterController
             inputProvider = GetComponent<PlayerInputProvider>();
 
             yaw = transform.eulerAngles.y;
+            stopElapsed = stopDuration;
+            baseLookTangent = Mathf.Tan(playerCamera.fieldOfView * .5f * Mathf.Deg2Rad);
         }
 
         private void OnEnable()
@@ -81,9 +106,10 @@ namespace Controller.FinalCharacterController
 
         private void Update()
         {
-            if (!allowControl) return;
+            if (!allowMovement) return;
 
-            HandleMovement();
+            if (allowControl) HandleMovement();
+            else GlideToStop();
         }
 
         private void LateUpdate()
@@ -116,6 +142,21 @@ namespace Controller.FinalCharacterController
                 accel * Time.deltaTime
             );
 
+            MoveWithGravity(horizontalVelocity);
+        }
+
+        // Without control the player doesn't freeze mid-stride but slows along stopCurve, then stands still.
+        private void GlideToStop()
+        {
+            if (stopElapsed >= stopDuration) return;
+
+            stopElapsed += Time.deltaTime;
+            float speedShare = stopCurve.Evaluate(Mathf.Clamp01(stopElapsed / stopDuration));
+            MoveWithGravity(stopStartVelocity * speedShare);
+        }
+
+        private void MoveWithGravity(Vector3 horizontalVelocity)
+        {
             // Gravity
             if (characterController.isGrounded && playerFinalVelocity.y < 0f)
                 playerFinalVelocity.y = -2f; // Stick to ground
@@ -132,8 +173,13 @@ namespace Controller.FinalCharacterController
 
         private void HandleLook()
         {
-            yaw   += lookInput.x * lookSensitivity;
-            pitch -= lookInput.y * lookSensitivity;
+            // The Camera's Focal Length slider narrows this view, and the same turn then sweeps more of the
+            // picture. Turning slows in step with the focal length, so a mouse movement always moves the picture
+            // as far across the screen as it does at the starting field of view.
+            float sensitivity = lookSensitivity
+                * Mathf.Tan(playerCamera.fieldOfView * .5f * Mathf.Deg2Rad) / baseLookTangent;
+            yaw   += lookInput.x * sensitivity;
+            pitch -= lookInput.y * sensitivity;
             pitch = Mathf.Clamp(pitch, -lookLimit, lookLimit);
 
             // Apply rotations to player, whole body turns Y (left/right)
@@ -143,9 +189,42 @@ namespace Controller.FinalCharacterController
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
-        public void SetPlayerMovementControl(bool value)
+        // Taking control starts the glide from the speed the player has now. stopImmediately skips it, for a
+        // caller that places something right in front of the camera, which the glide would walk into.
+        public void SetPlayerMovementControl(bool value, bool stopImmediately = false)
         {
+            if (allowControl && !value)
+            {
+                stopStartVelocity = new Vector3(playerFinalVelocity.x, 0f, playerFinalVelocity.z);
+                stopElapsed = 0f;
+            }
+
+            if (!value && stopImmediately)
+            {
+                stopElapsed = stopDuration;
+                playerFinalVelocity.x = 0f;
+                playerFinalVelocity.z = 0f;
+            }
+
             allowControl = value;
+        }
+
+        // Puts the player's feet on the target, facing its forward and looking level.
+        // Yaw and pitch are kept here and the CharacterController pushes back a moved Transform,
+        // so the controller is off while the position changes, and stays off while walking is locked.
+        public void TeleportTo(Transform target) => TeleportTo(target.position, target.eulerAngles.y);
+
+        public void TeleportTo(Vector3 position, float facingYaw)
+        {
+            characterController.enabled = false;
+            transform.position = position;
+            yaw = facingYaw;
+            pitch = 0f;
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            playerCamera.transform.localRotation = Quaternion.identity;
+            playerFinalVelocity = Vector3.zero;
+            stopElapsed = stopDuration;
+            characterController.enabled = allowMovement;
         }
     }
 }

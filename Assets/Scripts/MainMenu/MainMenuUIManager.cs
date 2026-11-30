@@ -7,7 +7,6 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(100)]
 public sealed class MainMenuUIManager : MonoBehaviour
 {
-    [SerializeField] private bool showOnStart = true;
     [SerializeField] private Canvas menuCanvas;
     [SerializeField] private CanvasGroup menuGroup;
     [SerializeField] private Camera menuCamera;
@@ -16,10 +15,11 @@ public sealed class MainMenuUIManager : MonoBehaviour
     [SerializeField] private PlayerInputProvider inputProvider;
     [SerializeField] private PlayerMovementManager playerMovement;
     [SerializeField] private OpeningSequenceUI openingSequence;
-    [SerializeField] private GameObject openingSceneToggle;
+    [SerializeField] private DebugTools debugTools;
     [SerializeField] private NewspaperMenuUI newspaper;
     [SerializeField] private OpeningSceneState sceneState;
     [SerializeField] private Button continueButton;
+    [SerializeField] private MenuAmbience ambience;
 
     private Tween fadeTween;
     private bool isShowing;
@@ -36,7 +36,7 @@ public sealed class MainMenuUIManager : MonoBehaviour
 
     private void Start()
     {
-        if (!showOnStart)
+        if (!debugTools.ShowMainMenu)
         {
             gameObject.SetActive(false);
             return;
@@ -65,6 +65,7 @@ public sealed class MainMenuUIManager : MonoBehaviour
         menuCamera.enabled = true;
         menuCanvas.enabled = true;
         newspaper.Show(menuCamera);
+        ambience.PlayMenu();
         sceneState.Prepare();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -93,7 +94,7 @@ public sealed class MainMenuUIManager : MonoBehaviour
 
     private void PlayOpening()
     {
-        if (!openingSceneToggle.activeSelf)
+        if (!debugTools.PlayOpening)
         {
             gameObject.SetActive(false);
             return;
@@ -105,6 +106,7 @@ public sealed class MainMenuUIManager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         fadeTween?.Complete();
         fadeTween?.Kill();
+        ambience.PassTime(newspaper.TimeLapseDuration);
         newspaper.EnterPhoto(() =>
         {
             menuGroup.gameObject.SetActive(false);
@@ -133,6 +135,7 @@ public sealed class MainMenuUIManager : MonoBehaviour
         if (!isShowing || isQuitting) return;
 
         isShowing = false;
+        ambience.Close();
         menuCanvas.enabled = false;
         menuCamera.enabled = false;
         playerCamera.enabled = previousCameraEnabled;

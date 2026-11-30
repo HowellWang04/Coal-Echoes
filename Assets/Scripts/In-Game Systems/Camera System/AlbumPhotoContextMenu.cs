@@ -48,7 +48,10 @@ public class AlbumPhotoContextMenu : MonoBehaviour
 
         bool added = ScrapBookDataManager.Instance.RegisterPhoto(currentFileName);
         if (added)
+        {
             scrapbookFlyFeedback.Play(currentTexture, currentSourceRect);
+            UISoundPlayer.Play(UISound.PaperSlide);
+        }
         Hide();
     }
 

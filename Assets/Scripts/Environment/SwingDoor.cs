@@ -8,6 +8,10 @@ public sealed class SwingDoor : MonoBehaviour
     [SerializeField] private Transform hinge;
     [SerializeField] private float openAngle = 100f;   // around the hinge's local Y
     [SerializeField, Min(0.01f)] private float duration = 1.4f;
+    [Tooltip("Seconds from Open to the swing, so the lock or chain is heard giving way first.")]
+    [SerializeField, Min(0f)] private float delay;
+    [Tooltip("Optional creak, started with the swing so it always matches it.")]
+    [SerializeField] private PropSound swingSound;
 
     private bool opened;
     private Quaternion closedRotation;
@@ -50,6 +54,8 @@ public sealed class SwingDoor : MonoBehaviour
     private IEnumerator Swing()
     {
         Quaternion open = closedRotation * Quaternion.Euler(0f, openAngle, 0f);
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        if (swingSound != null) swingSound.Play();
         for (float t = 0f; t < 1f; t += Time.deltaTime / duration)
         {
             // Slow start as the latch gives, then the door drifts to a stop.

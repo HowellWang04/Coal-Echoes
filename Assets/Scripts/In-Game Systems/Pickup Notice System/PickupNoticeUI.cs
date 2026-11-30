@@ -110,6 +110,7 @@ public sealed class PickupNoticeUI : MonoBehaviour
         group.alpha = 0f;
         rect.gameObject.SetActive(true);
         rows.Add(new Row { rect = rect, group = group });
+        UISoundPlayer.Play(UISound.PencilStroke);
 
         // More than maxRows showing: the oldest ones leave now instead of waiting out their time.
         int showing = 0;

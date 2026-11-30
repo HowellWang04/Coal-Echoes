@@ -31,7 +31,7 @@ public sealed class CameraSystemManager : MonoBehaviour
     [SerializeField] private CameraPhotoCapture cameraPhotoCapture;
     // Capture reads the whole screen, so every in-game HUD (hints included) is hidden while it runs.
     [SerializeField] private Canvas inGameUICanvas;
-    // Frames to wait after hiding the handheld model or turning on the flash, so TAA rebuilds its history before the screen is read.
+    // Frames to wait after turning on the flash, so TAA rebuilds its history before the screen is read.
     [FormerlySerializedAs("handheldCaptureSettleFrames")]
     [SerializeField] private int captureSettleFrames = 8;
 
@@ -61,6 +61,8 @@ public sealed class CameraSystemManager : MonoBehaviour
 
     private Coroutine captureRoutine;
     private EchoTrigger captureSnapshot;
+    private List<PhotoTranslationSpot> captureTranslations;
+    private readonly List<Canvas> hiddenUICanvases = new List<Canvas>();
 
 
     private void Awake()
@@ -117,6 +119,7 @@ public sealed class CameraSystemManager : MonoBehaviour
             CurrentViewMode = targetMode;
             ApplyActiveViewMode();
         }
+        CameraSoundPlayer.Play(CameraSound.ViewSwitch);
         return true;
     }
 
@@ -182,15 +185,23 @@ public sealed class CameraSystemManager : MonoBehaviour
     public void ToggleFlash()
     {
         FlashEnabled = !FlashEnabled;
+        CameraSoundPlayer.Play(CameraSound.FlashSwitch);
     }
 
     public void Capture()
     {
         if (IsViewTransitioning) return;
         if (CurrentState != CameraModeState.Active) return;
+        // Capture reads the screen, so photos are taken only in the fullscreen view, never with the handheld model in frame.
+        if (CurrentViewMode != CameraViewMode.Fullscreen) return;
         captureSnapshot = echoTargetDetector.CaptureTarget();
+        // An echo on a sheet keeps where its writing lands in the frame, so the album can translate it.
+        captureTranslations = captureSnapshot != null && captureSnapshot.TryGetComponent(out PaperTranslation paper)
+            ? paper.Project(Camera.main) : null;
         if (!stateMachine.RequestCapture()) return;
 
+        CameraSoundPlayer.Play(CameraSound.Shutter);
+        if (FlashEnabled && cameraFlash != null) CameraSoundPlayer.Play(CameraSound.Flash);
         OnCaptureStarted?.Invoke();
 
         if (cameraPhotoCapture == null) { stateMachine.FinishCaptureToActive(); return; }
@@ -201,22 +212,18 @@ public sealed class CameraSystemManager : MonoBehaviour
 
     private IEnumerator CaptureFlow()
     {
-        bool capturingFromHandheld =
-            CurrentViewMode == CameraViewMode.Handheld && UsesAnimatedViewTransition;
         bool useFlash = FlashEnabled && cameraFlash != null;
-        if (capturingFromHandheld)
-        {
-            viewTransitionHandler.SetCameraModelVisibleImmediate(false);
-            SetFullscreenPhotoVolume(true);
-        }
         if (useFlash) cameraFlash.SetActive(true);
 
         if (cameraTweakingUIManager != null) CameraUIRoot.SetActive(false);
-        if (inGameUICanvas != null) inGameUICanvas.enabled = false;
+        // A sub-canvas with its own sort order still draws with the main one off, so each is turned off.
+        if (inGameUICanvas != null)
+            foreach (var canvas in inGameUICanvas.GetComponentsInChildren<Canvas>())
+                if (canvas.enabled) { canvas.enabled = false; hiddenUICanvases.Add(canvas); }
 
-        if (capturingFromHandheld || useFlash)
+        if (useFlash)
         {
-            // TAA history still holds the frame before the model was hidden or the flash lit.
+            // TAA history still holds the frame before the flash lit.
             HDCamera.GetOrCreate(Camera.main).Reset();
             for (int i = 0; i < captureSettleFrames; i++)
                 yield return null;
@@ -227,14 +234,9 @@ public sealed class CameraSystemManager : MonoBehaviour
 
         if (useFlash) cameraFlash.SetActive(false);
 
-        if (capturingFromHandheld)
-        {
-            SetFullscreenPhotoVolume(false);
-            viewTransitionHandler.SetCameraModelVisibleImmediate(true);
-        }
-
         if (cameraTweakingUIManager != null) CameraUIRoot.SetActive(true);
-        if (inGameUICanvas != null) inGameUICanvas.enabled = true;
+        foreach (var canvas in hiddenUICanvases) canvas.enabled = true;
+        hiddenUICanvases.Clear();
 
         if (captured == null)
         {
@@ -252,7 +254,8 @@ public sealed class CameraSystemManager : MonoBehaviour
         {
             try
             {
-                EchoPhotoStorage.Save(fileName, new List<string> { captureSnapshot.scrapbookContent }, captureSnapshot.noteLayout);
+                EchoPhotoStorage.Save(fileName, new List<string> { captureSnapshot.scrapbookContent }, captureSnapshot.noteLayout,
+                    captureTranslations);
                 bool wasDiscovered = EchoDiscoveryStorage.IsDiscovered(captureSnapshot);
                 EchoDiscoveryStorage.Record(captureSnapshot);
                 if (!wasDiscovered) OnNewEchoDiscovered?.Invoke();
@@ -267,6 +270,7 @@ public sealed class CameraSystemManager : MonoBehaviour
         if (cameraPhotoAlbumUIManager != null) cameraPhotoAlbumUIManager.Refresh();
 
         captureSnapshot = null;
+        captureTranslations = null;
 
         stateMachine.FinishCaptureToReviewing();
         captureRoutine = null;

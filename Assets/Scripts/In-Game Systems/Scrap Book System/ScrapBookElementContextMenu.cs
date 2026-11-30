@@ -46,7 +46,11 @@ public class ScrapBookElementContextMenu : MonoBehaviour
 
     private void OnDelete()
     {
-        if (currentElement != null) PlayDeleteEffect(currentElement);
+        if (currentElement != null)
+        {
+            PlayDeleteEffect(currentElement);
+            UISoundPlayer.Play(UISound.PaperSlide);
+        }
         Hide();
     }
 

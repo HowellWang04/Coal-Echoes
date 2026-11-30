@@ -1,0 +1,50 @@
+{
+  "cutscenes": [
+    {
+      "id": "enter_dormitory",
+      "paragraphs": [
+        "In his diary, Grandpa wrote down the room he was given when he first arrived. Room 207, on the second floor.",
+        "I followed his words up the dark stairwell. The doors along the corridor all looked the same, but I knew which one was his.",
+        "No one moved in after them. The room had been waiting, just as he left it."
+      ]
+    },
+    {
+      "id": "leave_dormitory",
+      "paragraphs": [
+        "I left the map on the desk, in the room where Jianguo had drawn it, and closed the door behind me.",
+        "The main road was buried, so I took the stairs down to the back of the building.",
+        "The back door was bolted from the inside. I slid the bolt and stepped out into the yard behind the dormitory.",
+        "Sand was heaped against both ends of the building, but the way to the back of the plant was clear."
+      ]
+    },
+    {
+      "id": "follow_map",
+      "paragraphs": [
+        "Behind the plant, I looked at the photo I had taken of Jianguo's map. His pencil line ran down the main road, all the way to the end.",
+        "I followed it past the empty workshops. Where the road ran out, a small path turned off toward the lower station, just as he had drawn it."
+      ]
+    },
+    {
+      "id": "ride_to_summit",
+      "paragraphs": [
+        "The bucket climbed the line tower by tower, the opposite way the coal used to come down. I counted the towers the way Jianguo had marked them on his map.",
+        "Past the fifth tower, I thought of the summer of '83. The flood had washed out its footing, the line had stopped, and Jianguo had put the map back in the drawer.",
+        "Somewhere past the last tower, the sun went down behind the ridge, and the plant below slipped into the dusk.",
+        "They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead."
+      ]
+    },
+    {
+      "id": "ending",
+      "paragraphs": [
+        "I lowered the camera. Through the lens, their window had been right there. Without it, the dormitory was just one more dark roof down below.",
+        "Below me, the buckets hung still along the line, all the way down to the plant. Above, there were more stars than I had ever seen.",
+        "Some of that light had set out long before the plant was built. It was only reaching the ridge tonight.",
+        "Three photos lay side by side in the scrapbook. Twelve young workers under a red banner at the gate.",
+        "The dark window of Room 207, seen from the ridge.",
+        "And the same plant tonight, asleep under the stars.",
+        "Next time, he had written, more than once. It just came a little later than either of them thought.",
+        "In the morning, I'll ride home and show Mom. Tonight, I'll stay up here a little longer."
+      ]
+    }
+  ]
+}

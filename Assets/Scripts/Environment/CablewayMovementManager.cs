@@ -16,6 +16,7 @@ public class CablewayMovementManager : MonoBehaviour
 
     public bool IsMoving { get; private set; }
     public float Speed => speed;
+    public float TravelDistance => travelDistance;
     public float RouteLength => initialized ? cumulativeLengths[worldPoints.Length] : 0f;
     public Transform[] Buckets => buckets;
     public bool HasConfiguration => routePoints.Length >= 3 && buckets.Length > 0
@@ -94,6 +95,14 @@ public class CablewayMovementManager : MonoBehaviour
             direction.y = 0f;
             buckets[i].SetPositionAndRotation(position, Quaternion.LookRotation(direction, Vector3.up));
         }
+    }
+
+    // How much further the cableway has to travel before this bucket reaches the route point nearest to position.
+    public float DistanceUntil(Transform bucket, Vector3 position)
+    {
+        if (!initialized && !PrepareMovement()) return 0f;
+        float bucketDistance = startingDistances[Array.IndexOf(buckets, bucket)] + travelDistance;
+        return Mathf.Repeat(FindNearestDistance(position) - bucketDistance, RouteLength);
     }
 
     private Vector3 PositionAtDistance(float distance)

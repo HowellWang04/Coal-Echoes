@@ -29,6 +29,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     [Header("Manager Refs")]
     [SerializeField] private PlayerMovementManager playerMovementManager;
     [SerializeField] private CameraPhotoAlbumUIManager cameraPhotoAlbumUIManager;
+    [SerializeField] private ScrapBookUIManager scrapBookUIManager;
 
     [Header("Tabs")]
     [SerializeField] private GameObject Albumtab;
@@ -56,18 +57,40 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     [FormerlySerializedAs("grandpaNotesButton")]
     [SerializeField] private Button grandpaDiaryButton;
     [SerializeField] private Button backpackButton;
+    // The Tab Close hint under each paged tab; clicking it closes the panel like the key does.
+    [SerializeField] private Button[] closeHintButtons;
 
     [Header("Tab Guidance")]
     [SerializeField, Range(0f, 1f)] private float lockedTabAlpha = .35f;
     [SerializeField] private float guidePulseScale = 1.15f;
+
+    // Each sidebar button's target graphic is its index tab, pivoted on the edge that runs under the page.
+    // The open tab sticks out further; widths include the shadow margin baked into Side_Tab.png.
+    [Header("Sidebar Tabs")]
+    [SerializeField] private float tabWidth = 111f;
+    [SerializeField] private float openTabWidth = 137f;
+    [SerializeField] private float tabShadowMargin = 7f;
+    [SerializeField] private float tabSlideDuration = .15f;
     
 
     public bool IsOpen { get; private set; }
     public bool IsGrandpaDiaryTabActive => activeTabTransition != null && activeTabTransition == grandpaDiaryTabTransition;
-    public bool IsBackpackTabActive => activeTabTransition != null && activeTabTransition == backpackTabTransition;
     public int CurrentGrandpaDiaryPageIndex => currentGrandpaDiaryPageIndex;
     // The level flow keeps the panel shut until the player has been handed something to look at.
     public bool OpenAllowed { get; set; } = true;
+
+    // Testing only: tabs DebugTools opens on top of what the level flow allows.
+    // The diary among them opens without the pickup, and the panel opens before it.
+    public PlayerPanelTabs TestUnlockedTabs
+    {
+        get => testUnlockedTabs;
+        set
+        {
+            testUnlockedTabs = value;
+            ApplyTabAccess();
+            if (IsOpen && !IsUnlocked(ActiveTab)) ShowTab(FallbackTab());
+        }
+    }
 
     private CursorLockMode prevLockState;
     private bool prevCursorVisible;
@@ -85,7 +108,10 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     private GrandpaDiaryPageTurnTransition grandpaDiaryPageTurnTransition;
     private PlayerPanelTabs unlockedTabs = PlayerPanelTabs.All;
     private PlayerPanelTabs guideTab = PlayerPanelTabs.None;
+    private PlayerPanelTabs testUnlockedTabs = PlayerPanelTabs.None;
     private Tween guidePulse;
+
+    private bool HasDiary => GrandpaDiaryProgress.HasDiary || (testUnlockedTabs & PlayerPanelTabs.GrandpaDiary) != 0;
 
     private void Awake()
     {
@@ -104,7 +130,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         ConfigureSidebarButtonFeedback();
         ConfigureGrandpaDiarySorting();
         ConfigureTabTransitions();
-        ShowInitialAlbum();
+        ShowInitialDiary();
         ConfigureTabLocks();
         ApplyTabAccess();
     }
@@ -117,7 +143,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     public void SetOpen(bool open)
     {
         if (open == IsOpen) return;
-        if (open && !OpenAllowed) return;
+        if (open && !OpenAllowed && testUnlockedTabs == PlayerPanelTabs.None) return;
         if (open)
         {
             RefreshGrandpaDiaryAvailability();
@@ -125,6 +151,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         }
         IsOpen = open;
         ApplyOpenState();
+        UISoundPlayer.Play(open ? UISound.PaperSlide : UISound.PaperDrop);
     }
 
     private void InitBtnListeners()
@@ -135,6 +162,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         if (backpackButton != null) backpackButton.onClick.AddListener(ShowBackpack);
         if (grandpaDiaryPrevPageButton != null) grandpaDiaryPrevPageButton.onClick.AddListener(ShowPreviousGrandpaDiaryPage);
         if (grandpaDiaryNextPageButton != null) grandpaDiaryNextPageButton.onClick.AddListener(ShowNextGrandpaDiaryPage);
+        foreach (var closeHint in closeHintButtons) closeHint.onClick.AddListener(Close);
     }
 
 
@@ -198,7 +226,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
 
     public void ShowGrandpaDiary()
     {
-        if (!GrandpaDiaryProgress.HasDiary) return;
+        if (!HasDiary) return;
         SwitchTab(grandpaDiaryTabTransition, grandpaDiaryButton);
         ShowGrandpaDiaryPage(currentGrandpaDiaryPageIndex);
     }
@@ -206,7 +234,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     public void RefreshGrandpaDiaryAvailability()
     {
         // The button stays in the sidebar; without the diary it is simply locked.
-        if (!GrandpaDiaryProgress.HasDiary) GrandpaDiaryTab.SetActive(false);
+        if (!HasDiary) GrandpaDiaryTab.SetActive(false);
         ApplyTabAccess();
     }
 
@@ -215,7 +243,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         int pageCount = GetGrandpaDiaryPageCount();
         if (pageCount <= 0)
         {
-            if (grandpaDiaryPageText != null) grandpaDiaryPageText.text = "0 / 0";
+            if (grandpaDiaryPageText != null) grandpaDiaryPageText.text = "0 of 0";
             SetGrandpaDiaryPageButtons(false, false);
             HideAllGrandpaDiaryPageViews();
             return;
@@ -226,8 +254,9 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
 
         ShowGrandpaDiaryPageView(pageData, currentGrandpaDiaryPageIndex);
 
+        // The handwriting font draws 1 as a slash, so "1 / 4" would read as three strokes.
         if (grandpaDiaryPageText != null)
-            grandpaDiaryPageText.text = $"{currentGrandpaDiaryPageIndex + 1} / {pageCount}";
+            grandpaDiaryPageText.text = $"{currentGrandpaDiaryPageIndex + 1} of {pageCount}";
 
         SetGrandpaDiaryPageButtons(currentGrandpaDiaryPageIndex > 0, currentGrandpaDiaryPageIndex < pageCount - 1);
     }
@@ -240,6 +269,19 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
     private void ShowNextGrandpaDiaryPage()
     {
         TurnGrandpaDiaryPage(currentGrandpaDiaryPageIndex + 1);
+    }
+
+    // Keyboard page turning goes to the tab on show; the backpack has no pages.
+    public void TurnPage(int direction)
+    {
+        if (ActiveTab == PlayerPanelTabs.GrandpaDiary)
+        {
+            // Both diary page hints are off while a turn plays, and a new turn would cut it short.
+            var hint = direction < 0 ? grandpaDiaryPrevPageButton : grandpaDiaryNextPageButton;
+            if (hint.interactable) TurnGrandpaDiaryPage(currentGrandpaDiaryPageIndex + direction);
+        }
+        else if (ActiveTab == PlayerPanelTabs.Album) cameraPhotoAlbumUIManager.TurnPage(direction);
+        else if (ActiveTab == PlayerPanelTabs.ScrapBook) scrapBookUIManager.TurnPage(direction);
     }
 
     public void ShowBackpack()
@@ -276,11 +318,13 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         backpackTabTransition.HideImmediate();
     }
 
-    private void ShowInitialAlbum()
+    // The panel first opens on the diary; without it, opening falls back to the first open tab.
+    private void ShowInitialDiary()
     {
-        albumTabTransition.ShowImmediate();
-        activeTabTransition = albumTabTransition;
-        SetActiveSidebarButton(albumButton);
+        grandpaDiaryTabTransition.ShowImmediate();
+        activeTabTransition = grandpaDiaryTabTransition;
+        SetActiveSidebarButton(grandpaDiaryButton);
+        ShowGrandpaDiaryPage(currentGrandpaDiaryPageIndex);
     }
 
     private void SwitchTab(UITabTransition nextTab, Button activeButton)
@@ -292,6 +336,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         activeTabTransition = nextTab;
         SetActiveSidebarButton(activeButton);
         RefreshGuidePulse();
+        UISoundPlayer.Play(UISound.PaperTurn);
     }
 
     // The level flow decides which sidebar tabs can be opened and which one the player should open next.
@@ -305,13 +350,14 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         if (IsOpen && !IsUnlocked(ActiveTab)) ShowTab(FallbackTab());
     }
 
+    // Top to bottom as the sidebar shows them, which is the order level 1 teaches them.
     private static readonly PlayerPanelTabs[] SidebarOrder =
-        { PlayerPanelTabs.Album, PlayerPanelTabs.ScrapBook, PlayerPanelTabs.GrandpaDiary, PlayerPanelTabs.Backpack };
+        { PlayerPanelTabs.GrandpaDiary, PlayerPanelTabs.Album, PlayerPanelTabs.ScrapBook, PlayerPanelTabs.Backpack };
 
     private bool IsUnlocked(PlayerPanelTabs tab)
     {
-        if (tab == PlayerPanelTabs.GrandpaDiary && !GrandpaDiaryProgress.HasDiary) return false;
-        return (unlockedTabs & tab) != 0;
+        if (tab == PlayerPanelTabs.GrandpaDiary && !HasDiary) return false;
+        return ((unlockedTabs | testUnlockedTabs) & tab) != 0;
     }
 
     private PlayerPanelTabs ActiveTab =>
@@ -476,10 +522,20 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
         grandpaDiaryCanvas.sortingOrder = highestButtonOrder + 1;
     }
 
-    private static void SetTabActive(Button button, bool active)
+    private void SetTabActive(Button button, bool active)
     {
-        if (button != null)
-            button.GetComponent<UIButtonTweenFeedback>()?.SetTabActive(active);
+        if (button == null) return;
+        button.GetComponent<UIButtonTweenFeedback>()?.SetTabActive(active);
+
+        // Keyed on the tab so the icon's guide pulse and locked shake are left alone.
+        var tab = (RectTransform)button.targetGraphic.transform;
+        var icon = (RectTransform)button.transform.Find("Icon");
+        float width = active ? openTabWidth : tabWidth;
+        float slotWidth = ((RectTransform)button.transform).rect.width;
+        DOTween.Kill(tab);
+        tab.DOSizeDelta(new Vector2(width, tab.sizeDelta.y), tabSlideDuration).SetEase(Ease.OutQuad).SetUpdate(true);
+        icon.DOAnchorPosX(slotWidth / 2f - (width - tabShadowMargin) / 2f, tabSlideDuration)
+            .SetEase(Ease.OutQuad).SetUpdate(true).SetId(tab);
     }
 
     private int GetGrandpaDiaryPageCount()
@@ -575,7 +631,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
             {
                 currentGrandpaDiaryPageIndex = targetPageIndex;
                 if (grandpaDiaryPageText != null)
-                    grandpaDiaryPageText.text = $"{currentGrandpaDiaryPageIndex + 1} / {pageCount}";
+                    grandpaDiaryPageText.text = $"{currentGrandpaDiaryPageIndex + 1} of {pageCount}";
                 SetGrandpaDiaryPageButtons(false, false);
             },
             () =>
@@ -588,6 +644,7 @@ public sealed class PlayerPanelUIManager : MonoBehaviour
 
         if (!started)
             ShowGrandpaDiaryPage(targetPageIndex);
+        UISoundPlayer.Play(UISound.PaperTurn);
     }
 
     private GrandpaDiaryPageView FindGrandpaDiaryPageView(GrandpaDiaryPageData pageData, int pageIndex)

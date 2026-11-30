@@ -7,6 +7,7 @@ using UnityEngine.Rendering.HighDefinition;
 public sealed class CameraRaiseAnimationHandler : MonoBehaviour
 {
     public Transform CameraModelTransform => cameraModel != null ? cameraModel.transform : null;
+    public bool IsAnimating => current != null;
 
     [Header("Camera Model Ref")]
     [SerializeField] private GameObject cameraModel;
@@ -44,6 +45,7 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
 
     public void PlayRaise(Action onComplete)
     {
+        CameraSoundPlayer.Play(CameraSound.Handle);
         if (current != null) StopCoroutine(current);
         SetCameraModelVisible(true);
         current = StartCoroutine(AnimateRoutine(startLocalPosition, startLocalRotation, startLocalScale,
@@ -53,6 +55,7 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
 
     public void PlayLower(Action onComplete)
     {
+        CameraSoundPlayer.Play(CameraSound.Handle);
         if (current != null) StopCoroutine(current);
         SetCameraModelVisible(true);
         hideCameraModelShadows();

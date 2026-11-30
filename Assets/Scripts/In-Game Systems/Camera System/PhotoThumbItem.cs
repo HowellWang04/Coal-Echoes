@@ -11,6 +11,11 @@ public sealed class PhotoThumbItem : MonoBehaviour, IPointerClickHandler
     [SerializeField] private RawImage thumbImage;
     [SerializeField] private Button button;
     [SerializeField] private Toggle selectToggle;
+    [SerializeField] private Image frameOverlay;
+    [SerializeField] private Sprite oldPhotoFrame;   // Grandpa's 1980 photo; the player's own are modern prints
+
+    public Sprite OldPhotoFrame => oldPhotoFrame;
+    public static bool IsOldPhoto(string fileName) => fileName == Level1HintFlowManager.GroupPhotoFileName;
 
     private Texture2D sourceTexture;
     private string fileName;
@@ -49,6 +54,12 @@ public sealed class PhotoThumbItem : MonoBehaviour, IPointerClickHandler
             button.onClick.RemoveAllListeners();
             if (onClick != null) button.onClick.AddListener(() => onClick());
         }
+    }
+
+    // Grandpa's 1980 photo sits in an old card instead of the player's modern print.
+    public void MatchFrameTo(string photoFileName)
+    {
+        if (frameOverlay != null && IsOldPhoto(photoFileName)) frameOverlay.sprite = oldPhotoFrame;
     }
 
     public void OnPointerClick(PointerEventData eventData)

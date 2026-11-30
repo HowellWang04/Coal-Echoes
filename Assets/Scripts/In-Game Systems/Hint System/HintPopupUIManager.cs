@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [Serializable]
 public class HintSubtaskData
@@ -33,25 +34,24 @@ public class HintContent
     public HintData[] hints;
 }
 
-// Top-right hint popup. Shows the hints from the JSON in order, starting when Begin is called;
+// Top-right hint popup. Shows the hints of the current level's JSON in order, starting when Begin is called;
 // when every task of the current hint is done it waits a moment and moves on to the next one.
-// A hint never appears while an inner monologue line is showing: the line comes first.
+// A hint never appears while an inner monologue line is showing: the line comes first. Nor during a
+// black-screen cutscene, so a line played as it ends, such as M2.3, still comes before the next hint.
 // The current hint and its ticked tasks are saved in GameProgress and come back on Continue.
 public sealed class HintPopupUIManager : MonoBehaviour
 {
     [Header("Content")]
-    [SerializeField] private TextAsset hintJson;
+    // One list per level, level 1 first; GameProgress.Level picks the one Begin shows.
+    [SerializeField] private TextAsset[] levelHintJsons;
     [SerializeField] private InnerMonologueUIManager monologue;
+    [SerializeField] private CutsceneTextUI cutscene;
 
     [Header("UI Refs")]
     [SerializeField] private GameObject popupRoot;
     [SerializeField] private TMP_Text headingText;
     [SerializeField] private RectTransform rowsRoot;
     [SerializeField] private HintTaskRow rowPrefab;
-
-    [Header("Box Sprites")]
-    [SerializeField] private Sprite unfinishedBox;
-    [SerializeField] private Sprite finishedBox;
 
     [Header("Layout")]
     [SerializeField] private int subtaskIndent = 28;
@@ -65,11 +65,18 @@ public sealed class HintPopupUIManager : MonoBehaviour
         public readonly List<TaskState> children = new();
     }
 
-    private HintData[] hints;
+    private HintData[] hints = Array.Empty<HintData>();
+    private int level;
     private int currentIndex = -1;
     private readonly List<TaskState> topTasks = new();
     private readonly Dictionary<string, TaskState> tasksById = new();
+    private readonly Queue<HintTaskRow> fillQueue = new();
     private Coroutine advanceRoutine;
+    private Coroutine fillRoutine;
+
+    // Holds the next hint back while a level flow waits for something that has not started yet, such as the
+    // cutscene into Room 207 that begins a moment after the entrance is opened.
+    public bool Held { get; set; }
 
     public string CurrentHintId => currentIndex >= 0 && currentIndex < hints.Length ? hints[currentIndex].hintId : null;
     public bool Finished => currentIndex >= hints.Length;
@@ -86,43 +93,74 @@ public sealed class HintPopupUIManager : MonoBehaviour
 
     private void Awake()
     {
-        hints = JsonUtility.FromJson<HintContent>(hintJson.text).hints;
         popupRoot.SetActive(false);
     }
 
-    // Shows the first hint, or the saved one. Called once the player has control after the opening.
+    // Shows the first hint of the current level, or the saved one. Called once the player has control
+    // after the opening, and again when the next level starts, after the last level's hints have all shown.
     public void Begin()
     {
-        if (currentIndex >= 0 || advanceRoutine != null) return;
-        advanceRoutine = StartCoroutine(ShowWhenReady(Mathf.Max(GameProgress.HintIndex, 0), 0f));
+        Held = false; // a hold left over from a game abandoned mid-cutscene
+        if (level == GameProgress.Level) return;
+        level = GameProgress.Level;
+        hints = JsonUtility.FromJson<HintContent>(levelHintJsons[level - 1].text).hints;
+        currentIndex = -1;
+        advanceRoutine = StartCoroutine(ShowWhenReady(Mathf.Max(GameProgress.HintIndex, 0), 0f, false));
     }
 
     // Ticks a task of the current hint. Ids from other hints are ignored, so callers can
     // report a condition every frame without caring which hint is showing.
-    public void CompleteTask(string taskId)
+    public void CompleteTask(string taskId) => Complete(taskId, true);
+
+    private void Complete(string taskId, bool animate)
     {
         if (advanceRoutine != null) return;
         if (!tasksById.TryGetValue(taskId, out var task) || task.done) return;
         if (task.children.Count > 0) return; // A parent task only finishes through its subtasks.
 
         GameProgress.CompleteTask(taskId);
-        MarkDone(task);
+        MarkDone(task, animate);
         if (task.parent != null && task.parent.children.TrueForAll(child => child.done))
-            MarkDone(task.parent);
+            MarkDone(task.parent, animate);
 
         if (topTasks.TrueForAll(top => top.done))
-            advanceRoutine = StartCoroutine(ShowWhenReady(currentIndex + 1, nextHintDelay));
+            advanceRoutine = StartCoroutine(ShowWhenReady(currentIndex + 1, nextHintDelay, animate));
     }
 
-    private void MarkDone(TaskState task)
+    private void MarkDone(TaskState task, bool animate)
     {
         task.done = true;
-        task.row.SetDone(finishedBox);
+        if (!animate)
+        {
+            task.row.SetDone(false);
+            return;
+        }
+
+        // Boxes fill one at a time in the order their tasks finish, so a parent fills after its last subtask.
+        fillQueue.Enqueue(task.row);
+        if (fillRoutine == null) fillRoutine = StartCoroutine(PlayFills());
     }
 
-    private IEnumerator ShowWhenReady(int index, float delay)
+    private IEnumerator PlayFills()
     {
+        while (fillQueue.Count > 0)
+        {
+            var row = fillQueue.Dequeue();
+            row.SetDone(true);
+            yield return new WaitForSeconds(row.FillDuration);
+        }
+        fillRoutine = null;
+    }
+
+    // The next hint waits for the last box to finish filling, then a moment more. A hint finished in play,
+    // not restored from a save, gets a pencil tick once its last box is full.
+    private IEnumerator ShowWhenReady(int index, float delay, bool tick)
+    {
+        yield return new WaitUntil(() => fillRoutine == null);
+        if (tick) UISoundPlayer.Play(UISound.TaskDone);
         yield return new WaitForSeconds(delay);
+        yield return new WaitUntil(() => !Held);
+        if (cutscene != null) yield return new WaitUntil(() => !cutscene.IsPlaying);
         if (monologue != null) yield return new WaitUntil(() => !monologue.IsBusy);
         advanceRoutine = null;
         ShowHint(index);
@@ -158,15 +196,24 @@ public sealed class HintPopupUIManager : MonoBehaviour
 
         popupRoot.SetActive(true);
 
+        // The layout hands every text its width first, then each one evens out its lines within it.
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)popupRoot.transform);
+        if (hasHeading) BalancedTextWrap.Apply(headingText);
+        foreach (var task in tasksById.Values) task.row.BalanceLabel();
+
         // Tasks ticked before the game was saved come back ticked; if that finishes the hint, it moves on.
-        if (savedTasks == null) return;
-        foreach (string taskId in savedTasks) CompleteTask(taskId);
+        if (savedTasks == null)
+        {
+            UISoundPlayer.Play(UISound.PencilTap);
+            return;
+        }
+        foreach (string taskId in savedTasks) Complete(taskId, false);
     }
 
     private TaskState AddRow(string taskId, string text, int indent, TaskState parent)
     {
         var row = Instantiate(rowPrefab, rowsRoot, false);
-        row.Setup(text, indent, unfinishedBox);
+        row.Setup(text, indent);
 
         var task = new TaskState { row = row, parent = parent };
         tasksById[taskId] = task;

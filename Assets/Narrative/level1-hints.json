@@ -1,76 +1,104 @@
 {
   "hints": [
     {
-      "hintId": "T1",
+      "hintId": "T1.1",
       "heading": "",
       "tasks": [
         {
-          "taskId": "T1_storage_box",
+          "taskId": "T1.1_storage_box",
           "text": "Collect the items below from the Motorcycle's storage box",
           "subtasks": [
-            { "taskId": "T1_grandpa_diary", "text": "Grandpa's Diary" },
-            { "taskId": "T1_group_photo", "text": "Group Photo, new workers at the factory gate holding a banner that reads “Shitanjing Coal Washing Plant, New Workers of 1980”" },
-            { "taskId": "T1_lock_pick", "text": "Lock Pick" }
+            { "taskId": "T1.1_grandpa_diary", "text": "Grandpa's Diary" },
+            { "taskId": "T1.1_group_photo", "text": "Group Photo, taken when Grandpa joined the plant" },
+            { "taskId": "T1.1_lock_pick", "text": "Lock Pick" }
           ]
         }
       ]
     },
     {
-      "hintId": "T2",
+      "hintId": "T1.2",
       "heading": "",
       "tasks": [
-        { "taskId": "T2_open_panel", "text": "Press “Tab” to open the Player's Panel and get ready to look at what you just collected" }
+        { "taskId": "T1.2_open_panel", "text": "Press <sprite name=\"Tab\"> to open the Player's Panel" }
       ]
     },
     {
-      "hintId": "T3",
+      "hintId": "T1.3",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T1.3_diary_first_page", "text": "Read the first page of Grandpa's Diary" }
+      ]
+    },
+    {
+      "hintId": "T1.4",
       "heading": "",
       "tasks": [
         {
-          "taskId": "T3_group_photo",
+          "taskId": "T1.4_group_photo",
           "text": "Look at the Group Photo and arrange it",
           "subtasks": [
-            { "taskId": "T3_diary_first_page", "text": "Switch to the Grandpa's Diary tab and read the first page of Grandpa's Diary" },
-            { "taskId": "T3_add_to_scrapbook", "text": "Switch to the Photo Album tab and add the Group Photo from the Photo Album to the Scrapbook" },
-            { "taskId": "T3_place_in_scrapbook", "text": "Switch to the Scrapbook tab, move the Group Photo into the Scrapbook and arrange your Scrapbook freely" }
+            { "taskId": "T1.4_add_to_scrapbook", "text": "Switch to the Photo Album tab and add the Group Photo from the Photo Album to the Scrapbook" },
+            { "taskId": "T1.4_place_in_scrapbook", "text": "Switch to the Scrapbook tab, move the Group Photo into the Scrapbook and arrange your Scrapbook freely" }
           ]
         }
       ]
     },
     {
-      "hintId": "T4",
+      "hintId": "T1.5",
       "heading": "",
       "tasks": [
         {
-          "taskId": "T4_retake_photo",
+          "taskId": "T1.5_retake_photo",
           "text": "Retake the Group Photo at the factory gate",
           "subtasks": [
-            { "taskId": "T4_close_panel", "text": "Press “Tab” to close the Player's Panel" },
-            { "taskId": "T4_raise_camera", "text": "Press “1” to raise the Camera" },
-            { "taskId": "T4_match_photo", "text": "Step into the glowing circle in front of the factory gate and take a photo from the same angle as the Group Photo" }
+            { "taskId": "T1.5_close_panel", "text": "Press <sprite name=\"Tab\"> to close the Player's Panel" },
+            { "taskId": "T1.5_raise_camera", "text": "Press <sprite name=\"1\"> to raise the Camera" },
+            { "taskId": "T1.5_fullscreen", "text": "Press <sprite name=\"V\"> to switch the Camera to fullscreen" },
+            { "taskId": "T1.5_match_photo", "text": "Step into the glowing circle in front of the factory gate and take a photo from the same angle as the Group Photo" }
           ]
         }
       ]
     },
     {
-      "hintId": "T5",
+      "hintId": "T1.6",
       "heading": "",
       "tasks": [
-        { "taskId": "T5_view_lock_pick", "text": "Press “Tab” to open the Player's Panel and check the Lock Pick in the Backpack tab" }
+        {
+          "taskId": "T1.6_echo_photo",
+          "text": "Put the photo marked ECHO in the Scrapbook",
+          "subtasks": [
+            { "taskId": "T1.6_add_echo_to_scrapbook", "text": "Press <sprite name=\"Tab\"> to open the Player's Panel and add the photo marked ECHO from the Photo Album to the Scrapbook" },
+            { "taskId": "T1.6_place_echo_in_scrapbook", "text": "Switch to the Scrapbook tab and move the photo marked ECHO into the Scrapbook" }
+          ]
+        }
       ]
     },
     {
-      "hintId": "T6",
+      "hintId": "T1.7",
       "heading": "",
       "tasks": [
-        { "taskId": "T6_open_guardhouse", "text": "Use the Lock Pick to open the guardhouse" }
+        { "taskId": "T1.7_view_lock_pick", "text": "Press <sprite name=\"Tab\"> to open the Player's Panel, switch to the Backpack tab and click the Lock Pick to take a closer look" }
       ]
     },
     {
-      "hintId": "T8",
+      "hintId": "T1.8",
       "heading": "",
       "tasks": [
-        { "taskId": "T8_cut_gate_chain", "text": "Pick up the Bolt Cutter and cut the chain on the Factory Gate" }
+        { "taskId": "T1.8_open_guardhouse", "text": "Use the Lock Pick to open the guardhouse" }
+      ]
+    },
+    {
+      "hintId": "T1.10",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T1.10_cut_gate_chain", "text": "Pick up the Bolt Cutter and cut the chain on the Factory Gate" }
+      ]
+    },
+    {
+      "hintId": "T1.11",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T1.11_enter_plant", "text": "Walk through the Factory Gate into the plant" }
       ]
     }
   ]

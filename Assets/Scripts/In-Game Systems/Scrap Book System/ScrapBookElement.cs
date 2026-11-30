@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ScrapBookElement : MonoBehaviour, IBeginDragHandler, IDragHandler, IPointerClickHandler, IScrollHandler
+public class ScrapBookElement : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IScrollHandler
 {
     [Header("Constraints")]
     [SerializeField] private float minScale = 0.3f;
@@ -41,6 +41,7 @@ public class ScrapBookElement : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     {
         isRightDragging = eventData.button == PointerEventData.InputButton.Right;
         if (isRightDragging) lastPointerAngle = GetPointerAngle(eventData);
+        else UISoundPlayer.Play(UISound.PaperSlide);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -61,6 +62,11 @@ public class ScrapBookElement : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             lastPointerAngle = pointerAngle;
             ClampToCanvas();
         }
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (!isRightDragging) UISoundPlayer.Play(UISound.PaperDrop);
     }
 
     // --- Resize (scroll wheel) ---

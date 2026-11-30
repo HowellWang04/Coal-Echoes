@@ -7,7 +7,8 @@ public class EchoPhotoMark : MonoBehaviour
 {
     [SerializeField] private Image frameImage;
     [SerializeField] private GameObject stamp;
-    [SerializeField] private Color echoFrameColor = new Color(0.839f, 0.71f, 0.478f); // D6B57A, a touch warmer than the normal D8C397
+    // Multiplies the frame's own cream paper colour, so this only warms it a touch; any stronger and it melts into the yellow pages.
+    [SerializeField] private Color echoFrameColor = new Color(1f, 0.975f, 0.93f);
 
     public Transform Stamp => stamp.transform;
 

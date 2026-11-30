@@ -1,0 +1,62 @@
+{
+  "hints": [
+    {
+      "hintId": "T2.1",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T2.1_open_dormitory", "text": "Use the Lock Pick to open the dormitory entrance" }
+      ]
+    },
+    {
+      "hintId": "T2.3",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T2.3_find_map",
+          "text": "Find the map Jianguo drew of the way up",
+          "subtasks": [
+            { "taskId": "T2.3_check_diary", "text": "Open Grandpa's Diary and find where Jianguo kept the map" },
+            { "taskId": "T2.3_inspect_map", "text": "Find the map in Room 207, press <sprite name=\"E\"> to look it over and put it back" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T2.4",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T2.4_photo_map",
+          "text": "Take a clear photo of the map",
+          "subtasks": [
+            { "taskId": "T2.4_frame_map", "text": "Raise Focal Length until the map fills the frame" },
+            { "taskId": "T2.4_focus_map", "text": "Adjust Focus Distance until the writing is sharp" },
+            { "taskId": "T2.4_aperture_map", "text": "Raise Aperture until the whole map is sharp" },
+            { "taskId": "T2.4_take_photo", "text": "Take the photo when the frame turns yellow" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T2.5",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T2.5_map_photo",
+          "text": "Put the photo of the map in the Scrapbook",
+          "subtasks": [
+            { "taskId": "T2.5_add_to_scrapbook", "text": "Add the photo marked ECHO from the Photo Album to the Scrapbook" },
+            { "taskId": "T2.5_place_in_scrapbook", "text": "Switch to the Scrapbook tab and move it into the Scrapbook" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T2.6",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T2.6_leave_room", "text": "Leave Room 207 and head out the back of the dormitory" }
+      ]
+    }
+  ]
+}

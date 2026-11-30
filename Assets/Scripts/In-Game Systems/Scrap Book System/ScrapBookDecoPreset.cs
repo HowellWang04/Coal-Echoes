@@ -3,7 +3,8 @@ using UnityEngine;
 public enum DecoType
 {
     Sticker,
-    TextBox
+    TextBox,
+    Stamp  // ink stamp, placed and saved like a sticker
 }
 
 [CreateAssetMenu(fileName = "NewDecoPreset", menuName = "ScrapBook/Deco Preset")]

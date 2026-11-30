@@ -208,6 +208,51 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""InspectTranslate"",
+                    ""type"": ""Button"",
+                    ""id"": ""4b7d2c1e-9f3a-4e58-b6a1-2d8c5f0e7a93"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Skip"",
+                    ""type"": ""Button"",
+                    ""id"": ""7c2e9a41-5b3d-4f8e-a6c1-9d0b2e4f6a18"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MainMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""3f6d1b8e-9a2c-4e57-b0d4-6c8a1e2f7b93"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PanelPreviousPage"",
+                    ""type"": ""Button"",
+                    ""id"": ""6b1f3c2e-8d4a-4f7b-9c5e-1a2b3c4d5e61"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PanelNextPage"",
+                    ""type"": ""Button"",
+                    ""id"": ""7c2a4d3f-9e5b-4a8c-8d6f-2b3c4d5e6f72"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -356,23 +401,78 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""e4b81f6d-2a97-4c35-8e0f-5d1c7a3b9e62"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Skip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a8c2e5f1-7d3b-4b96-8e1a-2f5c9d7e4b06"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MainMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8d3b5e4a-1f6c-4b9d-9e7a-3c4d5e6f7a83"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PanelPreviousPage"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9e4c6f5b-2a7d-4c1e-8f8b-4d5e6f7a8b94"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PanelPreviousPage"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""af5d7a6c-3b8e-4d2f-9a9c-5e6f7a8b9ca5"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PanelNextPage"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b06e8b7d-4c9f-4e3a-8bad-6f7a8b9cadb6"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PanelNextPage"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""5c49beda-faa1-45b0-b2e4-5741f8506f93"",
                     ""path"": ""<Keyboard>/e"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Inspect"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""25ae3b09-a3c5-449d-9fde-173736324a98"",
-                    ""path"": ""<Keyboard>/escape"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Cancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -408,6 +508,45 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""InspectZoom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e3a9f6b2-5c7d-4a18-8e2f-7b1d9c4a6f05"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""InspectTranslate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Monologue"",
+            ""id"": ""77c8fa27-41b4-437e-a3a7-1fa34f9926cc"",
+            ""actions"": [
+                {
+                    ""name"": ""Advance"",
+                    ""type"": ""Button"",
+                    ""id"": ""73481d77-e0df-49f2-b833-517d34319210"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""8264db02-d711-4880-9bb0-3410fc0cb593"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Advance"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -429,11 +568,20 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Gameplay_Cancel = m_Gameplay.FindAction("Cancel", throwIfNotFound: true);
         m_Gameplay_InspectRotate = m_Gameplay.FindAction("InspectRotate", throwIfNotFound: true);
         m_Gameplay_InspectZoom = m_Gameplay.FindAction("InspectZoom", throwIfNotFound: true);
+        m_Gameplay_InspectTranslate = m_Gameplay.FindAction("InspectTranslate", throwIfNotFound: true);
+        m_Gameplay_Skip = m_Gameplay.FindAction("Skip", throwIfNotFound: true);
+        m_Gameplay_MainMenu = m_Gameplay.FindAction("MainMenu", throwIfNotFound: true);
+        m_Gameplay_PanelPreviousPage = m_Gameplay.FindAction("PanelPreviousPage", throwIfNotFound: true);
+        m_Gameplay_PanelNextPage = m_Gameplay.FindAction("PanelNextPage", throwIfNotFound: true);
+        // Monologue
+        m_Monologue = asset.FindActionMap("Monologue", throwIfNotFound: true);
+        m_Monologue_Advance = m_Monologue.FindAction("Advance", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
     {
         UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, PlayerControls.Gameplay.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Monologue.enabled, "This will cause a leak and performance issues, PlayerControls.Monologue.Disable() has not been called.");
     }
 
     /// <summary>
@@ -522,6 +670,11 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Cancel;
     private readonly InputAction m_Gameplay_InspectRotate;
     private readonly InputAction m_Gameplay_InspectZoom;
+    private readonly InputAction m_Gameplay_InspectTranslate;
+    private readonly InputAction m_Gameplay_Skip;
+    private readonly InputAction m_Gameplay_MainMenu;
+    private readonly InputAction m_Gameplay_PanelPreviousPage;
+    private readonly InputAction m_Gameplay_PanelNextPage;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -585,6 +738,26 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/InspectZoom".
         /// </summary>
         public InputAction @InspectZoom => m_Wrapper.m_Gameplay_InspectZoom;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/InspectTranslate".
+        /// </summary>
+        public InputAction @InspectTranslate => m_Wrapper.m_Gameplay_InspectTranslate;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/Skip".
+        /// </summary>
+        public InputAction @Skip => m_Wrapper.m_Gameplay_Skip;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/MainMenu".
+        /// </summary>
+        public InputAction @MainMenu => m_Wrapper.m_Gameplay_MainMenu;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/PanelPreviousPage".
+        /// </summary>
+        public InputAction @PanelPreviousPage => m_Wrapper.m_Gameplay_PanelPreviousPage;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/PanelNextPage".
+        /// </summary>
+        public InputAction @PanelNextPage => m_Wrapper.m_Gameplay_PanelNextPage;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -650,6 +823,21 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @InspectZoom.started += instance.OnInspectZoom;
             @InspectZoom.performed += instance.OnInspectZoom;
             @InspectZoom.canceled += instance.OnInspectZoom;
+            @InspectTranslate.started += instance.OnInspectTranslate;
+            @InspectTranslate.performed += instance.OnInspectTranslate;
+            @InspectTranslate.canceled += instance.OnInspectTranslate;
+            @Skip.started += instance.OnSkip;
+            @Skip.performed += instance.OnSkip;
+            @Skip.canceled += instance.OnSkip;
+            @MainMenu.started += instance.OnMainMenu;
+            @MainMenu.performed += instance.OnMainMenu;
+            @MainMenu.canceled += instance.OnMainMenu;
+            @PanelPreviousPage.started += instance.OnPanelPreviousPage;
+            @PanelPreviousPage.performed += instance.OnPanelPreviousPage;
+            @PanelPreviousPage.canceled += instance.OnPanelPreviousPage;
+            @PanelNextPage.started += instance.OnPanelNextPage;
+            @PanelNextPage.performed += instance.OnPanelNextPage;
+            @PanelNextPage.canceled += instance.OnPanelNextPage;
         }
 
         /// <summary>
@@ -700,6 +888,21 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @InspectZoom.started -= instance.OnInspectZoom;
             @InspectZoom.performed -= instance.OnInspectZoom;
             @InspectZoom.canceled -= instance.OnInspectZoom;
+            @InspectTranslate.started -= instance.OnInspectTranslate;
+            @InspectTranslate.performed -= instance.OnInspectTranslate;
+            @InspectTranslate.canceled -= instance.OnInspectTranslate;
+            @Skip.started -= instance.OnSkip;
+            @Skip.performed -= instance.OnSkip;
+            @Skip.canceled -= instance.OnSkip;
+            @MainMenu.started -= instance.OnMainMenu;
+            @MainMenu.performed -= instance.OnMainMenu;
+            @MainMenu.canceled -= instance.OnMainMenu;
+            @PanelPreviousPage.started -= instance.OnPanelPreviousPage;
+            @PanelPreviousPage.performed -= instance.OnPanelPreviousPage;
+            @PanelPreviousPage.canceled -= instance.OnPanelPreviousPage;
+            @PanelNextPage.started -= instance.OnPanelNextPage;
+            @PanelNextPage.performed -= instance.OnPanelNextPage;
+            @PanelNextPage.canceled -= instance.OnPanelNextPage;
         }
 
         /// <summary>
@@ -733,6 +936,102 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="GameplayActions" /> instance referencing this action map.
     /// </summary>
     public GameplayActions @Gameplay => new GameplayActions(this);
+
+    // Monologue
+    private readonly InputActionMap m_Monologue;
+    private List<IMonologueActions> m_MonologueActionsCallbackInterfaces = new List<IMonologueActions>();
+    private readonly InputAction m_Monologue_Advance;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Monologue".
+    /// </summary>
+    public struct MonologueActions
+    {
+        private @PlayerControls m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public MonologueActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Monologue/Advance".
+        /// </summary>
+        public InputAction @Advance => m_Wrapper.m_Monologue_Advance;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Monologue; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="MonologueActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(MonologueActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="MonologueActions" />
+        public void AddCallbacks(IMonologueActions instance)
+        {
+            if (instance == null || m_Wrapper.m_MonologueActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_MonologueActionsCallbackInterfaces.Add(instance);
+            @Advance.started += instance.OnAdvance;
+            @Advance.performed += instance.OnAdvance;
+            @Advance.canceled += instance.OnAdvance;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="MonologueActions" />
+        private void UnregisterCallbacks(IMonologueActions instance)
+        {
+            @Advance.started -= instance.OnAdvance;
+            @Advance.performed -= instance.OnAdvance;
+            @Advance.canceled -= instance.OnAdvance;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MonologueActions.UnregisterCallbacks(IMonologueActions)" />.
+        /// </summary>
+        /// <seealso cref="MonologueActions.UnregisterCallbacks(IMonologueActions)" />
+        public void RemoveCallbacks(IMonologueActions instance)
+        {
+            if (m_Wrapper.m_MonologueActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="MonologueActions.AddCallbacks(IMonologueActions)" />
+        /// <seealso cref="MonologueActions.RemoveCallbacks(IMonologueActions)" />
+        /// <seealso cref="MonologueActions.UnregisterCallbacks(IMonologueActions)" />
+        public void SetCallbacks(IMonologueActions instance)
+        {
+            foreach (var item in m_Wrapper.m_MonologueActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_MonologueActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="MonologueActions" /> instance referencing this action map.
+    /// </summary>
+    public MonologueActions @Monologue => new MonologueActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Gameplay" which allows adding and removing callbacks.
     /// </summary>
@@ -831,5 +1130,55 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnInspectZoom(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "InspectTranslate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInspectTranslate(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Skip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkip(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MainMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMainMenu(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PanelPreviousPage" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPanelPreviousPage(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PanelNextPage" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPanelNextPage(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Monologue" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="MonologueActions.AddCallbacks(IMonologueActions)" />
+    /// <seealso cref="MonologueActions.RemoveCallbacks(IMonologueActions)" />
+    public interface IMonologueActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Advance" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAdvance(InputAction.CallbackContext context);
     }
 }

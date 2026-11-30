@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -41,6 +42,31 @@ public class CameraTweakUIManager : MonoBehaviour
     [SerializeField] private TMP_Text focusDistanceText;
     [SerializeField] private float minFocusDistance = 0.1f;
     [SerializeField] private float maxFocusDistance = 1000f;
+
+    // Yellow bands on the three sliders mark the settings that would frame and focus a guide target and keep
+    // all of it sharp: the Room 207 map and the two photos from the ridge, each an active echo only while its
+    // hint waits for the photo, so one at most is guided at a time.
+    [Header("Echo Range Bands")]
+    [SerializeField] private EchoTargetDetector echoTargetDetector;
+    [SerializeField] private EchoTrigger[] rangeGuideTargets;
+    [SerializeField] private RectTransform focalLengthBand;
+    [SerializeField] private RectTransform apertureBand;
+    [SerializeField] private RectTransform focusDistanceBand;
+    // When a slider's handle enters its band, the band hops: it grows taller, then settles with a small squash.
+    [SerializeField] private float bandHopHeight = 2f;
+    [SerializeField] private float bandHopDuration = .45f;
+    // While the handle is still outside its band, the band beats like a pulse, two quick swells then a rest,
+    // so the eye goes to it; it holds still once the handle is inside.
+    [SerializeField] private float bandPulseHeight = .7f;
+    [SerializeField] private float bandPulsePeriod = 1.1f;
+    // Focus assist: while the guide target is in the frame and the dial is within its focus tolerance, the lens
+    // glides onto the target, so a setting that counts also looks sharp, during the task and after the photo.
+    // This is how fast it glides there and back.
+    [SerializeField] private float focusAssistSpeed = 10f;
+
+    private bool focalInBand;
+    private bool apertureInBand;
+    private bool focusInBand;
 
     [Header("Vignette")]
     [SerializeField] private Slider vignetteSlider;
@@ -92,6 +118,13 @@ public class CameraTweakUIManager : MonoBehaviour
     // 35mm full-frame sensor height (24mm)
     private const float SensorHalfHeight = 12f;
 
+    // The distance the slider reads. Echo focus is judged by it; the lens itself may sit on the guide target
+    // while focus assist holds it there.
+    public float FocusDistance => dialedFocusDistance;
+    public float MaxAperture => maxAperture;
+    private float dialedFocusDistance;
+    private float lensFocusDistance;
+
     private void Awake()
     {
         if (gridToggle != null) gridToggle.SetIsOnWithoutNotify(false);
@@ -118,6 +151,8 @@ public class CameraTweakUIManager : MonoBehaviour
             fullscreenVolume.profile.TryGet(out fullscreenColorAdjustments);
             fullscreenVolume.profile.TryGet(out fullscreenBloom);
         }
+        DepthOfField startDof = previewDepthOfField != null ? previewDepthOfField : fullscreenDepthOfField;
+        if (startDof != null) dialedFocusDistance = lensFocusDistance = startDof.focusDistance.value;
         if (photoCamera != null)
         {
             float fieldOfView = photoCamera.fieldOfView;
@@ -188,10 +223,30 @@ public class CameraTweakUIManager : MonoBehaviour
             SyncSaturationSlider();
         }
 
+        // One wheel notch moves a reading by the smallest amount it shows: 1 mm, f/0.1, 0.1 m (1 m from 100 m),
+        // 1 %, 0.1 EV, 1 % and 1.
+        AddWheelStep(focalLengthSlider, (value, direction) =>
+            LogStep(value, direction, minFocalLength, maxFocalLength, _ => 1f));
+        AddWheelStep(apertureSlider, (value, direction) =>
+            LogStep(value, direction, minAperture, maxAperture, _ => 0.1f));
+        AddWheelStep(focusDistanceSlider, (value, direction) =>
+            LogStep(value, direction, minFocusDistance, maxFocusDistance,
+                distance => (direction > 0 ? distance >= 99.95f : distance > 100.05f) ? 1f : 0.1f));
+        AddWheelStep(vignetteSlider, (value, direction) => NextOnGrid(value, direction, 0.01f));
+        AddWheelStep(exposureSlider, (value, direction) => NextOnGrid(value, direction, 0.1f));
+        AddWheelStep(bloomSlider, (value, direction) =>
+            minBloom + NextOnGrid(value - minBloom, direction, (maxBloom - minBloom) * 0.01f));
+        AddWheelStep(saturationSlider, (value, direction) => NextOnGrid(value, direction, 1f));
+
         if (cameraTabButton != null) cameraTabButton.onClick.AddListener(ShowCameraTab);
         if (postTabButton != null)   postTabButton.onClick.AddListener(ShowPostTab);
         if (resetButton != null)     resetButton.onClick.AddListener(ResetCameraTweaks);
         if (gridToggle != null)      gridToggle.onValueChanged.AddListener(OnGridToggleChanged);
+        // These keep the camera's mechanical click instead of the UI's pencil, see UIAnimationScope.ownSoundButtons.
+        if (cameraTabButton != null) cameraTabButton.onClick.AddListener(PlayButtonSound);
+        if (postTabButton != null)   postTabButton.onClick.AddListener(PlayButtonSound);
+        if (resetButton != null)     resetButton.onClick.AddListener(PlayButtonSound);
+        if (gridToggle != null)      gridToggle.onValueChanged.AddListener(PlayToggleSound);
 
         ShowCameraTab();
     }
@@ -212,7 +267,157 @@ public class CameraTweakUIManager : MonoBehaviour
         if (postTabButton != null)     postTabButton.onClick.RemoveListener(ShowPostTab);
         if (resetButton != null)       resetButton.onClick.RemoveListener(ResetCameraTweaks);
         if (gridToggle != null)        gridToggle.onValueChanged.RemoveListener(OnGridToggleChanged);
+        if (cameraTabButton != null)   cameraTabButton.onClick.RemoveListener(PlayButtonSound);
+        if (postTabButton != null)     postTabButton.onClick.RemoveListener(PlayButtonSound);
+        if (resetButton != null)       resetButton.onClick.RemoveListener(PlayButtonSound);
+        if (gridToggle != null)        gridToggle.onValueChanged.RemoveListener(PlayToggleSound);
     }
+
+    // ── Echo Range Bands ──────────────────────────────────────────
+
+    private void Update()
+    {
+        float minFocal = 0f, maxFocal = 0f, nearFocus = 0f, farFocus = 0f;
+        EchoTrigger guided = null;
+        if (echoTargetDetector != null)
+            foreach (var target in rangeGuideTargets)
+                if (echoTargetDetector.TryGetLensRange(target, out minFocal, out maxFocal, out nearFocus, out farFocus))
+                {
+                    guided = target;
+                    break;
+                }
+        bool show = guided != null;
+        // From the f-number that keeps the whole sheet sharp to the slider's end; no band for a target that asks none.
+        float apertureNeeded = show ? echoTargetDetector.ApertureNeeded(guided) : 0f;
+        bool focalShown = ShowBand(focalLengthBand, show, minFocal, maxFocal, minFocalLength, maxFocalLength);
+        bool apertureShown = ShowBand(apertureBand, apertureNeeded > 0f, apertureNeeded, maxAperture, minAperture, maxAperture);
+        // A target that needs no focus gives an empty window, which hides the band.
+        bool focusShown = ShowBand(focusDistanceBand, show, nearFocus, farFocus, minFocusDistance, maxFocusDistance);
+        focalInBand = HopOnEntry(focalLengthBand, focalLengthSlider, focalShown, focalInBand);
+        apertureInBand = HopOnEntry(apertureBand, apertureSlider, apertureShown, apertureInBand);
+        focusInBand = HopOnEntry(focusDistanceBand, focusDistanceSlider, focusShown, focusInBand);
+        Pulse(focalLengthBand, focalShown, focalInBand);
+        Pulse(apertureBand, apertureShown, apertureInBand);
+        Pulse(focusDistanceBand, focusShown, focusInBand);
+
+        // Unlike the bands, assist outlasts the echo: once the map is photographed it still pulls the lens onto it.
+        // Only a target judged by a focus tolerance gets it; the ridge photos go by the blur circle, which is sharp
+        // as it is.
+        float targetDepth = 0f;
+        bool assist = false;
+        if (echoTargetDetector != null)
+            foreach (var target in rangeGuideTargets)
+            {
+                assist = target.FocusTolerance > 0f && echoTargetDetector.TryGetFocusDepth(target, out targetDepth)
+                    && Mathf.Abs(dialedFocusDistance - targetDepth) <= target.FocusTolerance;
+                if (assist) break;
+            }
+        float lensTarget = assist ? targetDepth : dialedFocusDistance;
+        if (lensFocusDistance != lensTarget)
+        {
+            lensFocusDistance = Mathf.Lerp(lensFocusDistance, lensTarget, 1f - Mathf.Exp(-focusAssistSpeed * Time.unscaledDeltaTime));
+            if (Mathf.Abs(lensFocusDistance - lensTarget) < .001f) lensFocusDistance = lensTarget;
+            ApplyLensFocus(lensFocusDistance);
+        }
+    }
+
+    private bool HopOnEntry(RectTransform band, Slider slider, bool shown, bool wasInside)
+    {
+        if (band == null || slider == null) return false;
+        float value = slider.normalizedValue;
+        bool inside = shown && value >= band.anchorMin.x && value <= band.anchorMax.x;
+        if (inside && !wasInside) Hop(band);
+        return inside;
+    }
+
+    private void Pulse(RectTransform band, bool shown, bool inside)
+    {
+        if (band == null || !shown || DOTween.IsTweening(band)) return;
+        float height = 1f;
+        if (!inside)
+        {
+            float phase = Time.unscaledTime / bandPulsePeriod % 1f;
+            height += bandPulseHeight * (Beat(phase, .1f) + .6f * Beat(phase, .3f));
+        }
+        band.localScale = new Vector3(1f, height, 1f);
+    }
+
+    private static float Beat(float phase, float at)
+    {
+        float d = (phase - at) / .06f;
+        return Mathf.Exp(-d * d);
+    }
+
+    // A quick rise eased out like a throw, then a fall that overshoots a little below its height and settles.
+    private void Hop(RectTransform band)
+    {
+        band.DOKill();
+        band.localScale = Vector3.one;
+        DOTween.Sequence()
+            .Append(band.DOScaleY(bandHopHeight, bandHopDuration * .3f).SetEase(Ease.OutQuad))
+            .Append(band.DOScaleY(1f, bandHopDuration * .7f).SetEase(Ease.OutBack, 2.5f))
+            .SetTarget(band)
+            .SetUpdate(true);
+    }
+
+    // The band spans the readings from low to high on the slider's log scale; nothing reachable hides it.
+    private static bool ShowBand(RectTransform band, bool show, float low, float high, float min, float max)
+    {
+        if (band == null) return false;
+        low = Mathf.Max(low, min);
+        high = Mathf.Min(high, max);
+        show &= low < high;
+        if (band.gameObject.activeSelf != show) band.gameObject.SetActive(show);
+        if (!show)
+        {
+            band.DOKill();
+            band.localScale = Vector3.one;
+            return false;
+        }
+        band.anchorMin = new Vector2(Mathf.Log(low / min) / Mathf.Log(max / min), band.anchorMin.y);
+        band.anchorMax = new Vector2(Mathf.Log(high / min) / Mathf.Log(max / min), band.anchorMax.y);
+        return true;
+    }
+
+    // ── Sounds ────────────────────────────────────────────────────
+
+    // A slider ticks each time its reading changes, so the clicks follow the numbers like detents on a lens ring.
+    private static void ShowReading(TMP_Text label, string reading)
+    {
+        if (label == null || label.text == reading) return;
+        label.text = reading;
+        CameraSoundPlayer.Play(CameraSound.Dial);
+    }
+
+    private static void PlayButtonSound() => CameraSoundPlayer.Play(CameraSound.Button);
+
+    // ── Wheel ─────────────────────────────────────────────────────
+
+    private static void AddWheelStep(Slider slider, System.Func<float, int, float> step)
+    {
+        if (slider == null) return;
+        var wheel = slider.GetComponent<SliderWheelStep>();
+        if (wheel == null) wheel = slider.gameObject.AddComponent<SliderWheelStep>();
+        wheel.Step = step;
+    }
+
+    // The next multiple of unit strictly past x, so a notch always moves even from an off-grid drag.
+    private static float NextOnGrid(float x, int direction, float unit)
+    {
+        float steps = x / unit;
+        steps = direction > 0 ? Mathf.Floor(steps + 1e-3f) + 1f : Mathf.Ceil(steps - 1e-3f) - 1f;
+        return steps * unit;
+    }
+
+    // For sliders that read on a log scale: step the real reading, then map it back to the slider.
+    private static float LogStep(float value, int direction, float min, float max, System.Func<float, float> unitAt)
+    {
+        float reading = min * Mathf.Pow(max / min, value);
+        float next = Mathf.Clamp(NextOnGrid(reading, direction, unitAt(reading)), min, max);
+        return Mathf.Log(next / min) / Mathf.Log(max / min);
+    }
+
+    private static void PlayToggleSound(bool isOn) => CameraSoundPlayer.Play(CameraSound.Button);
 
     // ── Focal Length ────────────────────────────────────────────
 
@@ -228,7 +433,7 @@ public class CameraTweakUIManager : MonoBehaviour
         float mm = minFocalLength * Mathf.Pow(maxFocalLength / minFocalLength, value);
         photoCamera.focalLength = mm;
         photoCamera.fieldOfView = FovFromFocalLength(mm);
-        if (focalLengthText != null) focalLengthText.text = $"{mm:F0}mm";
+        ShowReading(focalLengthText, $"{mm:F0}mm");
     }
 
     private void SyncFocalLengthSlider()
@@ -246,7 +451,7 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         float aperture = minAperture * Mathf.Pow(maxAperture / minAperture, value);
         if (photoCamera != null) photoCamera.aperture = aperture;
-        if (apertureText != null) apertureText.text = $"{aperture:F1}";
+        ShowReading(apertureText, $"{aperture:F1}");
     }
 
     private void SyncApertureSlider()
@@ -264,10 +469,13 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         float distance = minFocusDistance * Mathf.Pow(maxFocusDistance / minFocusDistance, value);
         SetFocusDistance(distance);
-        if (focusDistanceText != null) focusDistanceText.text = distance >= 100f ? $"{distance:F0} m" : $"{distance:F1} m";
+        ShowReading(focusDistanceText, distance >= 100f ? $"{distance:F0} m" : $"{distance:F1} m");
     }
 
-    private void SetFocusDistance(float distance)
+    // The dial changes at once; the lens follows it in Update, easing onto the guide target when focus assist holds.
+    private void SetFocusDistance(float distance) => dialedFocusDistance = distance;
+
+    private void ApplyLensFocus(float distance)
     {
         if (previewDepthOfField != null) previewDepthOfField.focusDistance.Override(distance);
         if (fullscreenDepthOfField != null) fullscreenDepthOfField.focusDistance.Override(distance);
@@ -275,9 +483,8 @@ public class CameraTweakUIManager : MonoBehaviour
 
     private void SyncFocusDistanceSlider()
     {
-        DepthOfField dof = previewDepthOfField != null ? previewDepthOfField : fullscreenDepthOfField;
-        if (dof == null || focusDistanceSlider == null) return;
-        float distance = Mathf.Clamp(dof.focusDistance.value, minFocusDistance, maxFocusDistance);
+        if (focusDistanceSlider == null) return;
+        float distance = Mathf.Clamp(dialedFocusDistance, minFocusDistance, maxFocusDistance);
         float value = Mathf.Log(distance / minFocusDistance) / Mathf.Log(maxFocusDistance / minFocusDistance);
         focusDistanceSlider.SetValueWithoutNotify(value);
         if (focusDistanceText != null) focusDistanceText.text = distance >= 100f ? $"{distance:F0} m" : $"{distance:F1} m";
@@ -287,7 +494,7 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         if (previewVignette != null) previewVignette.intensity.Override(value);
         if (fullscreenVignette != null) fullscreenVignette.intensity.Override(value);
-        if (vignetteText != null) vignetteText.text = value <= 0f ? "Off" : $"{value * 100f:F0}%";
+        ShowReading(vignetteText, value <= 0f ? "Off" : $"{value * 100f:F0}%");
     }
 
     private void SyncVignetteSlider()
@@ -304,7 +511,7 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         if (previewColorAdjustments != null) previewColorAdjustments.postExposure.Override(value);
         if (fullscreenColorAdjustments != null) fullscreenColorAdjustments.postExposure.Override(value);
-        if (exposureText != null) exposureText.text = $"{value:+0.0;−0.0;0.0} EV";
+        ShowReading(exposureText, $"{value:+0.0;−0.0;0.0} EV");
     }
 
     private void SyncExposureSlider()
@@ -323,7 +530,7 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         if (previewBloom != null) previewBloom.intensity.Override(Mathf.InverseLerp(minBloom, maxBloom, value));
         if (fullscreenBloom != null) fullscreenBloom.intensity.Override(Mathf.InverseLerp(minBloom, maxBloom, value));
-        if (bloomText != null) bloomText.text = value <= minBloom ? "Off" : $"{Mathf.InverseLerp(minBloom, maxBloom, value) * 100f:F0}%";
+        ShowReading(bloomText, value <= minBloom ? "Off" : $"{Mathf.InverseLerp(minBloom, maxBloom, value) * 100f:F0}%");
     }
 
     private void SyncBloomSlider()
@@ -341,7 +548,7 @@ public class CameraTweakUIManager : MonoBehaviour
     {
         if (previewColorAdjustments != null) previewColorAdjustments.saturation.Override(value);
         if (fullscreenColorAdjustments != null) fullscreenColorAdjustments.saturation.Override(value);
-        if (saturationText != null) saturationText.text = Mathf.RoundToInt(value) == 0 ? "Normal" : $"{value:+0;−0;0}";
+        ShowReading(saturationText, Mathf.RoundToInt(value) == 0 ? "Normal" : $"{value:+0;−0;0}");
     }
 
     private void SyncSaturationSlider()
@@ -437,6 +644,8 @@ public class CameraTweakUIManager : MonoBehaviour
         }
         if (photoCamera != null) photoCamera.aperture = defaultAperture;
         SetFocusDistance(defaultFocusDistance);
+        lensFocusDistance = defaultFocusDistance;
+        ApplyLensFocus(defaultFocusDistance);
         if (previewVignette != null) previewVignette.intensity.Override(defaultVignetteIntensity);
         if (fullscreenVignette != null) fullscreenVignette.intensity.Override(defaultVignetteIntensity);
         if (previewColorAdjustments != null)

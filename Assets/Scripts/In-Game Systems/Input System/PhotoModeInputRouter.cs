@@ -20,6 +20,15 @@ public sealed class PhotoModeInputRouter : MonoBehaviour
     private bool cursorMode = false;
     private float enterTime;
 
+    public bool CameraUp => cameraSystemManager.CurrentState != CameraModeState.Disabled;
+    // Right click in the fullscreen view frees the cursor for the camera settings, and right click again takes it back.
+    public bool CursorMode => cursorMode;
+
+    // True while the camera is being raised or lowered, switching views or taking a shot; LowerCamera waits for this.
+    public bool CameraBusy => cameraSystemManager.IsViewTransitioning
+        || cameraSystemManager.CurrentState == CameraModeState.Capturing
+        || (cameraRaiseAnimationHandler != null && cameraRaiseAnimationHandler.IsAnimating);
+
     private void OnEnable()
     {
         if (inputProvider == null) return;
@@ -79,12 +88,18 @@ public sealed class PhotoModeInputRouter : MonoBehaviour
         }
         else
         {
-            if (cursorMode) ExitCursorMode();
-            shutter.Disable();
-            cameraSystemManager.ExitCameraMode();
-            if (cameraRaiseAnimationHandler != null)
-                cameraRaiseAnimationHandler.PlayLower(null);
+            LowerCamera();
         }
+    }
+
+    // Puts the camera away as the camera key does; a script lowering it before a cutscene waits until CameraBusy is false.
+    public void LowerCamera()
+    {
+        if (cursorMode) ExitCursorMode();
+        shutter.Disable();
+        cameraSystemManager.ExitCameraMode();
+        if (cameraRaiseAnimationHandler != null)
+            cameraRaiseAnimationHandler.PlayLower(null);
     }
 
     private void OnCameraViewTogglePerformed(InputAction.CallbackContext ctx)

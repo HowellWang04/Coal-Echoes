@@ -15,6 +15,8 @@ public class EchoPhotoEntry
     [FormerlySerializedAs("diaryContents")]
     public List<string> scrapbookContents = new();
     public EchoNoteLayout noteLayout = new(); // entries saved before this field load with the default layout
+    // Writing in the photo with its English, for an echo on a sheet such as the map in Room 207; empty otherwise.
+    public List<PhotoTranslationSpot> translations = new();
 }
 
 [Serializable]
@@ -42,8 +44,9 @@ public static class EchoPhotoStorage
         File.WriteAllText(ManifestPath, JsonUtility.ToJson(manifest, true));
     }
 
-    // Record the Echo scrapbook texts a photo captured and where its note sits.
-    public static void Save(string fileName, List<string> scrapbookContents, EchoNoteLayout noteLayout)
+    // Record the Echo scrapbook texts a photo captured, where its note sits, and any writing to translate in it.
+    public static void Save(string fileName, List<string> scrapbookContents, EchoNoteLayout noteLayout,
+        List<PhotoTranslationSpot> translations = null)
     {
         if (string.IsNullOrEmpty(fileName) || scrapbookContents == null || scrapbookContents.Count == 0) return;
 
@@ -57,6 +60,7 @@ public static class EchoPhotoStorage
         }
         entry.scrapbookContents = new List<string>(scrapbookContents);
         entry.noteLayout = noteLayout;
+        entry.translations = translations ?? new List<PhotoTranslationSpot>();
 
         SaveManifest(manifest);
     }

@@ -27,11 +27,18 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
     [SerializeField] private RectTransform topBar;
     [SerializeField] private RectTransform bottomBar;
     [SerializeField] private CanvasGroup chapterTitle;
+    [SerializeField] private ChapterTitleWriter chapterTitleWriter;
     [SerializeField] private OpeningSceneState sceneState;
+    [SerializeField] private MenuAmbience ambience;
+    [SerializeField] private OpeningSkyMotion skyMotion;
 
     private const float NormalSpeed = 32f;
     private const float AcceleratedSpeed = 128f;
     private const float CameraDuration = 1.5f;
+    // The menu camera sits inside a cableway tower; tilting up and to the left keeps the tower top
+    // and its cable out of frame, and the sky it ends on also hides the jump to the player.
+    private const float SkyPitch = -65f;
+    private const float SkyYawOffset = -45f;
     private const float TextFadeDuration = 0.35f;
     private const float CinemaAspect = 2.39f;
     private const float ChapterTitleHold = 2f;
@@ -75,7 +82,7 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
         var screen = ((RectTransform)transform).rect;
         float barHeight = Mathf.Max(0f, (screen.height - screen.width / CinemaAspect) * .5f);
         letterboxTween = TweenLetterbox(barHeight);
-        var skyRotation = new Vector3(-85f, openingCamera.transform.eulerAngles.y, 0f);
+        var skyRotation = new Vector3(SkyPitch, openingCamera.transform.eulerAngles.y + SkyYawOffset, 0f);
         cameraTween = openingCamera.transform.DORotate(skyRotation, CameraDuration)
             .SetEase(Ease.InOutSine).SetUpdate(true);
         yield return cameraTween.WaitForCompletion(true);
@@ -83,6 +90,7 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
         // Move between the separate menu and player locations while only sky is visible,
         // and bring back the present: the motorcycle, the closed gate and its chain.
         openingCamera.transform.position = playerCamera.transform.position;
+        skyMotion.HideSand();
         sceneState.Restore();
         backdropTween = backdrop.DOFade(0.45f, TextFadeDuration).SetUpdate(true);
         var content = JsonUtility.FromJson<OpeningContent>(narration.text);
@@ -105,17 +113,22 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
 
         openingCamera.GetComponent<HDAdditionalCameraData>().volumeLayerMask =
             playerCamera.GetComponent<HDAdditionalCameraData>().volumeLayerMask;
+        ambience.Land();
         cameraTween = DOTween.Sequence()
             .Join(openingCamera.transform.DORotate(playerCamera.transform.eulerAngles, CameraDuration)
                 .SetEase(Ease.InOutSine))
             .Join(openingCamera.DOFieldOfView(playerCamera.fieldOfView, CameraDuration)
                 .SetEase(Ease.InOutSine))
             .Join(TweenLetterbox(0f))
-            .Join(chapterTitle.DOFade(1f, CameraDuration).SetEase(Ease.InOutSine))
             .SetUpdate(true);
-        yield return cameraTween.WaitForCompletion(true);
+        var sandTween = skyMotion.ReturnSand(CameraDuration);
+        if (sandTween != null) ((Sequence)cameraTween).Join(sandTween.SetEase(Ease.InOutSine));
 
-        // The chapter title fades in with the widening frame, holds, then fades before control returns.
+        // The chapter title is written in as the frame widens, holds, then fades before control returns.
+        chapterTitleTween = chapterTitleWriter.Write().SetUpdate(true);
+        chapterTitle.alpha = 1f;
+        yield return cameraTween.WaitForCompletion(true);
+        yield return chapterTitleTween.WaitForCompletion(true);
         yield return new WaitForSecondsRealtime(ChapterTitleHold);
         chapterTitleTween = chapterTitle.DOFade(0f, ChapterTitleFadeOut).SetEase(Ease.InOutSine).SetUpdate(true);
         yield return chapterTitleTween.WaitForCompletion(true);
@@ -147,7 +160,7 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
         visibleCharacters = 0f;
         bodyText.text = paragraph;
         bodyText.maxVisibleCharacters = 0;
-        bodyText.ForceMeshUpdate();
+        BalancedTextWrap.Apply(bodyText);
         continueArrow.anchoredPosition = arrowPosition;
     }
 
@@ -179,8 +192,11 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
 
         if (phase == Phase.Typing)
             accelerated = true;
-        else if (phase == Phase.WaitingForClick)
+        else if (phase == Phase.WaitingForClick && !advanceRequested)
+        {
             advanceRequested = true;
+            UISoundPlayer.Play(UISound.PaperSlide);
+        }
     }
 
     private void OnDisable()
@@ -192,6 +208,8 @@ public sealed class OpeningSequenceUI : MonoBehaviour, IPointerClickHandler
         arrowTween?.Kill();
         letterboxTween?.Kill();
         chapterTitleTween?.Kill();
+        // The newspaper that owns the sky motion is already off by now, so the sand is put back from here.
+        skyMotion.ShowSand();
         phase = Phase.Idle;
         onComplete = null;
     }

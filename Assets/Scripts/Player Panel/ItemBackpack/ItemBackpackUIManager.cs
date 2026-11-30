@@ -68,7 +68,11 @@ public class ItemBackpackUIManager : MonoBehaviour
             var slot = Instantiate(slotPrefab, slotContainer);
             slot.Setup(item, inspectUI, playerCamera, DisableScroll);
             if (uiAnimationScope != null && slot.SlotButton != null)
+            {
                 uiAnimationScope.RegisterButton(slot.SlotButton);
+                // Opening the item makes its own pick up sound, so the row adds no pencil click.
+                if (slot.SlotButton.TryGetComponent(out UIButtonTweenFeedback feedback)) feedback.UseOwnSound();
+            }
         }
     }
 }

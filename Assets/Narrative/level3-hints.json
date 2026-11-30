@@ -1,0 +1,32 @@
+{
+  "hints": [
+    {
+      "hintId": "T3.1",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T3.1_reach_station", "text": "Follow Jianguo's path to the lower station" }
+      ]
+    },
+    {
+      "hintId": "T3.2",
+      "heading": "",
+      "tasks": [
+        {
+          "taskId": "T3.2_start_cableway",
+          "text": "Get the cableway moving again",
+          "subtasks": [
+            { "taskId": "T3.2_pick_up_oil", "text": "Pick up the Oil Can next to the motor" },
+            { "taskId": "T3.2_oil_motor", "text": "Oil the motor with the Oil Can" }
+          ]
+        }
+      ]
+    },
+    {
+      "hintId": "T3.4",
+      "heading": "",
+      "tasks": [
+        { "taskId": "T3.4_board_bucket", "text": "Climb into a bucket heading up the mountain" }
+      ]
+    }
+  ]
+}

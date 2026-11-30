@@ -25,57 +25,118 @@ public class InspectUIManager : MonoBehaviour
     [SerializeField] private float flyDuration = 0.35f;
     [SerializeField, Min(0.01f)] private float clearanceStep = 0.05f;   // how far in each try moves the copy
 
+    // Every inspected item is drawn by its own camera into a texture shown above a dimming, so the
+    // scene or the Player's Panel behind it goes dark. A scene item is drawn there from the moment
+    // it is picked up, so it rises out of the dimmed scene.
+    [Header("Backpack View")]
+    [SerializeField] private Camera backpackViewCamera;   // sees only the inspect layer, clears to transparent
+    [SerializeField] private GameObject backpackView;     // the dimming and the RawImage, under the inspect UI
+    [SerializeField] private RawImage backpackViewImage;
+
+    // Paper is read rather than looked at, and in the sun its copy washed out, so a sheet with writing on it
+    // (one with a PaperTranslation) is shown in its own colours, whatever light falls on it.
+    [Header("Paper")]
+    [SerializeField] private Shader paperShader;   // HDRP/Unlit
+    [SerializeField] private Color paperColor = new Color(.85f, .85f, .85f, 1f);
+
     public bool IsInspecting { get; private set; }
-    // The E that puts an item down must not pick the next one up in the same frame.
+    // Nothing picks the next item up in the frame one is put down.
     public bool StoppedThisFrame => stoppedFrame == Time.frameCount;
     public event Action OnInspectStopped;
+    // The copy in front of the camera while inspecting, and the camera looking at it.
+    public GameObject InspectedCopy => inspectClone;
+    public Camera InspectCamera => currentCamera;
 
     private GameObject inspectClone;
     private Camera currentCamera;
     private GameObject putBackTarget;   // scene item hidden while its copy is inspected
     private InspectableItem inspectedItem;
+    private InspectMaterial inspectMaterial;
+    private AudioClip putDownClip;      // the scene item's own put back sound, if it has one
     private Tween pickUpTween;
     private readonly Collider[] overlaps = new Collider[16];
     private readonly RaycastHit[] sightHits = new RaycastHit[16];
-    private int startedFrame = -1;
     private int stoppedFrame = -1;
+    private RenderTexture backpackViewTexture;
+    // One unlit copy of each paper material, made the first time that sheet is picked up.
+    private readonly System.Collections.Generic.Dictionary<Material, Material> unlitPaper = new();
 
     private CursorLockMode prevLockState;
     private bool prevCursorVisible;
+    private bool prevMovementControl;   // false when a backpack item is opened with the Player's Panel up
 
     // Scene items are picked up: the copy flies from where the item lies to the camera.
     public void StartInspect(InspectableItem item, Camera cam)
     {
         if (IsInspecting) return;
         StartInspect(item.itemName, item.itemDescription, item.gameObject,
-            item.inspectDistance, item.inspectScale, item.inspectRotationOffset, cam, true);
+            item.inspectDistance, item.inspectMinDistance, item.inspectMaxDistance,
+            item.inspectScale, item.inspectRotationOffset, cam, true);
         // Tools go into the backpack, so only items that stay in the scene are put back.
         if (item.backpackItem == null) putBackTarget = item.gameObject;
         inspectedItem = item;
+        inspectMaterial = item.material;
+        putDownClip = item.putDownSound;
+        InspectSoundPlayer.Play(item.material, true, item.pickUpSound);
         bool hasText = !string.IsNullOrEmpty(item.readText);
         if (readTextPanel != null) readTextPanel.SetActive(hasText);
         if (hasText && readText != null) readText.text = item.readText;
+        ShowBackpackView(cam);
     }
 
     public void StartInspect(BackpackItemDefinition item, Camera cam)
     {
+        if (IsInspecting) return;
         StartInspect(item.DisplayName, item.Usage, item.InspectPrefab,
-            item.InspectDistance, item.InspectScale, item.InspectRotationOffset, cam, false);
+            item.InspectDistance, item.InspectMinDistance, item.InspectMaxDistance,
+            item.InspectScale, item.InspectRotationOffset, cam, false);
+        inspectMaterial = item.Material;
+        putDownClip = null;
+        InspectSoundPlayer.Play(item.Material, true);
+        ShowBackpackView(cam);
+    }
+
+    private void ShowBackpackView(Camera cam)
+    {
+        if (backpackViewCamera == null) return;
+        backpackViewTexture = new RenderTexture(Screen.width, Screen.height, 0,
+            UnityEngine.Experimental.Rendering.GraphicsFormat.R16G16B16A16_SFloat);
+        backpackViewCamera.fieldOfView = cam.fieldOfView;
+        backpackViewCamera.targetTexture = backpackViewTexture;
+        backpackViewCamera.enabled = true;
+        backpackViewImage.texture = backpackViewTexture;
+        backpackView.SetActive(true);
+    }
+
+    private void HideBackpackView()
+    {
+        if (backpackViewTexture == null) return;
+        backpackView.SetActive(false);
+        backpackViewCamera.enabled = false;
+        backpackViewCamera.targetTexture = null;
+        backpackViewImage.texture = null;
+        backpackViewTexture.Release();
+        Destroy(backpackViewTexture);
+        backpackViewTexture = null;
     }
 
     private void StartInspect(string itemName, string itemDescription, GameObject source,
-        float distance, float scale, Vector3 rotationOffset, Camera cam, bool pickUp)
+        float distance, float minDistance, float maxDistance, float scale, Vector3 rotationOffset, Camera cam, bool pickUp)
     {
         if (IsInspecting) return;
 
         IsInspecting = true;
-        startedFrame = Time.frameCount;
         currentCamera = cam;
 
         prevLockState = Cursor.lockState;
         prevCursorVisible = Cursor.visible;
 
-        if (playerMovementManager != null) playerMovementManager.SetPlayerMovementControl(false);
+        if (playerMovementManager != null)
+        {
+            prevMovementControl = playerMovementManager.AllowControl;
+            // The copy is placed once, a short way in front of the camera, so the player stops dead.
+            playerMovementManager.SetPlayerMovementControl(false, stopImmediately: true);
+        }
         SetOtherActions(false);
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
@@ -85,7 +146,7 @@ public class InspectUIManager : MonoBehaviour
         if (itemDescriptionText != null) itemDescriptionText.text = itemDescription;
 
         // Spawn clone
-        SpawnClone(source, distance, scale, rotationOffset, pickUp);
+        SpawnClone(source, distance, minDistance, maxDistance, scale, rotationOffset, pickUp);
     }
 
     public void StopInspect()
@@ -99,15 +160,23 @@ public class InspectUIManager : MonoBehaviour
             var rotator = inspectClone.GetComponent<InspectRotator>();
             if (rotator != null) rotator.Deactivate();
             pickUpTween?.Kill();
-            if (putBackTarget != null) PutBack(inspectClone, putBackTarget);
-            else Destroy(inspectClone);
+            // Some items are put down somewhere handier than where they were found, such as the map on the desk.
+            if (inspectedItem != null && inspectedItem.putBackSpot != null) inspectedItem.MoveToPutBackSpot();
+            if (putBackTarget != null) PutBack(inspectClone, putBackTarget, inspectMaterial, putDownClip);
+            else
+            {
+                // Backpack items and tools just put in the backpack are put away at once.
+                Destroy(inspectClone);
+                InspectSoundPlayer.Play(inspectMaterial, false);
+            }
             inspectClone = null;
         }
         putBackTarget = null;
 
+        HideBackpackView();
         if (readTextPanel != null) readTextPanel.SetActive(false);
         if (inspectPanel != null) inspectPanel.SetActive(false);
-        if (playerMovementManager != null) playerMovementManager.SetPlayerMovementControl(true);
+        if (playerMovementManager != null) playerMovementManager.SetPlayerMovementControl(prevMovementControl);
         SetOtherActions(true);
         Cursor.lockState = prevLockState;
         Cursor.visible = prevCursorVisible;
@@ -124,11 +193,8 @@ public class InspectUIManager : MonoBehaviour
     {
         if (!IsInspecting || inputProvider == null) return;
 
-        // E puts the item down as well, except in the frame whose E picked it up.
-        var gameplay = inputProvider.Controls.Gameplay;
-        if (gameplay.Cancel.WasPressedThisFrame()
-            || (Time.frameCount != startedFrame && gameplay.Inspect.WasPressedThisFrame()))
-            StopInspect();
+        // Only the right mouse button (Cancel) puts the item down.
+        if (inputProvider.Controls.Gameplay.Cancel.WasPressedThisFrame()) StopInspect();
     }
 
     // Raising the camera and the Player's Panel wait until the item is put down.
@@ -148,7 +214,8 @@ public class InspectUIManager : MonoBehaviour
         }
     }
 
-    private void SpawnClone(GameObject source, float distance, float scale, Vector3 rotationOffset, bool pickUp)
+    private void SpawnClone(GameObject source, float distance, float minDistance, float maxDistance,
+        float scale, Vector3 rotationOffset, bool pickUp)
     {
         // The offset is relative to the camera, so an item faces the player the same way wherever they look from.
         Quaternion inspectRot = currentCamera.transform.rotation * Quaternion.Euler(rotationOffset);
@@ -165,11 +232,13 @@ public class InspectUIManager : MonoBehaviour
         SetLayerRecursive(inspectClone, inspectLayer);
 
         // Disable shadows and colliders
+        bool paper = paperShader != null && source.GetComponent<PaperTranslation>() != null;
         var renderers = inspectClone.GetComponentsInChildren<Renderer>();
         foreach (var r in renderers)
         {
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             r.receiveShadows = false;
+            if (paper) r.sharedMaterials = Array.ConvertAll(r.sharedMaterials, UnlitPaper);
 }
 
         var colliders = inspectClone.GetComponentsInChildren<Collider>();
@@ -189,20 +258,41 @@ public class InspectUIManager : MonoBehaviour
 
         // Nobody walks while inspecting, so walls and furniture are checked once, here: the copy comes
         // closer when something would cut into or hide it, and zooming out stops at the same point.
-        float farthest = FarthestClearDistance(inspectClone.transform, inspectRot, inspectScale, rotator.MaxDistance);
+        // A backpack item's own camera sees nothing else, so nothing can get in its way.
+        float farthest = pickUp
+            ? FarthestClearDistance(inspectClone.transform, inspectRot, inspectScale, maxDistance)
+            : maxDistance;
         distance = Mathf.Min(distance, farthest);
+        // Each item sets how close it comes, near enough to read what is written on it.
+        float nearest = Mathf.Min(minDistance, distance);
+        // The middle of the meshes goes to the middle of the screen, not the pivot, which may sit at the item's base.
+        Vector3 localCenter = LocalBounds(inspectClone.transform).center;
         Vector3 inspectPos = currentCamera.transform.position
-            + currentCamera.transform.forward * distance;
+            + currentCamera.transform.forward * distance
+            - inspectRot * Vector3.Scale(localCenter, inspectScale);
 
         if (!pickUp)
         {
             inspectClone.transform.position = inspectPos;
-            rotator.Activate(currentCamera, distance, farthest, inputProvider);
+            rotator.Activate(currentCamera, distance, nearest, farthest, localCenter, inputProvider);
             return;
         }
 
         pickUpTween = FlyTo(inspectClone.transform, inspectPos, inspectRot, inspectScale)
-            .OnComplete(() => rotator.Activate(currentCamera, distance, farthest, inputProvider));
+            .OnComplete(() => rotator.Activate(currentCamera, distance, nearest, farthest, localCenter, inputProvider));
+    }
+
+    private Material UnlitPaper(Material lit)
+    {
+        if (lit == null) return null;
+        if (!unlitPaper.TryGetValue(lit, out Material unlit))
+        {
+            unlit = new Material(paperShader) { name = lit.name + " (Unlit)" };
+            unlit.SetTexture("_UnlitColorMap", lit.GetTexture("_BaseColorMap"));
+            unlit.SetColor("_UnlitColor", paperColor);
+            unlitPaper[lit] = unlit;
+        }
+        return unlit;
     }
 
     // Steps in from the farthest zoom until the copy neither overlaps the scene nor sits behind something.
@@ -211,11 +301,11 @@ public class InspectUIManager : MonoBehaviour
     {
         Bounds local = LocalBounds(clone);
         Vector3 halfExtents = Vector3.Scale(local.extents, scale);
-        Vector3 offset = rotation * Vector3.Scale(local.center, scale);
         Transform cam = currentCamera.transform;
         float near = currentCamera.nearClipPlane;
+        // The copy is centred on the view line, so its middle is checked there.
         for (float d = maxDistance; d > near; d -= clearanceStep)
-            if (IsClearAt(clone, cam.position + cam.forward * d + offset, halfExtents, rotation)) return d;
+            if (IsClearAt(clone, cam.position + cam.forward * d, halfExtents, rotation)) return d;
         return near;
     }
 
@@ -259,8 +349,8 @@ public class InspectUIManager : MonoBehaviour
         return bounds;
     }
 
-    // The copy flies back to where the item lay, then the item shows again.
-    private void PutBack(GameObject clone, GameObject original)
+    // The copy flies back to where the item lay, then the item shows again and is heard landing.
+    private void PutBack(GameObject clone, GameObject original, InspectMaterial material, AudioClip ownClip)
     {
         Transform target = original.transform;
         FlyTo(clone.transform, target.position, target.rotation, target.lossyScale)
@@ -268,6 +358,7 @@ public class InspectUIManager : MonoBehaviour
             {
                 Destroy(clone);
                 original.SetActive(true);
+                InspectSoundPlayer.Play(material, false, ownClip);
             });
     }
 

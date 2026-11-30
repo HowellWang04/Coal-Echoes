@@ -13,6 +13,8 @@ public sealed class ScrapbookFlyFeedback : MonoBehaviour
     private RectTransform layerRect;
     private RectTransform flyingPhotoRect;
     private RawImage flyingPhoto;
+    private Image flyingFrame;
+    private GameObject sourceCopy;
     private CanvasGroup flyingPhotoCanvasGroup;
     private Tween flyTween;
     private Tween targetPunchTween;
@@ -36,6 +38,7 @@ public sealed class ScrapbookFlyFeedback : MonoBehaviour
         flyingPhoto.color = Color.white;
         flyingPhotoCanvasGroup.alpha = 1f;
         MatchSourceRect(source);
+        CopySourceLook(source);
         flyingPhotoRect.gameObject.SetActive(true);
 
         Vector2 start = flyingPhotoRect.anchoredPosition;
@@ -83,6 +86,7 @@ public sealed class ScrapbookFlyFeedback : MonoBehaviour
             .OnComplete(() =>
             {
                 flyingPhotoRect.gameObject.SetActive(false);
+                ClearSourceCopy();
                 targetPunchTween = target
                     .DOPunchScale(
                         Vector3.one * animationProfile.scrapbookIconPunchScale,
@@ -142,10 +146,43 @@ public sealed class ScrapbookFlyFeedback : MonoBehaviour
         frameRect.offsetMin = Vector2.zero;
         frameRect.offsetMax = Vector2.zero;
 
-        var frameImage = frameObject.GetComponent<Image>();
-        frameImage.sprite = frameSprite;
-        frameImage.color = frameColor;
-        frameImage.raycastTarget = false;
+        flyingFrame = frameObject.GetComponent<Image>();
+        flyingFrame.sprite = frameSprite;
+        flyingFrame.color = frameColor;
+        flyingFrame.raycastTarget = false;
+    }
+
+    // An album print flies as a copy of itself, so its own frame (Grandpa's old card or the modern print),
+    // shadow, photo effect and echo stamp stay on it; the generic print is only for other sources.
+    private void CopySourceLook(RectTransform source)
+    {
+        ClearSourceCopy();
+        bool copyAlbumPrint = source.GetComponent<PhotoThumbItem>() != null;
+        flyingPhoto.gameObject.SetActive(!copyAlbumPrint);
+        flyingFrame.gameObject.SetActive(!copyAlbumPrint);
+        if (!copyAlbumPrint) return;
+
+        sourceCopy = new GameObject("FlyingPrintCopy", typeof(RectTransform));
+        var copyRect = sourceCopy.GetComponent<RectTransform>();
+        copyRect.SetParent(flyingPhotoRect, false);
+        copyRect.anchorMin = Vector2.zero;
+        copyRect.anchorMax = Vector2.one;
+        copyRect.offsetMin = Vector2.zero;
+        copyRect.offsetMax = Vector2.zero;
+        foreach (Transform child in source)
+        {
+            if (!child.gameObject.activeSelf || child.GetComponentInChildren<Selectable>(true) != null) continue;
+            Instantiate(child.gameObject, copyRect, false);
+        }
+        foreach (var graphic in sourceCopy.GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = false;
+    }
+
+    private void ClearSourceCopy()
+    {
+        if (sourceCopy == null) return;
+        Destroy(sourceCopy);
+        sourceCopy = null;
     }
 
     private void MatchSourceRect(RectTransform source)
@@ -176,6 +213,7 @@ public sealed class ScrapbookFlyFeedback : MonoBehaviour
         targetPunchTween?.Kill();
         if (flyingPhoto != null)
             flyingPhotoRect.gameObject.SetActive(false);
+        ClearSourceCopy();
         if (target != null)
             target.localScale = targetBaseScale;
     }

@@ -46,8 +46,8 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
 
         fileNames = CameraPhotoStorage.LoadManifest();
 
-        if (prevButton != null) prevButton.onClick.AddListener(PrevPage);
-        if (nextButton != null) nextButton.onClick.AddListener(NextPage);
+        if (prevButton != null) prevButton.onClick.AddListener(() => TurnPage(-1));
+        if (nextButton != null) nextButton.onClick.AddListener(() => TurnPage(1));
 
         if (deleteModeToggle != null)
         {
@@ -133,9 +133,24 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
     {
         EnsureInitialized();
         if (fileName != null && fileNames.Contains(fileName)) return null;
+        return AddSavedPhoto(() => CameraPhotoStorage.SavePhotoPng(fullResCopy, fileName), null);
+    }
+
+    // For a story photo whose PNG was encoded ahead of time: the bytes are written as they are and the thumbnail
+    // is made from the texture itself, so nothing is encoded or decoded on the frame the photo is picked up.
+    public string AddPhotoFromPng(byte[] png, Texture2D texture, string fileName)
+    {
+        EnsureInitialized();
+        if (fileNames.Contains(fileName)) return null;
+        return AddSavedPhoto(() => CameraPhotoStorage.SavePhotoPng(png, fileName), texture);
+    }
+
+    private string AddSavedPhoto(System.Func<string> save, Texture2D thumbnailSource)
+    {
+        string fileName;
         try
         {
-            fileName = CameraPhotoStorage.SavePhotoPng(fullResCopy, fileName);
+            fileName = save();
             var updated = new List<string>(fileNames);
             updated.Insert(0, fileName);
             CameraPhotoStorage.SaveManifest(updated);
@@ -147,6 +162,7 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
             return null;
         }
 
+        if (thumbnailSource != null) thumbCache[fileName] = MakeThumbnail(thumbnailSource, thumbMaxSize);
         pageIndex = 0;
         Refresh();
 
@@ -155,16 +171,13 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
 
     private int TotalPages => Mathf.Max(1, Mathf.CeilToInt(fileNames.Count / (float)pageSize));
 
-    private void PrevPage()
+    public void TurnPage(int delta)
     {
-        pageIndex = Mathf.Max(0, pageIndex - 1);
+        int target = Mathf.Clamp(pageIndex + delta, 0, TotalPages - 1);
+        if (target == pageIndex) return;
+        pageIndex = target;
         Refresh();
-    }
-
-    private void NextPage()
-    {
-        pageIndex = Mathf.Min(TotalPages - 1, pageIndex + 1);
-        Refresh();
+        UISoundPlayer.Play(UISound.PaperSlide);
     }
 
     public void Refresh()
@@ -207,6 +220,7 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
             {
                 int index = capturedIndex;
                 string file = fileName;
+                item.MatchFrameTo(file);
 
                 if (isDeleteMode)
                 {
@@ -231,7 +245,9 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
                 go.GetComponent<EchoPhotoMark>().Show();
         }
 
-        pageText.text = $"{pageIndex + 1} / {TotalPages}";
+        pageText.text = $"{pageIndex + 1} of {TotalPages}"; // the handwriting font's 1 looks like a slash
+        if (prevButton != null) prevButton.interactable = pageIndex > 0;
+        if (nextButton != null) nextButton.interactable = pageIndex < TotalPages - 1;
 
         if (reflowPositions != null)
             PlayReflowAnimations(reflowPositions, gridLayout);
@@ -282,7 +298,8 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
 
     private void OpenPhotoFromThumbnail(int index)
     {
-        if (currentPreviewIndex == index)
+        // Clicking the open photo closes it without telling the album, so ask the preview.
+        if (currentPreviewIndex == index && cameraPhotoPreviewUIManager != null && cameraPhotoPreviewUIManager.IsOpen)
         {
             if (cameraPhotoPreviewUIManager != null) cameraPhotoPreviewUIManager.ClosePreview();
             currentPreviewIndex = -1;
@@ -293,7 +310,9 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
         Texture2D tex = CameraPhotoStorage.LoadTexture(fileName);
         if (tex == null) return;
 
-        if (cameraPhotoPreviewUIManager != null) cameraPhotoPreviewUIManager.ShowPreviewFromThumbnail(tex);
+        if (cameraPhotoPreviewUIManager != null)
+            cameraPhotoPreviewUIManager.ShowPreviewFromThumbnail(tex, EchoPhotoStorage.Find(fileName)?.translations,
+                PhotoThumbItem.IsOldPhoto(fileName) ? thumbPrefab.GetComponent<PhotoThumbItem>().OldPhotoFrame : null);
         currentPreviewIndex = index;
     }
 
@@ -342,9 +361,10 @@ public class CameraPhotoAlbumUIManager : MonoBehaviour
 
         RenderTexture.active = rt;
 
-        Texture2D dst = new Texture2D(tw, th, TextureFormat.RGB24, false);
+        // The thumbnail is drawn smaller than it is stored, so it carries mipmaps to keep its edges clean.
+        Texture2D dst = new Texture2D(tw, th, TextureFormat.RGB24, true) { filterMode = FilterMode.Trilinear };
         dst.ReadPixels(new Rect(0, 0, tw, th), 0, 0, false);
-        dst.Apply(false);
+        dst.Apply(true);
 
         RenderTexture.active = prev;
         RenderTexture.ReleaseTemporary(rt);

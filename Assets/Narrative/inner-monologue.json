@@ -1,40 +1,104 @@
 {
   "lines": [
     {
-      "id": "M1",
+      "id": "M1.1",
       "text": "Chained shut.<br>I’d better get Grandpa’s things off the bike first."
     },
     {
-      "id": "M2",
+      "id": "M1.2",
       "text": "Grandpa’s old lock pick.<br>He used to joke it could open any door in the plant."
     },
     {
-      "id": "M3",
-      "text": "Room 207.<br>If the dormitory is still standing, I want to see it."
+      "id": "M1.3",
+      "text": "Let me take a proper look at what Grandpa left.<br>His diary first."
     },
     {
-      "id": "M4",
-      "text": "Same gate, same spot.<br>Just no one standing here anymore."
+      "id": "M1.4",
+      "text": "Hmm..."
     },
     {
-      "id": "M5",
-      "text": "Someone slipped up the mountain after his shift.<br>Grandpa told me a story like that once."
+      "id": "M1.5",
+      "text": "So the photo was taken his first day here.<br>Let me take another look at it."
     },
     {
-      "id": "M6",
+      "id": "M1.6",
+      "text": "This is where they stood.<br>The banner’s gone."
+    },
+    {
+      "id": "M1.7",
+      "text": "Then and now, the same gate.<br>I’ll keep this one in the scrapbook, next to theirs."
+    },
+    {
+      "id": "M1.8",
+      "text": "People were still going up there, right until the end.<br>I wonder what they saw."
+    },
+    {
+      "id": "M1.9",
       "text": "This should get through that chain."
     },
     {
-      "id": "M7",
-      "text": "I’m in, Grandpa."
+      "id": "M1.10",
+      "text": "The gate’s open.<br>I’m going in, Grandpa."
     },
     {
-      "id": "M8",
-      "text": "The road’s buried.<br>Maybe I can get through the dormitory."
+      "id": "M2.1",
+      "text": "The road’s buried.<br>Grandpa’s dormitory is right there. I’ll find Room 207, and maybe a way through."
     },
     {
-      "id": "M9",
+      "id": "M2.2",
       "text": "Locked too.<br>Good thing I still have Grandpa’s lock pick."
+    },
+    {
+      "id": "M2.3",
+      "text": "Four beds, one table, one stove.<br>Just like he wrote."
+    },
+    {
+      "id": "M2.4",
+      "text": "He said it would stay in the drawer until the night they went.<br>It’s still here."
+    },
+    {
+      "id": "M2.5",
+      "text": "The map stays where he left it.<br>I’ll go up there myself, Grandpa."
+    },
+    {
+      "id": "M3.1",
+      "text": "Jianguo’s path is still here.<br>The lower station must be just up ahead."
+    },
+    {
+      "id": "M3.2",
+      "text": "The buckets are still hanging where they stopped.<br>If I can get this motor turning, they’ll go up again."
+    },
+    {
+      "id": "M3.3",
+      "text": "There’s still oil in it.<br>Maybe enough to free up that motor."
+    },
+    {
+      "id": "M3.4",
+      "text": "It’s moving. Nobody ever cut the power.<br>The empty buckets are heading up, just like Jianguo said."
+    },
+    {
+      "id": "M3.5",
+      "text": "Nothing but sand and bare hills, as far as I can see.<br>Not a soul left out here."
+    },
+    {
+      "id": "M4.1",
+      "text": "This is where Jianguo drew the cross.<br>He said the lights would still be there."
+    },
+    {
+      "id": "M4.2",
+      "text": "Hmm..."
+    },
+    {
+      "id": "M4.3",
+      "text": "That’s the last page.<br>Seven years, and they never made it up here."
+    },
+    {
+      "id": "M4.4",
+      "text": "That’s their window, second floor.<br>They used to stand there and look up here."
+    },
+    {
+      "id": "M4.5",
+      "text": "No lights down there anymore, Grandpa.<br>Just moonlight and stars."
     }
   ]
 }

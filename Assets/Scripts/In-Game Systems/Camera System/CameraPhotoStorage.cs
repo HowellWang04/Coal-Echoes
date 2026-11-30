@@ -55,15 +55,24 @@ public static class CameraPhotoStorage
         return fileName;
     }
 
+    // Writes a photo that is already a PNG, such as the Group Photo, which is encoded ahead of time.
+    public static string SavePhotoPng(byte[] png, string fileName)
+    {
+        EnsureDirs();
+        File.WriteAllBytes(Path.Combine(PhotosDir, fileName), png);
+        return fileName;
+    }
+
     public static Texture2D LoadTexture(string fileName)
     {
         string path = Path.Combine(PhotosDir, fileName);
         if (!File.Exists(path)) return null;
 
         byte[] bytes = File.ReadAllBytes(path);
-        var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        // Mipmaps keep a photo from aliasing when the album or scrapbook draws it smaller than it was taken.
+        var tex = new Texture2D(2, 2, TextureFormat.RGBA32, true) { filterMode = FilterMode.Trilinear };
         tex.LoadImage(bytes);
-        tex.Apply();
+        tex.Apply(true);
         return tex;
     }
 }

@@ -71,12 +71,6 @@ public sealed class CameraViewTransitionHandler : MonoBehaviour
         if (fullscreenCanvasGroup != null) SetFullscreenUI(false, 0f);
     }
 
-    public void SetCameraModelVisibleImmediate(bool visible)
-    {
-        if (cameraRaiseAnimationHandler != null)
-            cameraRaiseAnimationHandler.SetCameraModelVisible(visible);
-    }
-
     private IEnumerator TransitionRoutine(CameraViewMode targetMode, Action onComplete)
     {
         Transform cameraModel = cameraRaiseAnimationHandler.CameraModelTransform;

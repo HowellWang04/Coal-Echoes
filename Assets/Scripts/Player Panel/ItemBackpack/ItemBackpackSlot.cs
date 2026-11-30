@@ -19,6 +19,8 @@ public class ItemBackpackSlot : MonoBehaviour
     private Action onInspectStarted;
 
     public Button SlotButton => slotButton;
+    // Level1HintFlowManager ticks T1.6 when the Lock Pick is opened from its row.
+    public static event Action<BackpackItemDefinition> OnItemInspected;
 
     public void Setup(BackpackItemDefinition data, InspectUIManager inspect, Camera cam, Action onInspectStartedCallback = null)
     {
@@ -44,5 +46,6 @@ public class ItemBackpackSlot : MonoBehaviour
 
         onInspectStarted?.Invoke();
         inspectUI.StartInspect(item, playerCamera);
+        OnItemInspected?.Invoke(item);
     }
 }

@@ -6,6 +6,8 @@ public sealed class UIAnimationScope : MonoBehaviour
 {
     [SerializeField] private UIAnimationProfile animationProfile;
     [SerializeField] private Button[] excludedButtons;
+    [Tooltip("Buttons whose click adds no UI sound: their action sounds by itself, such as a page turn, or they belong to the camera.")]
+    [SerializeField] private Button[] ownSoundButtons;
 
     public UIAnimationProfile AnimationProfile => animationProfile;
 
@@ -36,6 +38,8 @@ public sealed class UIAnimationScope : MonoBehaviour
             feedback = button.gameObject.AddComponent<UIButtonTweenFeedback>();
 
         feedback.Initialize(animationProfile);
+        if (ownSoundButtons != null && System.Array.IndexOf(ownSoundButtons, button) >= 0)
+            feedback.UseOwnSound();
     }
 
     public UITabTransition RegisterTab(GameObject tab)

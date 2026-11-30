@@ -24,6 +24,8 @@ public class ScrapBookCanvas : MonoBehaviour
     [SerializeField] private Vector2 echoTapeSize = new Vector2(46f, 13f);
     [SerializeField] private float echoNoteFontSize = 12f;
     [SerializeField] private Color echoNoteTextColor = new Color(0.361f, 0.282f, 0.196f);
+    // While the photo is dragged its note is only this dashed outline.
+    [SerializeField] private Color echoNoteOutlineColor = new Color(0.361f, 0.282f, 0.196f, 0.8f);
     [SerializeField] private Color echoTagColor = new Color(0.659f, 0.263f, 0.173f); // same red ink as the ECHO stamp
 
     [Header("Text Box")]
@@ -91,8 +93,9 @@ public class ScrapBookCanvas : MonoBehaviour
     }
 
     // The photo as it looks on the canvas, with its Echo mark and note, at scale 1.
-    // AddPhotoElement and the top bar's drag ghost both build from this, so the ghost matches what gets placed.
-    public GameObject CreatePhotoVisual(Texture tex, string fileName, Transform parent)
+    // AddPhotoElement and the top bar's drag ghost both build from this, so the ghost matches what gets placed;
+    // the ghost asks for the note as an outline only.
+    public GameObject CreatePhotoVisual(Texture tex, string fileName, Transform parent, bool noteOutline = false)
     {
         GameObject go = Instantiate(photoElementPrefab, parent);
 
@@ -103,6 +106,7 @@ public class ScrapBookCanvas : MonoBehaviour
         elRect.anchoredPosition = Vector2.zero;
         Vector2 photoSize = new Vector2(defaultPhotoSize.x, defaultPhotoSize.x / AlbumPhotoAspect);
         ScrapBookPhotoVisual.Configure(go, tex, photoSize);
+        go.GetComponent<PhotoThumbItem>().MatchFrameTo(fileName);
 
         // A canvas photo is not a button. If its Button stays, UIAnimationScope can give it the album's hover zoom
         // (it scans all Buttons when it wakes, which can happen after a restore), and that zoom fights ScrapBookElement's scale.
@@ -112,14 +116,15 @@ public class ScrapBookCanvas : MonoBehaviour
         if (echo != null)
         {
             go.GetComponent<EchoPhotoMark>().Show();
-            AddEchoNote(go, echo);
+            AddEchoNote(go, echo, noteOutline);
         }
 
         return go;
     }
 
     // Read-only handwritten note taped to the photo, one entry per Echo text, placed by the Echo's saved layout.
-    private void AddEchoNote(GameObject photoGo, EchoPhotoEntry echo)
+    // As an outline it keeps its size and place but shows only a dashed line, with no paper, tape or writing.
+    private void AddEchoNote(GameObject photoGo, EchoPhotoEntry echo, bool outline)
     {
         GameObject noteGo = new GameObject("EchoNote", typeof(RectTransform));
         noteGo.transform.SetParent(photoGo.transform, false);
@@ -174,6 +179,28 @@ public class ScrapBookCanvas : MonoBehaviour
 
         PlaceEchoNote(noteRect, tapeRect, ((RectTransform)photoGo.transform).sizeDelta, echo.noteLayout);
 
+        if (outline)
+        {
+            paper.enabled = false;
+            shadow.enabled = false;
+            tmp.alpha = 0f; // still sizes the note
+            tapeGo.SetActive(false);
+            var outlineGo = new GameObject("Outline", typeof(RectTransform));
+            outlineGo.transform.SetParent(noteGo.transform, false);
+            outlineGo.AddComponent<LayoutElement>().ignoreLayout = true;
+            var outlineRect = (RectTransform)outlineGo.transform;
+            outlineRect.anchorMin = Vector2.zero;
+            outlineRect.anchorMax = Vector2.one;
+            outlineRect.offsetMin = outlineRect.offsetMax = Vector2.zero;
+            var dashes = outlineGo.AddComponent<DashedOutlineGraphic>();
+            dashes.color = echoNoteOutlineColor;
+            dashes.raycastTarget = false;
+        }
+        else
+        {
+            noteGo.AddComponent<EchoNoteReveal>().Init(noteGo.AddComponent<CanvasGroup>(), tapeRect, tmp);
+        }
+
         // Size the note now, so bounds checks in the same frame (drag ghost, canvas clamp) already include it.
         LayoutRebuilder.ForceRebuildLayoutImmediate(noteRect);
     }
@@ -211,7 +238,7 @@ public class ScrapBookCanvas : MonoBehaviour
 
     public void AddDecoElement(ScrapBookDecoPreset preset, Vector2 localPos)
     {
-        if (preset.decoType == DecoType.Sticker)
+        if (preset.decoType == DecoType.Sticker || preset.decoType == DecoType.Stamp)
             AddStickerElement(preset, localPos);
         else if (preset.decoType == DecoType.TextBox)
             AddTextBoxElement(preset, localPos);
@@ -350,7 +377,8 @@ public class ScrapBookCanvas : MonoBehaviour
         // Use reflection-free approach: assign via serialized fields in prefab,
         // or use GetComponentInChildren at runtime
         // For code-created version, we use a setup method
-        textBox.InitRefs(inputField, tmp);
+        // The player's own writing uses the Echo note's handwriting font.
+        textBox.InitRefs(inputField, tmp, echoNoteFont);
 
         return go;
     }

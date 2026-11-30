@@ -14,11 +14,16 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
 
     public string Text => displayText == null || showingPlaceholder ? "" : displayText.text;
 
+    // What the player writes is in the Echo note's handwriting; the placeholder keeps the box's own font.
+    private TMP_FontAsset writtenFont;
+    private TMP_FontAsset placeholderFont;
     private bool showingPlaceholder;
     private bool isEditing;
     private int clickCount;
     private float lastClickTime;
     private const float DoubleClickThreshold = 0.3f;
+    private float lastTypeSoundTime = float.NegativeInfinity;
+    private const float TypeSoundInterval = 0.25f; // fast typing taps a few times a second, not once per key
 
     private void Awake()
     {
@@ -26,6 +31,7 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
         {
             inputField.gameObject.SetActive(false);
             inputField.onEndEdit.AddListener(OnEndEdit);
+            inputField.onValueChanged.AddListener(OnTyped);
             inputField.onValidateInput = KeepInsideTextArea;
         }
     }
@@ -33,15 +39,19 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
     /// <summary>
     /// Called by ScrapBookCanvas when creating text box from code (no prefab).
     /// </summary>
-    public void InitRefs(TMP_InputField input, TMP_Text display)
+    public void InitRefs(TMP_InputField input, TMP_Text display, TMP_FontAsset written)
     {
         inputField = input;
         displayText = display;
+        writtenFont = written;
+        placeholderFont = display.font;
+        if (written != null) input.textComponent.font = written;
 
         if (inputField != null)
         {
             inputField.gameObject.SetActive(false);
             inputField.onEndEdit.AddListener(OnEndEdit);
+            inputField.onValueChanged.AddListener(OnTyped);
             inputField.onValidateInput = KeepInsideTextArea;
         }
     }
@@ -57,6 +67,7 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
         showingPlaceholder = string.IsNullOrEmpty(text);
         if (displayText == null) return;
 
+        if (writtenFont != null) displayText.font = showingPlaceholder ? placeholderFont : writtenFont;
         displayText.text = showingPlaceholder ? placeholderText : text;
         displayText.alpha = showingPlaceholder ? placeholderAlpha : 1f;
     }
@@ -98,6 +109,15 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
         return field.GetPreferredValues(candidate, area.width, 0f).y <= area.height ? addedChar : '\0';
     }
 
+    // Filling the field when editing starts also lands here, before it has focus.
+    private void OnTyped(string text)
+    {
+        if (!inputField.isFocused || Time.unscaledTime - lastTypeSoundTime < TypeSoundInterval) return;
+
+        lastTypeSoundTime = Time.unscaledTime;
+        UISoundPlayer.Play(UISound.PencilTap);
+    }
+
     private void OnEndEdit(string text)
     {
         isEditing = false;
@@ -110,6 +130,10 @@ public class ScrapBookTextBox : MonoBehaviour, IPointerClickHandler
 
     private void OnDestroy()
     {
-        if (inputField != null) inputField.onEndEdit.RemoveAllListeners();
+        if (inputField != null)
+        {
+            inputField.onEndEdit.RemoveAllListeners();
+            inputField.onValueChanged.RemoveAllListeners();
+        }
     }
 }
