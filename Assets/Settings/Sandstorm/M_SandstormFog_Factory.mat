@@ -75,7 +75,7 @@ Material:
     m_Colors:
     - _DustColor: {r: 1, g: 0.77254903, b: 0.5647059, a: 1}
     - _FogVolumeSingleScatteringAlbedo: {r: 1, g: 1, b: 1, a: 1}
-    - _SandstormWindOffset: {r: 22161.117, g: 0, b: 8618.14, a: 0}
+    - _SandstormWindOffset: {r: 483789.5, g: 0, b: 187754.2, a: 0}
     - _Wind: {r: 0.09, g: 0, b: 0.035, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

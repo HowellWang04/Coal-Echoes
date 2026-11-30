@@ -24,7 +24,7 @@ MonoBehaviour:
   sidebarPressDuration: 0.07
   sidebarPressScale: 1.08
   sidebarPressEase: 6
-  sidebarActiveBrightness: 0.85
+  sidebarActiveBrightness: 0.95
   panelDuration: 0.36
   panelStartAlpha: 0.88
   panelEase: 12
