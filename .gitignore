@@ -86,3 +86,6 @@ TerrainReferences/NorthMountainLowering200/north_fixed_camera_after.png
 /ArtSource/RocksGobi/
 /ArtSource/Lands/
 /ArtSource/RockyDesert/
+
+# Sonniss GDC bundle recordings: the license forbids redistributing the raw sounds, kept only on the local machine
+/ArtSource/Footsteps/Sources/Sonniss/
