@@ -1,0 +1,477 @@
+[
+  {
+    "name": "Tile_0_-2_Main",
+    "res": 1025,
+    "changed": 809783,
+    "max_raise_m": 7.2940559387207005,
+    "max_lower_m": -2.7351704239845396,
+    "touched_kept": 2026,
+    "paint_pixels": 851607
+  },
+  {
+    "name": "Tile_0_-2_Draft",
+    "res": 129,
+    "changed": 12762,
+    "max_raise_m": 7.2940559387207005,
+    "max_lower_m": -2.7316834330558897,
+    "touched_kept": 93,
+    "paint_pixels": 13511
+  },
+  {
+    "name": "Tile_0_-1_Main",
+    "res": 1025,
+    "changed": 21844,
+    "max_raise_m": 0.07161935971817089,
+    "max_lower_m": -0.1937281782738887,
+    "touched_kept": 0,
+    "paint_pixels": 37717
+  },
+  {
+    "name": "Tile_0_-1_Draft",
+    "res": 129,
+    "changed": 366,
+    "max_raise_m": 0.07159324060194283,
+    "max_lower_m": -0.1937281782738887,
+    "touched_kept": 0,
+    "paint_pixels": 662
+  },
+  {
+    "name": "Tile_1_-2_Main",
+    "res": 1025,
+    "changed": 607118,
+    "max_raise_m": 0.7185887319283215,
+    "max_lower_m": -5.077014326088829,
+    "touched_kept": 10828,
+    "paint_pixels": 717651
+  },
+  {
+    "name": "Tile_1_-2_Draft",
+    "res": 129,
+    "changed": 9635,
+    "max_raise_m": 0.7130404915660604,
+    "max_lower_m": -5.075144782662392,
+    "touched_kept": 398,
+    "paint_pixels": 11471
+  },
+  {
+    "name": "Tile_1_-1_Main",
+    "res": 1025,
+    "changed": 869270,
+    "max_raise_m": 15.899713839229662,
+    "max_lower_m": -3.6458922067104136,
+    "touched_kept": 18740,
+    "paint_pixels": 913784
+  },
+  {
+    "name": "Tile_1_-1_Draft",
+    "res": 129,
+    "changed": 13725,
+    "max_raise_m": 15.87359476089477,
+    "max_lower_m": -3.627115873619917,
+    "touched_kept": 520,
+    "paint_pixels": 14384
+  },
+  {
+    "name": "Tile_1_0_Main",
+    "res": 1025,
+    "changed": 812749,
+    "max_raise_m": 11.38102577272368,
+    "max_lower_m": -5.937094060263801,
+    "paint_pixels": 882862
+  },
+  {
+    "name": "Tile_1_0_Draft",
+    "res": 129,
+    "changed": 12894,
+    "max_raise_m": 11.38102577272368,
+    "max_lower_m": -5.933363415334388,
+    "paint_pixels": 14222
+  },
+  {
+    "name": "Tile_2_-2_Main",
+    "res": 1025,
+    "changed": 995135,
+    "max_raise_m": 0.11596927749741824,
+    "max_lower_m": -25.890679610781724,
+    "touched_kept": 44,
+    "paint_pixels": 1039761
+  },
+  {
+    "name": "Tile_2_-2_Draft",
+    "res": 129,
+    "changed": 15717,
+    "max_raise_m": 0.11596927749741824,
+    "max_lower_m": -24.994266457192545,
+    "touched_kept": 14,
+    "paint_pixels": 16482
+  },
+  {
+    "name": "Tile_2_-1_Main",
+    "res": 1025,
+    "changed": 911643,
+    "max_raise_m": 0.04569665654804559,
+    "max_lower_m": -4.571962128520401,
+    "paint_pixels": 973274
+  },
+  {
+    "name": "Tile_2_-1_Draft",
+    "res": 129,
+    "changed": 14388,
+    "max_raise_m": 0.04569665654804559,
+    "max_lower_m": -4.4823648660075515,
+    "paint_pixels": 15455
+  },
+  {
+    "name": "Tile_2_0_Main",
+    "res": 1025,
+    "changed": 226770,
+    "max_raise_m": 0.011933550065180857,
+    "max_lower_m": -4.195781677269588,
+    "paint_pixels": 277600
+  },
+  {
+    "name": "Tile_2_0_Draft",
+    "res": 129,
+    "changed": 3645,
+    "max_raise_m": 0.011931719874172918,
+    "max_lower_m": -4.131639564828443,
+    "paint_pixels": 4611
+  },
+  {
+    "name": "Tile_3_0_Draft",
+    "res": 129,
+    "changed": 4988,
+    "max_raise_m": 0.0,
+    "max_lower_m": -0.07053845257743206,
+    "paint_pixels": 5689
+  },
+  {
+    "name": "Tile_1_1_Draft",
+    "res": 129,
+    "changed": 7983,
+    "max_raise_m": 3.175176907529815,
+    "max_lower_m": -2.915737730095382,
+    "paint_pixels": 9607
+  },
+  {
+    "name": "Tile_1_1_Main",
+    "res": 1025,
+    "changed": 499958,
+    "max_raise_m": 3.1755148751914333,
+    "max_lower_m": -2.9161141772520494,
+    "paint_pixels": 585083
+  },
+  {
+    "name": "Tile_2_1_Draft",
+    "res": 129,
+    "changed": 9095,
+    "max_raise_m": 4.856347776612231,
+    "max_lower_m": -0.9532085604158664,
+    "paint_pixels": 11336
+  },
+  {
+    "name": "Tile_2_1_Main",
+    "res": 1025,
+    "changed": 572563,
+    "max_raise_m": 4.9895795018653955,
+    "max_lower_m": -0.9532128968578043,
+    "paint_pixels": 693315
+  },
+  {
+    "name": "Tile_3_1_Draft",
+    "res": 129,
+    "changed": 14343,
+    "max_raise_m": 6.000895357801953,
+    "max_lower_m": -1.072348741496267,
+    "paint_pixels": 15928
+  },
+  {
+    "name": "Tile_-1_-2_Main",
+    "res": 1025,
+    "changed": 997816,
+    "max_raise_m": 10.04713338415604,
+    "max_lower_m": -8.894400931429118,
+    "paint_pixels": 1031592
+  },
+  {
+    "name": "Tile_-1_-2_Draft",
+    "res": 129,
+    "changed": 15794,
+    "max_raise_m": 10.04688095021993,
+    "max_lower_m": -8.89112509228289,
+    "paint_pixels": 16355
+  },
+  {
+    "name": "Tile_-1_-1_Main",
+    "res": 1025,
+    "changed": 56980,
+    "max_raise_m": 0.016489558132889215,
+    "max_lower_m": -0.01471473183482869,
+    "paint_pixels": 89930
+  },
+  {
+    "name": "Tile_-1_-1_Draft",
+    "res": 129,
+    "changed": 940,
+    "max_raise_m": 0.016489177010953426,
+    "max_lower_m": -0.01471473183482869,
+    "paint_pixels": 1577
+  },
+  {
+    "name": "Tile_-1_0_Main",
+    "res": 1025,
+    "changed": 234953,
+    "max_raise_m": 0.0,
+    "max_lower_m": -0.062149972922995234,
+    "paint_pixels": 270373
+  },
+  {
+    "name": "Tile_-1_0_Draft",
+    "res": 129,
+    "changed": 3751,
+    "max_raise_m": 0.0,
+    "max_lower_m": -0.062149972922995234,
+    "paint_pixels": 4424
+  },
+  {
+    "name": "Tile_0_-3_Draft",
+    "res": 129,
+    "changed": 10242,
+    "max_raise_m": 11.259844213724113,
+    "max_lower_m": -0.17770229745656219,
+    "paint_pixels": 12092
+  },
+  {
+    "name": "Tile_1_-3_Draft",
+    "res": 129,
+    "changed": 5463,
+    "max_raise_m": 5.931213349103965,
+    "max_lower_m": 0.0,
+    "paint_pixels": 6415
+  },
+  {
+    "name": "Tile_2_-3_Draft",
+    "res": 129,
+    "changed": 5276,
+    "max_raise_m": 10.14611813869715,
+    "max_lower_m": 0.0,
+    "touched_kept": 76,
+    "paint_pixels": 5845
+  },
+  {
+    "name": "Tile_3_-1_Draft",
+    "res": 129,
+    "changed": 6792,
+    "max_raise_m": 0.11663826508447528,
+    "max_lower_m": 0.0,
+    "paint_pixels": 7438
+  },
+  {
+    "name": "Tile_-1_-3_Draft",
+    "res": 129,
+    "changed": 15544,
+    "max_raise_m": 38.07527402788486,
+    "max_lower_m": -18.606330059469073,
+    "paint_pixels": 16224
+  },
+  {
+    "name": "Tile_-2_1_Draft",
+    "res": 129,
+    "changed": 16404,
+    "max_raise_m": 6.432034685574769,
+    "max_lower_m": -22.519024372072813,
+    "paint_pixels": 16604
+  },
+  {
+    "name": "Tile_-2_0_Draft",
+    "res": 129,
+    "changed": 12627,
+    "max_raise_m": 6.51444104547946,
+    "max_lower_m": -5.421351275230537,
+    "paint_pixels": 13465
+  },
+  {
+    "name": "Tile_-2_-1_Draft",
+    "res": 129,
+    "changed": 13307,
+    "max_raise_m": 16.853867411613464,
+    "max_lower_m": -9.648547410964966,
+    "paint_pixels": 14295
+  },
+  {
+    "name": "Tile_-2_-2_Draft",
+    "res": 129,
+    "changed": 15899,
+    "max_raise_m": 23.2810663189739,
+    "max_lower_m": -10.227390058338642,
+    "paint_pixels": 16405
+  },
+  {
+    "name": "Tile_-2_-3_Draft",
+    "res": 129,
+    "changed": 14821,
+    "max_raise_m": 0.11931005492806435,
+    "max_lower_m": -1.1911137660499662,
+    "paint_pixels": 15470
+  },
+  {
+    "name": "Tile_0_1_Draft",
+    "res": 129,
+    "changed": 15133,
+    "max_raise_m": 21.486594209434987,
+    "max_lower_m": -5.345262133436155,
+    "paint_pixels": 15898
+  },
+  {
+    "name": "Tile_0_1_Main",
+    "res": 1025,
+    "changed": 958357,
+    "max_raise_m": 21.526159586058633,
+    "max_lower_m": -5.346312713767241,
+    "paint_pixels": 1000307
+  },
+  {
+    "name": "Tile_-1_1_Draft",
+    "res": 129,
+    "changed": 15200,
+    "max_raise_m": 2.7828093472534396,
+    "max_lower_m": -31.299998002915967,
+    "paint_pixels": 15723
+  },
+  {
+    "name": "Tile_-1_1_Main",
+    "res": 1025,
+    "changed": 961099,
+    "max_raise_m": 2.7948871359303413,
+    "max_lower_m": -31.32030605193279,
+    "paint_pixels": 988823
+  },
+  {
+    "name": "Tile_3_-2_Draft",
+    "res": 129,
+    "changed": 15765,
+    "max_raise_m": 0.24679836514405906,
+    "max_lower_m": -14.335727102123201,
+    "paint_pixels": 16588
+  },
+  {
+    "name": "Tile_3_-3_Draft",
+    "res": 129,
+    "changed": 11780,
+    "max_raise_m": 11.9318046271801,
+    "max_lower_m": -0.143978979322128,
+    "paint_pixels": 12763
+  },
+  {
+    "name": "Tile_0_0_Main",
+    "res": 1025,
+    "changed": 238464,
+    "max_raise_m": 0.121954909612575,
+    "max_lower_m": -2.005243101689474,
+    "paint_pixels": 274989
+  },
+  {
+    "name": "Tile_0_0_Draft",
+    "res": 129,
+    "changed": 3810,
+    "max_raise_m": 0.12179197799769917,
+    "max_lower_m": -2.005139696855084,
+    "paint_pixels": 4493
+  },
+  {
+    "name": "Tile_-2_2_Draft",
+    "res": 129,
+    "changed": 15751,
+    "max_raise_m": 15.596608482232092,
+    "max_lower_m": -2.452326505017292,
+    "paint_pixels": 16329
+  },
+  {
+    "name": "Tile_-2_2_Main",
+    "res": 1025,
+    "changed": 998900,
+    "max_raise_m": 16.323087956876837,
+    "max_lower_m": -2.452326505017292,
+    "paint_pixels": 1030102
+  },
+  {
+    "name": "Tile_-1_2_Draft",
+    "res": 129,
+    "changed": 13585,
+    "max_raise_m": 5.445275765557299,
+    "max_lower_m": -6.349476626928178,
+    "paint_pixels": 14696
+  },
+  {
+    "name": "Tile_-1_2_Main",
+    "res": 1025,
+    "changed": 860596,
+    "max_raise_m": 5.511804043683912,
+    "max_lower_m": -6.351635729497698,
+    "paint_pixels": 923175
+  },
+  {
+    "name": "Tile_0_2_Draft",
+    "res": 129,
+    "changed": 8115,
+    "max_raise_m": 1.6465070636558594,
+    "max_lower_m": -4.007649316924222,
+    "paint_pixels": 10072
+  },
+  {
+    "name": "Tile_0_2_Main",
+    "res": 1025,
+    "changed": 512042,
+    "max_raise_m": 1.6801450380671084,
+    "max_lower_m": -4.250356081164606,
+    "paint_pixels": 619498
+  },
+  {
+    "name": "Tile_1_2_Draft",
+    "res": 129,
+    "changed": 4688,
+    "max_raise_m": 0.0,
+    "max_lower_m": -9.066786422234655,
+    "paint_pixels": 5423
+  },
+  {
+    "name": "Tile_1_2_Main",
+    "res": 1025,
+    "changed": 294734,
+    "max_raise_m": 0.0,
+    "max_lower_m": -9.626561614607224,
+    "paint_pixels": 333346
+  },
+  {
+    "name": "Tile_2_2_Draft",
+    "res": 129,
+    "changed": 7172,
+    "max_raise_m": 0.027834830600940698,
+    "max_lower_m": -5.131858093866369,
+    "paint_pixels": 8169
+  },
+  {
+    "name": "Tile_2_2_Main",
+    "res": 1025,
+    "changed": 451556,
+    "max_raise_m": 0.02783824736253323,
+    "max_lower_m": -5.24327569348997,
+    "paint_pixels": 507021
+  },
+  {
+    "name": "Tile_3_2_Draft",
+    "res": 129,
+    "changed": 12493,
+    "max_raise_m": 0.1922651082018484,
+    "max_lower_m": -6.642155290641442,
+    "paint_pixels": 13205
+  },
+  {
+    "name": "Tile_3_2_Main",
+    "res": 1025,
+    "changed": 790621,
+    "max_raise_m": 0.19257368839747674,
+    "max_lower_m": -6.792661025952396,
+    "paint_pixels": 829089
+  }
+]

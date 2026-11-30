@@ -1,0 +1,75 @@
+{
+ "renderers": [
+  {
+   "path": "In-Scene Objects/厂外公路与连接路/双向四车道柏油公路",
+   "active": true,
+   "max_change_m": 15.9,
+   "center": [
+    -1842,
+    -1615
+   ],
+   "extent": [
+    323,
+    345
+   ]
+  }
+ ],
+ "colliders": [],
+ "splines": [
+  {
+   "path": "In-Scene Objects/工厂道路向内",
+   "knots": 19,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂道路向外",
+   "knots": 19,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至 ConcreteHouse_Pack_2_C_9",
+   "knots": 5,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至 ConcreteHouse_Pack_2_C_0",
+   "knots": 5,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至 ConcreteHouse_Pack_1_C_2",
+   "knots": 7,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至 BrickHouse_1_C",
+   "knots": 3,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至料仓",
+   "knots": 5,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至索道站 LineB",
+   "knots": 13,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/工厂支路/支路 至索道站 LineA",
+   "knots": 7,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/厂外公路与连接路/厂门连接路向内",
+   "knots": 15,
+   "max_change_m": 0.0
+  },
+  {
+   "path": "In-Scene Objects/厂外公路与连接路/厂门连接路向外",
+   "knots": 15,
+   "max_change_m": 0.0
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "resolution": 3073,
+  "spacing_m": 2.0,
+  "extent_xz": [
+    -4996.00049,
+    1147.9995099999996,
+    -3986.0,
+    2158.0
+  ],
+  "sigma_m": [
+    60.0,
+    100.0
+  ],
+  "strips_m": [
+    6,
+    200
+  ],
+  "part2_detail_kept_below_m": 10,
+  "faded_out_m": [
+    500,
+    900
+  ],
+  "factory_untouched_within_m": 40,
+  "roads_untouched_within_m": 20,
+  "roads_fade_m": 200,
+  "line_samples": [
+    27894,
+    10712
+  ],
+  "changed_samples": 5788254,
+  "max_raise_m": 38.65813446044922,
+  "max_lower_m": -31.320980072021484,
+  "part_max_abs_m": [
+    38.65814532123246,
+    31.28296911297373
+  ],
+  "sources": [
+    "NativeDEMOnly candidate minus native (fragment boundaries)",
+    "FactoryOnlyProtection candidate plus part 1 minus native (former core boundary)"
+  ]
+}

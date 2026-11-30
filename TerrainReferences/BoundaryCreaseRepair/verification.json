@@ -1,0 +1,431 @@
+{
+ "terrains": [
+  {
+   "name": "Tile_0_-2_Main",
+   "moved": 783440,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680582936387509,
+   "max_change_m": 7.2850048542022705
+  },
+  {
+   "name": "Tile_0_-2_Draft",
+   "moved": 12354,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016795488772913814,
+   "max_change_m": 7.2850048542022705
+  },
+  {
+   "name": "Tile_0_-1_Main",
+   "moved": 14965,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680635759839788,
+   "max_change_m": 0.20143240690231323
+  },
+  {
+   "name": "Tile_0_-1_Draft",
+   "moved": 256,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016793703980511054,
+   "max_change_m": 0.20143240690231323
+  },
+  {
+   "name": "Tile_1_-2_Main",
+   "moved": 448129,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680899877101183,
+   "max_change_m": 5.069281160831451
+  },
+  {
+   "name": "Tile_1_-2_Draft",
+   "moved": 7112,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679883625911316,
+   "max_change_m": 5.069281160831451
+  },
+  {
+   "name": "Tile_1_-1_Main",
+   "moved": 721420,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680874265730381,
+   "max_change_m": 15.912848711013794
+  },
+  {
+   "name": "Tile_1_-1_Draft",
+   "moved": 11382,
+   "moved_outside_change": 0,
+   "max_error_m": 0.0168002829013858,
+   "max_change_m": 15.87926298379898
+  },
+  {
+   "name": "Tile_1_0_Main",
+   "moved": 773744,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016808902728371322,
+   "max_change_m": 11.380709707736969
+  },
+  {
+   "name": "Tile_1_0_Draft",
+   "moved": 12289,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680410059634596,
+   "max_change_m": 11.380693316459656
+  },
+  {
+   "name": "Tile_2_-2_Main",
+   "moved": 708504,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817194409668446,
+   "max_change_m": 25.88353157043457
+  },
+  {
+   "name": "Tile_2_-2_Draft",
+   "moved": 11260,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817066352814436,
+   "max_change_m": 25.010663270950317
+  },
+  {
+   "name": "Tile_2_-1_Main",
+   "moved": 695783,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016814962418720825,
+   "max_change_m": 4.565724730491638
+  },
+  {
+   "name": "Tile_2_-1_Draft",
+   "moved": 10984,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016800654066173593,
+   "max_change_m": 4.498553276062012
+  },
+  {
+   "name": "Tile_2_0_Main",
+   "moved": 184356,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016801059246063232,
+   "max_change_m": 4.196429252624512
+  },
+  {
+   "name": "Tile_2_0_Draft",
+   "moved": 2951,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01678094931776286,
+   "max_change_m": 4.129290580749512
+  },
+  {
+   "name": "Tile_3_0_Draft",
+   "moved": 3340,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679643519310048,
+   "max_change_m": 0.06717145442962646
+  },
+  {
+   "name": "Tile_1_1_Draft",
+   "moved": 7313,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679756969679147,
+   "max_change_m": 3.189283609390259
+  },
+  {
+   "name": "Tile_1_1_Main",
+   "moved": 458123,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016807446081656963,
+   "max_change_m": 3.189283609390259
+  },
+  {
+   "name": "Tile_2_1_Draft",
+   "moved": 6883,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016811361820145976,
+   "max_change_m": 4.867881536483765
+  },
+  {
+   "name": "Tile_2_1_Main",
+   "moved": 432381,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817446521599777,
+   "max_change_m": 5.002158880233765
+  },
+  {
+   "name": "Tile_3_1_Draft",
+   "moved": 12659,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680612549534999,
+   "max_change_m": 6.009271740913391
+  },
+  {
+   "name": "Tile_-1_-2_Main",
+   "moved": 865998,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817348478070926,
+   "max_change_m": 10.037854313850403
+  },
+  {
+   "name": "Tile_-1_-2_Draft",
+   "moved": 13670,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016812074136396404,
+   "max_change_m": 10.037821531295776
+  },
+  {
+   "name": "Tile_-1_-1_Main",
+   "moved": 0,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016489557947352296,
+   "max_change_m": 0.0
+  },
+  {
+   "name": "Tile_-1_-1_Draft",
+   "moved": 0,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016489176778122783,
+   "max_change_m": 0.0
+  },
+  {
+   "name": "Tile_-1_0_Main",
+   "moved": 131008,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817108371469658,
+   "max_change_m": 0.06720423698425293
+  },
+  {
+   "name": "Tile_-1_0_Draft",
+   "moved": 2119,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016810741544759367,
+   "max_change_m": 0.06720423698425293
+  },
+  {
+   "name": "Tile_0_-3_Draft",
+   "moved": 8547,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016789918299764395,
+   "max_change_m": 11.246415972709656
+  },
+  {
+   "name": "Tile_1_-3_Draft",
+   "moved": 5172,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016787117056082934,
+   "max_change_m": 5.942133069038391
+  },
+  {
+   "name": "Tile_2_-3_Draft",
+   "moved": 5122,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680071909504477,
+   "max_change_m": 10.138562321662903
+  },
+  {
+   "name": "Tile_3_-1_Draft",
+   "moved": 6154,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681580079093692,
+   "max_change_m": 0.10077357292175293
+  },
+  {
+   "name": "Tile_-1_-3_Draft",
+   "moved": 14852,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679902634350583,
+   "max_change_m": 38.06995451450348
+  },
+  {
+   "name": "Tile_-2_1_Draft",
+   "moved": 15840,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681565772742033,
+   "max_change_m": 22.52640128135681
+  },
+  {
+   "name": "Tile_-2_0_Draft",
+   "moved": 11854,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817426512716338,
+   "max_change_m": 6.512844562530518
+  },
+  {
+   "name": "Tile_-2_-1_Draft",
+   "moved": 12773,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016815645722090267,
+   "max_change_m": 16.85282289981842
+  },
+  {
+   "name": "Tile_-2_-2_Draft",
+   "moved": 15217,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681598587310873,
+   "max_change_m": 23.264992237091064
+  },
+  {
+   "name": "Tile_-2_-3_Draft",
+   "moved": 13647,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817418509162962,
+   "max_change_m": 1.174992322921753
+  },
+  {
+   "name": "Tile_0_1_Draft",
+   "moved": 13305,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679862616583705,
+   "max_change_m": 21.48568630218506
+  },
+  {
+   "name": "Tile_0_1_Main",
+   "moved": 843397,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680819841567427,
+   "max_change_m": 21.519272029399872
+  },
+  {
+   "name": "Tile_-1_1_Draft",
+   "moved": 14289,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016803036123747006,
+   "max_change_m": 31.28855526447296
+  },
+  {
+   "name": "Tile_-1_1_Main",
+   "moved": 903889,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817374489619397,
+   "max_change_m": 31.32212460041046
+  },
+  {
+   "name": "Tile_3_-2_Draft",
+   "moved": 14642,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681565772742033,
+   "max_change_m": 14.335024356842041
+  },
+  {
+   "name": "Tile_3_-3_Draft",
+   "moved": 9915,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016799946752144024,
+   "max_change_m": 11.917868256568909
+  },
+  {
+   "name": "Tile_0_0_Main",
+   "moved": 211600,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016806693747639656,
+   "max_change_m": 2.014291286468506
+  },
+  {
+   "name": "Tile_0_0_Draft",
+   "moved": 3381,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680446475802455,
+   "max_change_m": 2.014291286468506
+  },
+  {
+   "name": "Tile_-2_2_Draft",
+   "moved": 14483,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680235582171008,
+   "max_change_m": 15.61070829629898
+  },
+  {
+   "name": "Tile_-2_2_Main",
+   "moved": 918611,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680907080299221,
+   "max_change_m": 16.315697133541107
+  },
+  {
+   "name": "Tile_-1_2_Draft",
+   "moved": 12495,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016800502999103628,
+   "max_change_m": 6.344997882843018
+  },
+  {
+   "name": "Tile_-1_2_Main",
+   "moved": 790674,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016802659956738353,
+   "max_change_m": 6.344997882843018
+  },
+  {
+   "name": "Tile_0_2_Draft",
+   "moved": 5928,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01679702545516193,
+   "max_change_m": 3.9950132369995117
+  },
+  {
+   "name": "Tile_0_2_Main",
+   "moved": 374334,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016800995217636228,
+   "max_change_m": 4.263567924499512
+  },
+  {
+   "name": "Tile_1_2_Draft",
+   "moved": 4456,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01680089917499572,
+   "max_change_m": 9.06427800655365
+  },
+  {
+   "name": "Tile_1_2_Main",
+   "moved": 280132,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817066352814436,
+   "max_change_m": 9.634989500045776
+  },
+  {
+   "name": "Tile_2_2_Draft",
+   "moved": 4816,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681565272519947,
+   "max_change_m": 5.136436223983765
+  },
+  {
+   "name": "Tile_2_2_Main",
+   "moved": 301753,
+   "moved_outside_change": 0,
+   "max_error_m": 0.01681742251093965,
+   "max_change_m": 5.237144231796265
+  },
+  {
+   "name": "Tile_3_2_Draft",
+   "moved": 11512,
+   "moved_outside_change": 0,
+   "max_error_m": 0.016817286450532265,
+   "max_change_m": 6.647121906280518
+  },
+  {
+   "name": "Tile_3_2_Main",
+   "moved": 728897,
+   "moved_outside_change": 0,
+   "max_error_m": 0.0168174065038329,
+   "max_change_m": 6.7814648151397705
+  }
+ ],
+ "transforms_unchanged": true,
+ "main_seams_m": {
+  "before": 0.0,
+  "after": 0.0
+ },
+ "draft_seams_m": {
+  "before": 0.23500174283981323,
+  "after": 0.23500174283981323
+ },
+ "main_vs_draft_m": {
+  "before": 12.689995765686035,
+  "after": 12.689995765686035
+ },
+ "summary": {
+  "terrains_moved": 56,
+  "moved_outside_change": 0,
+  "max_error_m": 0.016817446521599777,
+  "max_change_m": 38.06995451450348,
+  "seams_not_worsened": true,
+  "lod_not_worsened": true
+ }
+}
