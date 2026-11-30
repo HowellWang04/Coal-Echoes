@@ -18,6 +18,9 @@
 | [回响系统 Spec](Docs/Specs/Systems/echo-system-spec.md)          | `Docs/Specs/Systems/echo-system-spec.md`      | 回响分类、玩家流程、已实现与待实现                                                                                                                                          |
 | [回响取景提示 Spec](Docs/Specs/Systems/echo-targeting-spec.md)   | `Docs/Specs/Systems/echo-targeting-spec.md`   | 回响取景框、判定规则、参考图                                                                                                                                                |
 | [月光 Spec](Docs/Specs/Systems/moonlight-spec.md)                | `Docs/Specs/Systems/moonlight-spec.md`        | 第四关和结尾的月夜，意境、何时切换、Volume 与平行光的做法、存档恢复                                                                                                         |
+| [UI 音效 Spec](Docs/Specs/Systems/ui-sound-spec.md)              | `Docs/Specs/Systems/ui-sound-spec.md`         | 主菜单和游戏内 UI 的纸与铅笔音效，声音分组、统一入口、接入现状、片段要求                                                                                                    |
+| [相机音效 Spec](Docs/Specs/Systems/camera-sound-spec.md)         | `Docs/Specs/Systems/camera-sound-spec.md`     | 相机的机械声和回响的玻璃叮声，声音分组、统一入口、各处调用、接入现状                                                                                                        |
+| [作品集 Figma 命名规则](Docs/ai-rules/portfolio-figma-naming-rules.md) | `Docs/ai-rules/portfolio-figma-naming-rules.md` | 给 AI 的作品集 Figma 图片命名：版面号加序号加内容，装饰小图、本地成图同名和改名工具；改作品集 Figma 前先读 |
 | [游戏文本](Docs/game-text.md)                                    | `Docs/game-text.md`                           | 按出现顺序汇总游戏内全部文字，给人通读；改了来源文件要同步这里                                                                                                              |
 | [剧本](Docs/script.md)                                           | `Docs/script.md`                              | 按场次写的游戏剧本，也是 video essay 的流程底稿                                                                                                                             |
 | [技术栈](Docs/tech-stack.zh-CN.md)                               | `Docs/tech-stack.zh-CN.md`                    | 引擎、插件、地形与美术工具                                                                                                                                                  |
@@ -93,3 +96,7 @@
 - RocksGobi、Lands、RockyDesert 三个素材包（约 10GB）不进 git，只在本机，新克隆的仓库里会显示丢失。
 - Industrial Harbour 素材重新导入时 58 个碰撞网格会提示缺法线，可以忽略。
 - Blender 后台脚本可能在项目根目录留下乱码名的空文件夹，可以直接删。
+
+### 作品集 Figma
+
+- 更新 Figma 作品集页面时，旧的文字、图片和箭头直接删除，不要改名隐藏留作备份。页面里的图由 `ArtSource/Portfolio/` 下的脚本生成，删了可以重出；排版和文字只在 Figma 里，没有本地备份，要找回旧版用 Figma 的版本历史。

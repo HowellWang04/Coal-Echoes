@@ -24,7 +24,7 @@
 | 部分 | 现状 | 代码 |
 | --- | --- | --- |
 | 开启条件 | 未获得日记时不识别、不记录、不解锁、不提示 | `GrandpaDiaryProgress.HasDiary`，在 `EchoTargetDetector` 和 `CameraSystemManager` 里判断 |
-| 回响数据 | 每个回响挂一个组件，存固定编号、可选最大距离、可选最小入镜大小、可选只认正面、可选站位点和半径及朝向角度、手账文字、便签在照片上的位置（哪一侧、沿边偏移、角度） | `EchoTrigger`、`EchoNoteLayout` |
+| 回响数据 | 每个回响挂一个组件，存固定编号、可选最大距离、可选最小入镜大小、可选的判定范围（代替模型自己的包围盒）、可选只认正面、可选站位点和半径及朝向角度、可选的站位取景虚线、手账文字、便签在照片上的位置（哪一侧、沿边偏移、角度） | `EchoTrigger`、`EchoNoteLayout` |
 | 取景判定 | 距离、站位（位置和朝向）、是否在框中央（有站位点时不看）、入镜大小、遮挡、照片正反面；多个目标取最靠近中心的一个；退出比进入略宽，防止闪烁 | `EchoTargetDetector` |
 | 推进主线 | 每次保存回响照片都触发该回响的 onCaptured，不只首次发现；场景里在这里接提示勾选和独白 | `EchoTrigger`、`CameraSystemManager` |
 | 取景界面 | 手持和全屏两套白黄四角框、回响文字和落下动效 | `EchoTargetingUI`、`EchoViewfinderGraphic` |
@@ -32,22 +32,26 @@
 | 发现记录 | 按固定编号存到 `Echo/DiscoveredEchoes.json` | `EchoDiscoveryStorage` |
 | 照片与文字 | 每张回响照片记下拍到的手账文字和便签位置，存到 `Echo/EchoPhotos.json`，重复拍也保留；旧记录没有便签位置时按默认的照片下方 | `EchoPhotoStorage` |
 | 回响标记 | 照片预制体上的 `EchoStamp` 印章和相框变色，相册、手账顶栏、手账画布三处共用 | `EchoPhotoMark`、`Photo_Thumbnail_Prefab` |
-| 手账便签 | 回响文字做成手写便签，是照片的子物体，按保存的便签位置摆放，一条文字一段，点便签等于点照片 | `ScrapBookCanvas` |
-| 手账范围 | 顶栏拖拽的预览和放下后一致，回响照片带便签；整体超出手账页面就不放下；画布上拖动、旋转、缩放也按包括便签在内的整体范围限制 | `ScrapBookDraggable`、`ScrapBookElement` |
+| 手账便签 | 回响文字做成手写便签，是照片的子物体，按保存的便签位置摆放，一条文字一段，点便签等于点照片。玩家从顶栏放下回响照片时便签分步出现：约 0.2 秒后便签落下（纸声），再约 0.35 秒胶带按上（`TapeStick`），之后文字从左上往右下逐字写出，写字时循环 `PencilLong`；面板关闭或翻页打断时直接显示完整便签，读档恢复的不播 | `ScrapBookCanvas`、`EchoNoteReveal` |
+| 手账范围 | 顶栏拖拽的预览和放下后大小位置一致，回响照片的便签在拖拽中只画虚线轮廓（`DashedOutlineGraphic`），不显示纸、胶带和文字；整体超出手账页面就不放下；画布上拖动、旋转、缩放也按包括便签在内的整体范围限制 | `ScrapBookDraggable`、`ScrapBookElement` |
 | 首次发现提示 | 右上角盖印章、打出文字，打完停 2 秒后淡出，重复拍摄不弹 | `EchoSystemManager`、`EchoPopupUI` |
 
 ## 场景里的回响
 
-主场景目前配置了六个回响：第一关三个，大门是 A 类，门卫室里两个按 B 类处理；第二关一个，207 抽屉里的山路图是 A 类；第四关两个，从山头拉近拍的宿舍楼和广角带夜空的山脊夜景，都是 A 类。
+主场景目前配置了八个回响：第一关三个，大门是 A 类，门卫室里两个按 B 类处理；第二关两个，207 抽屉里的山路图是 A 类，屋子中间的炉子是 B 类；第四关三个，从山头拉近拍的宿舍楼和广角带夜空的山脊夜景是 A 类，上站西侧的矿井井架是 B 类。
+
+取景虚线和相机参数滑条上的色带只给要调相机才拍得成的 A 类回响：山路图和山头两张。大门重拍靠脚下的泛光圆圈；B 类回响都没有引导，只有对准时的黄框。
 
 | 物品 | 场景对象 | 编号 | 手账文字 | 便签位置 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| Group Photo 重拍 | `In-Scene Objects/工厂大门/FactoryGate` | `group_photo_retake` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方偏右 | 站位点是 `Group Photo Retake View`，站在它 1.2 米内、相机朝向和它相差 10 度以内、离大门 22 米以内才识别，脚下是泛光圆圈 `Group Photo Retake Circle`；只在 T1.5 未拍成时开启，拍成勾 `T1.5_match_photo`、播 M1.5 |
+| Group Photo 重拍 | `In-Scene Objects/工厂大门/FactoryGate` | `group_photo_retake` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方偏右 | 站位点是 `Group Photo Retake View`，站在它 1.2 米内、相机朝向和它相差 10 度以内、离大门 22 米以内才识别，脚下是泛光圆圈 `Group Photo Retake Circle`；只在 T1.5 未拍成时开启，拍成勾 `T1.5_match_photo`、播 M1.6 |
 | 值班日记本 | `In-Scene Objects/工厂大门/Guard Post/室内陈设/Logbook` | `fb2f4677570c4148a6914782a778a943` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方偏右 | 可识别、可记录 |
 | 街道照片 | `In-Scene Objects/工厂大门/Guard Post/室内陈设/OldPhotoFrame_StreetMarket` | `street_market_photo` | 已填，正文在[游戏文本](../../game-text.md) | 照片左侧 | 可识别、可记录，只认相框正面 |
-| 山路图 | `In-Scene Objects/室内空间/207/Mountain Road Map` | `mountain_road_map` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方 | 只在 T2.4 未拍成时开启，最大距离 1.6 米、最小入镜大小 0.3，要求对焦；拍成勾 T2.4 的三项子任务、播 M2.5；拍成的那张照片记下纸上每处字的位置，在相册里点开能悬停看英文，见[第二关 Spec](../Levels/level-two-spec.md)山路图 |
-| 山脚宿舍楼 | `In-Scene Objects/工厂建筑群/01 建筑与构筑物/大型厂房/WorkersDormitory` | `ridge_dormitory` | 已填，正文在[游戏文本](../../game-text.md) | 默认 | 站位点是山头观景平台中央的 `In-Scene Objects/山顶栈道/Ridge Dormitory View`，半径 3.2 米盖住整个平台，相机朝向和它相差 2 度以内；最大距离 950 米、最小入镜大小 0.2（焦距约 220mm 以上），要求对焦（光圈 f/5.6、275mm 时对焦距离约 170 米以外）。站房基础挡在平台中间和西侧的视线上，只有靠东的栏杆边看得见。只在 T4.3 未拍成时开启，拍成勾 T4.3 的三项子任务、播 M4.3，见[第四关 Spec](../Levels/level-four-spec.md) |
-| 山脊夜景 | `In-Scene Objects/工厂建筑群/01 建筑与构筑物/旗杆/Flagpole` | `ridge_night_view` | 已填，正文在[游戏文本](../../game-text.md) | 默认 | 宿舍楼已挂拉近那张，一个物体只能挂一个回响，所以挂在宿舍楼门前的旗杆上，旗杆和宿舍楼从平台看只差约 1 度。站位点是平台中央的 `In-Scene Objects/山顶栈道/Ridge Night View`，朝向是望旗杆的方向往上抬 12 度，半径 3.2 米、相差 10 度以内；焦距上限 28mm，最大距离 950 米，最小入镜大小 0.001。这样旗杆和宿舍楼一定在画面里，画面顶部至少高出地平线约 11 度，是夜空；直接低头对着旗杆不算。只在 T4.4 未拍成时开启，拍成勾 T4.4、播 M4.4 |
+| 山路图 | `In-Scene Objects/室内空间/207/Mountain Road Map` | `mountain_road_map` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方 | 只在 T2.4 未拍成时开启，镜头离纸 0.6 到 1.2 米，纸盖满四角框且最多比刚好盖满再放大 1.3 倍，对焦距离和纸相差 0.1 米以内，光圈收到纸四角的模糊圈不超过画面高的 0.15%；拍成勾 T2.4 的四项子任务、播 M2.5；拍成的那张照片记下纸上每处字的位置，在相册里点开能悬停看英文，见[第二关 Spec](../Levels/level-two-spec.md)山路图 |
+| 207 炉子 | `In-Scene Objects/室内空间/207/Furniture/Stove` | `room207_stove` | 已填，正文在[游戏文本](../../game-text.md) | 照片下方偏右 | 可识别、可记录，全用默认判定；模型范围只有炉身，不含旁边单独的 `Stove Pipe`。默认焦距下屋里所有站得到、离炉子 3 米以内的位置都拍得成，入镜大小约 0.11 到 0.36；烟筒没有碰撞体，炉身的碰撞体是它自己的，都不算遮挡。不接 onCaptured，不推进主线 |
+| 山脚宿舍楼 | `In-Scene Objects/工厂建筑群/01 建筑与构筑物/大型厂房/WorkersDormitory` | `ridge_dormitory` | 已填，正文在[游戏文本](../../game-text.md) | 默认 | 站位点是山头观景平台东侧靠前栏杆处的 `In-Scene Objects/山顶栈道/Ridge Dormitory View`，半径 1.6 米，相机朝向和它相差 2 度以内；最大距离 950 米、最小入镜大小 0.2（焦距约 220mm 以上），要求对焦（光圈 f/5.6、275mm 时对焦距离约 170 米以外）。平台中间和西侧的视线被站台和平台栏杆挡住，只有站位点这一块看得见。只在 T4.3 未拍成时开启，拍成勾 T4.3 的三项子任务、播 M4.4，见[第四关 Spec](../Levels/level-four-spec.md) |
+| 山脊夜景 | `In-Scene Objects/工厂建筑群/01 建筑与构筑物/旗杆/Flagpole` | `ridge_night_view` | 已填，正文在[游戏文本](../../game-text.md) | 默认 | 宿舍楼已挂拉近那张，一个物体只能挂一个回响，所以挂在宿舍楼门前的旗杆上，旗杆和宿舍楼从平台看只差约 1 度。站位点和拉近那张在同一处，是 `In-Scene Objects/山顶栈道/Ridge Night View`，朝向是望旗杆的方向往上抬 12 度，半径 1.6 米、相差 10 度以内；焦距上限 28mm，最大距离 950 米，最小入镜大小 0.001。这样旗杆和宿舍楼一定在画面里，画面顶部至少高出地平线约 11 度，是夜空；直接低头对着旗杆不算。只在 T4.4 未拍成时开启，拍成勾 T4.4、播 M4.5 |
+| 矿井井架 | `In-Scene Objects/山顶矿洞/MineHeadframe` | `summit_headframe` | 已填，草稿，正文在[游戏文本](../../game-text.md) | 默认 | 一直开着，不接 onCaptured，不推进主线，没有站位点和引导。整座井架的包围盒下半截在平台下面、被地形和栏杆挡住，中心也比井架房低十几度，所以用 `boundsOverride` 只取站房基础顶面以上的塔身和井架房（4.4 × 8 × 4.4 米）来判定。最大距离 60 米，最小入镜大小 0.05。从观景平台看约 46 到 50 米，默认焦距就够大，对准井架房下面天轮那一带变黄；平台最靠后的位置被栏杆挡住。从上站站台看约 22 米，也拍得成 |
 
 ## 待确认
 

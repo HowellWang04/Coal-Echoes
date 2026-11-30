@@ -145,17 +145,23 @@ The Factory Gate
 
 **T1.6**
 
-□ Press [Tab] to open the Player's Panel, switch to the Backpack tab and click the Lock Pick to take a closer look
+□ Put the photo marked ECHO in the Scrapbook
+　□ Press [Tab] to open the Player's Panel and add the photo marked ECHO from the Photo Album to the Scrapbook
+　□ Switch to the Scrapbook tab and move the photo marked ECHO into the Scrapbook
 
 **T1.7**
 
+□ Press [Tab] to open the Player's Panel, switch to the Backpack tab and click the Lock Pick to take a closer look
+
+**T1.8**
+
 □ Use the Lock Pick to open the guardhouse
 
-**T1.9**
+**T1.10**
 
 □ Pick up the Bolt Cutter and cut the chain on the Factory Gate
 
-**T1.10**
+**T1.11**
 
 □ Walk through the Factory Gate into the plant
 
@@ -164,8 +170,8 @@ The Factory Gate
 | 位置             | 文字                                     |
 | ---------------- | ---------------------------------------- |
 | 摩托车           | Get Grandpa's things                     |
-| 门卫室门口（T1.8） | Use Lock Pick to pry open the guardhouse |
-| 大门铁链（T1.9）   | Use Bolt Cutter to cut the gate chain    |
+| 门卫室门口（T1.9） | Use Lock Pick to pry open the guardhouse |
+| 大门铁链（T1.10）   | Use Bolt Cutter to cut the gate chain    |
 
 ### 中下方使用提示
 
@@ -173,8 +179,8 @@ The Factory Gate
 
 | 位置             | 文字                |
 | ---------------- | ------------------- |
-| 门卫室门口（T1.8） | Guardhouse unlocked |
-| 大门铁链（T1.9）   | Chain cut           |
+| 门卫室门口（T1.9） | Guardhouse unlocked |
+| 大门铁链（T1.10）   | Chain cut           |
 
 ### 右下角拾取提示
 
@@ -199,6 +205,18 @@ New Echo Discovered
 | Lock Pick   | Grandpa's old lock pick. It can still open a simple door lock. |
 | Bolt Cutter | Heavy cutters from the guardhouse, strong enough for a chain.  |
 
+### 厂门外的宣传画
+
+**海报标语**
+
+> 安全生产　人人有责
+>
+> 质量第一　精益求精
+
+**海报落款**
+
+> 石炭井洗煤厂工会　宣
+
 ### 大门　Group Photo 重拍
 
 **合照里的横幅**
@@ -207,8 +225,8 @@ New Echo Discovered
 
 **拍照后手账文字**
 
-> I found the spot you stood on, your first day here.
-> Twelve of you under the banner. In mine, only the gate showed up.
+> Tried to match the angle of your photo. Close enough.
+> The gate is chained now, and sand has drifted in where you all stood.
 
 ### 门卫室　值班记录本
 
@@ -236,7 +254,7 @@ New Echo Discovered
 
 > Shitanjing's busiest street, just down the hill.
 > You must have walked it on your days off.
-> I haven't passed a single soul all day.
+> I haven't seen anyone all day.
 
 ---
 
@@ -268,9 +286,16 @@ The Dormitory
 □ Take a clear photo of the map
 　□ Raise Focal Length until the map fills the frame
 　□ Adjust Focus Distance until the writing is sharp
+　□ Raise Aperture until the whole map is sharp
 　□ Take the photo when the frame turns yellow
 
 **T2.5**
+
+□ Put the photo of the map in the Scrapbook
+　□ Add the photo marked ECHO from the Photo Album to the Scrapbook
+　□ Switch to the Scrapbook tab and move it into the Scrapbook
+
+**T2.6**
 
 □ Leave Room 207 and head out the back of the dormitory
 
@@ -279,7 +304,7 @@ The Dormitory
 | 位置             | 文字                                        |
 | ---------------- | ------------------------------------------- |
 | 宿舍入口（T2.2）   | Use Lock Pick to pry open the dormitory door |
-| 207 室门口（T2.6） | Leave Room 207                              |
+| 207 室门口（T2.7） | Leave Room 207                              |
 
 ### 中下方使用提示
 
@@ -349,7 +374,14 @@ The Dormitory
 **拍照后手账文字**
 
 > Jianguo's pencil. "The night we are off, go up together."
-> I left it in the drawer for you two. I'm only borrowing the way.
+> I put it back in the drawer. A photo is enough for me.
+
+### 207 室　炉子
+
+**拍照后手账文字**
+
+> The stove you wrote about. Stone cold, ash still in the pan.
+> I held my hands out to it anyway.
 
 ### 离开宿舍过场
 
@@ -357,7 +389,8 @@ The Dormitory
 
 1. I left the map on the desk, in the room where Jianguo had drawn it, and closed the door behind me.
 2. The main road was buried, so I took the stairs down to the back of the building.
-3. The back door was bolted from the inside. I slid the bolt and stepped out into the yard behind the dormitory. Sand was heaped against both ends of the building, but the way to the back of the plant was clear.
+3. The back door was bolted from the inside. I slid the bolt and stepped out into the yard behind the dormitory.
+4. Sand was heaped against both ends of the building, but the way to the back of the plant was clear.
 
 ---
 
@@ -365,7 +398,7 @@ The Dormitory
 
 ### 跟着山路图过场
 
-紧接着离开宿舍过场，在同一次黑屏里读，读法相同；读完淡入时玩家已站在通往下站的小路路口前
+紧接着离开宿舍过场，在同一次黑屏里读，读法相同；读完淡入时玩家已站在通往下站的小路坡脚、煤堆旁
 
 1. Behind the plant, I looked at the photo I had taken of Jianguo's map. His pencil line ran down the main road, all the way to the end.
 2. I followed it past the empty workshops. Where the road ran out, a small path turned off toward the lower station, just as he had drawn it.
@@ -467,34 +500,45 @@ The Upper Station
 
 **T4.5**
 
-□ Put tonight's photo in the Scrapbook
-　□ Add the photo from the Photo Album to the Scrapbook
-　□ Place it in the Scrapbook, beside the Group Photo if you like
+□ Put tonight's two Echo photos in the Scrapbook
+　□ Add the dormitory photo and the night view photo, both marked ECHO, from the Photo Album to the Scrapbook
+　□ Switch to the Scrapbook tab and place them both, beside the Group Photo if you like
 
 ### 山头　宿舍楼
 
 **拍照后手账文字**
 
-> Room 207, close enough to touch through the lens.
+> Found Room 207 at full zoom. Second floor, second from the stairs.
 > I kept waiting for a light to come on.
 
 ### 山头　夜景
 
 **拍照后手账文字**
 
-> You two wanted the plant lights. They're gone.
-> The stars were here all along. I think you'd have stayed anyway.
+> The plant is dark. Up here the stars come all the way down to the hills.
+> I sat on the rail a long time before I took this.
+
+### 山头　井架
+
+可选的回响，没有提示和取景引导
+
+**拍照后手账文字**
+
+> The headframe over the old shaft. Every bucket of coal came up through here before it rode the line down to the plant.
+> The wheels haven't turned since '88.
 
 ### 结尾文字
 
-把夜景照片放进 Scrapbook、合上 Player's Panel 后显示，读法和开场文字相同，不能跳过；黑屏里读，读完淡回月夜的山头，不再有提示，右下角出回主菜单的提示
+把宿舍楼和夜景两张回响照片都放进 Scrapbook、合上 Player's Panel 后显示，读法和开场文字相同，不能跳过；黑屏里读，读完淡回月夜的山头，不再有提示，右下角出回主菜单的提示
 
 1. I lowered the camera. Through the lens, their window had been right there. Without it, the dormitory was just one more dark roof down below.
 2. Below me, the buckets hung still along the line, all the way down to the plant. Above, there were more stars than I had ever seen.
 3. Some of that light had set out long before the plant was built. It was only reaching the ridge tonight.
-4. The two photos lay side by side in the scrapbook. Twelve young workers under a red banner at the gate, and the same plant tonight, asleep under the stars.
-5. Next time, he had written, more than once. It just came a little later than either of them thought.
-6. In the morning, I'll ride home and show Mom. Tonight, I'll stay up here a little longer.
+4. Three photos lay side by side in the scrapbook. Twelve young workers under a red banner at the gate.
+5. The dark window of Room 207, seen from the ridge.
+6. And the same plant tonight, asleep under the stars.
+7. Next time, he had written, more than once. It just came a little later than either of them thought.
+8. In the morning, I'll ride home and show Mom. Tonight, I'll stay up here a little longer.
 
 ### 右下角回主菜单提示
 
@@ -518,17 +562,17 @@ Twelve of us started at the plant today. Before we went in, they lined us up at 
 
 I was given Room 207 in the workers' dormitory, second floor, the second door past the stairs. Four beds, one table, one stove. From the window I can see the cableway climbing the mountain.
 
-A new job deserves a new diary. This is the first page.
+I bought a new notebook for the new job.
 
 右半页
 
 **October 14, 1980**
 
-Zhao Jianguo has the bed across from mine. Five years underground, like me. In the photo at the gate he stood right beside me.
+Zhao Jianguo has the bed across from mine. Five years underground, like me. In the gate photo he stood right beside me.
 
-On the night shift the old hands told us a story. Years ago, a worker slipped out by the north mountain road after his shift and climbed all the way to the ridge. The gate guard wrote him up. He said it was worth it. From up there you could see every light in the plant at once.
+On the night shift the old hands told us about a worker who once slipped up the north mountain road to the ridge after his shift. The gate guard wrote him up. He said it was worth it, just to see the plant's lights from up there.
 
-Jianguo has not stopped talking about it. Tonight he stood at the window a long time. I looked too. In the dark I could only make out the cableway, climbing toward the ridge.
+Jianguo has not stopped talking about it. Tonight he stood at the window a long time. In the dark all I could make out was the cableway, climbing toward the ridge.
 
 ### 第二页　Room 207
 
@@ -598,11 +642,11 @@ The other two beds in 207 have been empty since spring. No new hands have come t
 
 Word came this morning. The plant is stopping, and no one can say when it will start again.
 
-At noon the cableway stopped. The buckets just hung there on the line, all the way up toward the ridge. Nobody in the washing shop said much. We cleaned the machines anyway.
+At noon the cableway stopped. The buckets just hung there on the line, all the way up toward the ridge. Nobody in the washing shop said much. We cleaned the machines.
 
 Jianguo and I sat up late in 207 tonight.
 
-From the window I can still see the cableway climbing the mountain. Nothing on it moves.
+From the window the cableway still climbs the mountain, but nothing on it moves.
 
 ---
 
@@ -610,17 +654,21 @@ From the window I can still see the cableway climbing the mountain. Nothing on i
 
 | 位置               | 文字                                |
 | ------------------ | ----------------------------------- |
-| 相机手持模式左下角 | Fullscreen · Take Photo             |
+| 相机手持模式左下角 | Fullscreen / Take Photo，一条提示，斜杠是提示里的字 |
 | 相机手持模式左下角 | Flash On / Flash Off                |
+| 相机全屏模式右下角 | Handheld / Put Away Camera / Flash On / Flash Off / Adjust Camera / Back to Shooting |
 | 回响取景框顶部     | Undiscovered Echo / Discovered Echo |
 | 回响取景框下方，需要对焦的回响没对上焦时 | Out of focus  |
 | 回响照片印章、手账便签每条开头 | ECHO                    |
 | 相机参数饱和度     | Normal                              |
 | 日记、相册、手账底部翻页提示 | Previous Page / Next Page |
+| 日记、相册、手账底部 Tab 键提示 | Close |
 | 日记、相册、手账页码，手写体 | 1 of 4                    |
 | 相册照片右键       | Add to Scrapbook                    |
 | 手账元素右键       | Delete                              |
 | 手账素材分类       | Photos / Decos                      |
-| 手账空白文本框     | Feel free to write something here   |
+| 手账空白文本框     | Feel free to write something here，原字体；玩家写的字用回响便签的手写体 |
 | 背包没有物品时     | Nothing in the backpack yet.        |
 | 物品查看底部按键提示 | Close / Rotate / Zoom             |
+| 查看带翻译的纸张时的 T 键提示 | Translate，翻译中换成 Stop Translating |
+| 翻译中按键提示上方 | Translating. Point at the writing to read it in English. |
