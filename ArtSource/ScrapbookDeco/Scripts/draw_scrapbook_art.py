@@ -1,4 +1,4 @@
-"""Draws the high-res TextArea frame and five themed scrapbook stickers.
+"""Draws the high-res TextArea frame, five themed scrapbook stickers and three ink stamps.
 
 Usage: python -I draw_scrapbook_art.py <out_dir>
 """
@@ -6,11 +6,13 @@ import math
 import os
 import random
 import sys
+from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
+IMPRIMA = Path(__file__).resolve().parents[3] / "Assets/Art Resources/UI/Fonts/Imprima 400.ttf"
 
 INK = (92, 72, 50)
 TAN = (226, 203, 159)
@@ -344,10 +346,157 @@ def plant_stamp():
     finish(art, "Sticker_PlantStamp", die_cut=False)
 
 
+# ---------------------------------------------------------------- ink stamp helpers
+SEAL_RED = (184, 52, 42)
+BLUE_BLACK = (50, 60, 88)
+STAMP_BROWN = (92, 64, 46)
+
+
+def noise_mask(blur, seed, lo, hi):
+    """Blurred random field over the canvas; below lo vanishes, above hi stays solid."""
+    rnd = random.Random(seed)
+    n = max(1, int(S / blur))
+    small = Image.new("L", (n, n))
+    small.putdata([rnd.randint(0, 255) for _ in range(n * n)])
+    field = small.resize((S, S), Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur / 2))
+    return field.point(lambda v: 0 if v < lo else 255 if v > hi else int((v - lo) * 255 / (hi - lo)))
+
+
+def ink(shape, name, color, seed):
+    """Worn rubber-stamp ink like the ECHO stamp: pale patches and speckle, no border or shadow."""
+    patches = noise_mask(120 * F, seed, 10, 90)
+    speckle = noise_mask(10 * F, seed + 1, 30, 70)
+    alpha = ImageChops.multiply(shape, ImageChops.multiply(patches, speckle)).point(lambda v: int(v * 0.9))
+    img = Image.new("RGBA", (S, S), color + (0,))
+    img.putalpha(alpha)
+    img.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, name + ".png"))
+
+
+def ring(d, cx, cy, r, width):
+    d.ellipse(box(cx - r, cy - r, cx + r, cy + r), outline=255, width=int(width * F))
+
+
+def star(d, cx, cy, r):
+    pts = []
+    for i in range(10):
+        t = math.radians(-90 + i * 36)
+        rr = r if i % 2 == 0 else r * 0.382
+        pts.append((cx + rr * math.cos(t), cy + rr * math.sin(t)))
+    poly(d, pts, 255)
+
+
+def arc_text(mask, text, cx, cy, r, size, tracking=0.0):
+    """Letters centred on the top of a circle, reading clockwise with their tops outward."""
+    font = ImageFont.truetype(str(IMPRIMA), int(size * F))
+    # Space letters by their ink, not their advance, so a narrow J doesn't leave a gap.
+    inks = [font.getbbox(c, anchor="mm") for c in text]
+    widths = [((x1 - x0) if c != " " else font.getlength(c)) / F + tracking for c, (x0, _, x1, _) in zip(text, inks)]
+    a = -math.pi / 2 - sum(widths) / r / 2
+    for c, w, (x0, _, x1, _) in zip(text, widths, inks):
+        mid = a + w / 2 / r
+        glyph = Image.new("L", (int(size * F * 2), int(size * F * 2)), 0)
+        ImageDraw.Draw(glyph).text((glyph.width / 2 - (x0 + x1) / 2, glyph.height / 2), c, font=font, fill=255, anchor="mm")
+        glyph = glyph.rotate(-(math.degrees(mid) + 90), resample=Image.BICUBIC)
+        x, y = P(cx + r * math.cos(mid), cy + r * math.sin(mid))
+        mask.paste(255, (int(x - glyph.width / 2), int(y - glyph.height / 2)), glyph)
+        a += w / r
+
+
+def text(d, x, y, s, size):
+    font = ImageFont.truetype(str(IMPRIMA), int(size * F))
+    d.text(P(x, y), s, font=font, fill=255, anchor="mm")
+
+
+def new_mask():
+    mask = Image.new("L", (S, S), 0)
+    return mask, ImageDraw.Draw(mask)
+
+
+# ---------------------------------------------------------------- 1. postmark, the day grandpa joined the plant
+def postmark_1980():
+    mask, d = new_mask()
+    ring(d, 500, 500, 420, 18)
+    arc_text(mask, "SHITANJING", 500, 500, 330, 100, tracking=16)
+    half = math.sqrt(411 ** 2 - 85 ** 2)
+    for y in (415, 585):
+        d.rectangle(box(500 - half, y - 5, 500 + half, y + 5), fill=255)
+    text(d, 500, 500, "1980.10.03", 118)
+    star(d, 500, 730, 46)
+    ink(mask, "Stamp_Postmark1980", BLUE_BLACK, 31)
+
+
+# ---------------------------------------------------------------- 2. coal washing plant seal
+def plant_seal():
+    mask, d = new_mask()
+    ring(d, 500, 500, 430, 26)
+    arc_text(mask, "SHITANJING COAL WASHING PLANT", 500, 500, 335, 78, tracking=4)
+
+    # plant silhouette in the middle: conveyor gallery, washing house, annex, chimney with smoke
+    d.rectangle(box(310, 650, 690, 664), fill=255)
+    thick(d, [(325, 640), (432, 500)], 26, 255)
+    for x in (355, 392):
+        d.rectangle(box(x, 600 - (x - 355) * 1.3, x + 10, 650), fill=255)
+    d.rectangle(box(430, 460, 580, 650), fill=255)
+    d.rectangle(box(460, 405, 550, 460), fill=255)
+    for wx in (452, 494, 536):
+        for wy in (490, 540, 590):
+            d.rectangle(box(wx - 11, wy, wx + 11, wy + 26), fill=0)
+    d.rectangle(box(490, 420, 520, 442), fill=0)
+    poly(d, [(580, 540), (640, 562), (640, 650), (580, 650)], 255)
+    poly(d, [(650, 650), (682, 650), (675, 350), (657, 350)], 255)
+    for y in (378, 410):
+        d.rectangle(box(640, y, 690, y + 10), fill=0)
+    # smoke drifts left, kept inside the ring of text
+    for cx, cy, r in ((652, 326, 10), (636, 306, 13), (616, 292, 16)):
+        circle(d, cx, cy, r, 255)
+    ink(mask, "Stamp_PlantSeal", SEAL_RED, 47)
+
+
+# ---------------------------------------------------------------- 3. cableway tower with a bucket on the line
+def cableway_tower():
+    mask, d = new_mask()
+    d.rounded_rectangle(box(110, 110, 890, 890), radius=int(90 * F), outline=255, width=int(20 * F))
+    d.rounded_rectangle(box(146, 146, 854, 854), radius=int(60 * F), outline=255, width=int(8 * F))
+
+    thick(d, [(170, 820), (300, 800), (470, 806), (640, 790), (830, 800)], 12, 255)
+
+    # lattice tower: tapered legs, struts and cross bracing
+    def leg(y, side):
+        t = (800 - y) / 480
+        return (380 + 75 * t, y) if side < 0 else (560 - 75 * t, y)
+    levels = (800, 650, 530, 420, 320)
+    thick(d, [leg(800, -1), leg(320, -1)], 16, 255)
+    thick(d, [leg(800, 1), leg(320, 1)], 16, 255)
+    for i, y in enumerate(levels):
+        thick(d, [leg(y, -1), leg(y, 1)], 10, 255)
+        if i + 1 < len(levels):
+            y2 = levels[i + 1]
+            thick(d, [leg(y, -1), leg(y2, 1)], 7, 255)
+            thick(d, [leg(y, 1), leg(y2, -1)], 7, 255)
+    d.rectangle(box(422, 305, 518, 325), fill=255)
+    circle(d, 470, 298, 16, 255)
+
+    # haul rope over the sheave, down to the lower station on the left
+    rope = lambda x: 360 - (x - 170) * 170 / 660
+    thick(d, [(170, rope(170)), (830, rope(830))], 10, 255)
+
+    # bucket hanging on the rope, heading up
+    thick(d, [(680, rope(680)), (680, 330)], 12, 255)
+    thick(d, [(632, 362), (680, 330), (728, 362)], 10, 255)
+    circle(d, 666, rope(666) - 10, 12, 255)
+    circle(d, 694, rope(694) - 10, 12, 255)
+    poly(d, [(620, 360), (740, 360), (720, 470), (640, 470)], 255)
+    d.rectangle(box(624, 378, 736, 386), fill=0)
+    ink(mask, "Stamp_CablewayTower", STAMP_BROWN, 12)
+
+
 draw_text_area()
 cableway_bucket()
 miner_helmet()
 ridge_night()
 enamel_mug()
 plant_stamp()
+postmark_1980()
+plant_seal()
+cableway_tower()
 print("done")

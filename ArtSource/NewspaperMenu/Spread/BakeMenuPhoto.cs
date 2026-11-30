@@ -1,6 +1,6 @@
 // Re-bake the photo the newspaper shows outside Play Mode. Run through Unity CLI eval_file
 // or the MCP execute_code tool. It matches the menu at the start of Play Mode: MainMenuCamera,
-// sunk dunes, rewound sky, clean dormitory, open gate without the motorcycle, and the runtime
+// sunk dunes, rewound sky with clear air, clean dormitory, open gate without the motorcycle, and the runtime
 // print material. The scene is restored.
 if (UnityEditor.EditorApplication.isPlaying)
     throw new System.InvalidOperationException("Stop Play Mode before baking the menu photo.");
@@ -16,6 +16,7 @@ var sand = Field<FactorySandAccumulation>("sandAccumulation");
 var sky = Field<OpeningSkyMotion>("skyMotion");
 var dormitory = Field<DormitoryMaterialAging>("dormitoryAging");
 var sceneState = UnityEngine.Object.FindAnyObjectByType<OpeningSceneState>(UnityEngine.FindObjectsInactive.Include);
+var sandstorm = (UnityEngine.Rendering.HighDefinition.LocalVolumetricFog)new UnityEditor.SerializedObject(sky).FindProperty("sandstorm").objectReferenceValue;
 
 var sourceCamera = UnityEngine.GameObject.Find("Gameplay Root/MainMenuCamera").GetComponent<UnityEngine.Camera>();
 var cameraObject = UnityEngine.Object.Instantiate(sourceCamera.gameObject);
@@ -39,6 +40,8 @@ try
     sky.Prepare();
     dormitory.Prepare();
     sceneState.Prepare();
+    // A local fog does not pick up the cleared material outside Play Mode, so the bake turns it off.
+    sandstorm.enabled = false;
     camera.targetTexture = sourceRT;
     camera.aspect = (float)width / height;
     // A few frames let exposure and volumetric fog settle.
@@ -65,6 +68,7 @@ finally
 {
     UnityEngine.GL.sRGBWrite = previousSRGB;
     UnityEngine.RenderTexture.active = previousActive;
+    sandstorm.enabled = true;
     sceneState.Restore();
     dormitory.Restore();
     sky.Restore();
