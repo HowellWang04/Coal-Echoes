@@ -1,0 +1,84 @@
+{
+  "comment": "Layout frame: u, v in metres and y relative to the station foundation top, the frame the portal and ../MineHeadframe are built in (it was the station frame when they stood east of the station). placement puts it on the station: station uv = offset_uv + layout uv turned by turn_deg (-90: layout v runs to station -u, layout u to station +v), so layout v = 12 is the foundation's west wall. Portal frame: X = u - origin_uv[0], Z = v - origin_uv[1], Y = y - floor; the portal faces +Z.",
+  "placement": {
+    "offset_uv": [
+      4.0,
+      -2.5
+    ],
+    "turn_deg": -90
+  },
+  "origin_uv": [
+    6.5,
+    15.0
+  ],
+  "floor": -11.5,
+  "headwall": {
+    "half_width": 3.4,
+    "depth": 2.95,
+    "height": 6.4,
+    "footing": 0.6,
+    "east_slope_from": 1.7,
+    "east_end_height": 5.6
+  },
+  "opening": {
+    "half_width": 1.25,
+    "spring": 1.9
+  },
+  "wings": [
+    {
+      "side": -1,
+      "angle_deg": 70,
+      "length": 4.0,
+      "start_height": 6.4,
+      "end_height": 3.0
+    },
+    {
+      "side": 1,
+      "angle_deg": 70,
+      "length": 4.0,
+      "start_height": 5.6,
+      "end_height": 3.0
+    }
+  ],
+  "wall_thickness": 2.0,
+  "yard": [
+    [
+      -3.4,
+      -1.4
+    ],
+    [
+      -3.4,
+      0.0
+    ],
+    [
+      -4.77,
+      3.76
+    ],
+    [
+      -3.4,
+      11.0
+    ],
+    [
+      3.4,
+      11.0
+    ],
+    [
+      4.77,
+      3.76
+    ],
+    [
+      3.4,
+      0.0
+    ],
+    [
+      3.4,
+      -1.4
+    ]
+  ],
+  "yard_fall": 0.01,
+  "cut_slope": 1.6,
+  "fill_slope": 1.0,
+  "track_end": 11.0,
+  "bury_slope": 1.2,
+  "wing_back": 1.5
+}

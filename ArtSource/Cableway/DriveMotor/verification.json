@@ -1,0 +1,100 @@
+{
+  "asset": "DriveMotor",
+  "blender_version": "5.2.3 LTS",
+  "source": {
+    "mesh_count": 4,
+    "dimensions_xyz_m": [
+      1.9201083183288574,
+      0.6247129142284393,
+      0.7360818358138204
+    ],
+    "min_xyz_m": [
+      -0.9600541591644287,
+      -0.27000001072883606,
+      -0.001081821508705616
+    ],
+    "max_xyz_m": [
+      0.9600541591644287,
+      0.35471290349960327,
+      0.7350000143051147
+    ],
+    "objects": [
+      {
+        "name": "Skid",
+        "location": [
+          0.06005409359931946,
+          0.0,
+          0.0
+        ],
+        "triangles": 2020,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1,
+        "materials": [
+          "Motor_RustySteel"
+        ]
+      },
+      {
+        "name": "Motor",
+        "location": [
+          0.06005409359931946,
+          0.0,
+          0.0
+        ],
+        "triangles": 10316,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1,
+        "materials": [
+          "Motor_GreyGreenPaint",
+          "Motor_RustySteel",
+          "Motor_SafetyYellow",
+          "Motor_Rubber"
+        ]
+      },
+      {
+        "name": "Rotor",
+        "location": [
+          -0.02994590997695923,
+          0.0,
+          0.367000013589859
+        ],
+        "triangles": 2552,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1,
+        "materials": [
+          "Motor_RustySteel",
+          "Motor_SafetyYellow"
+        ]
+      },
+      {
+        "name": "Gearbox",
+        "location": [
+          0.06005409359931946,
+          0.0,
+          0.0
+        ],
+        "triangles": 8936,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1,
+        "materials": [
+          "Motor_GreyGreenPaint",
+          "Motor_RustySteel",
+          "Motor_SafetyYellow",
+          "Motor_Rubber"
+        ]
+      }
+    ],
+    "triangles": 23824
+  },
+  "rotor_axis": "Blender X through the Rotor object origin",
+  "filler_top_m": [
+    0.500054121017456,
+    -0.09000000357627869,
+    0.7350000143051147
+  ],
+  "unity_verified": false,
+  "method": "Independent background Blender process"
+}

@@ -27,11 +27,9 @@ def inspect():
     def midpoint(name):
         ob=next(o for o in objects if o.name==name)
         return sum((ob.matrix_world@Vector(c) for c in ob.bound_box),Vector())/8
-    frame_axis=(midpoint('ConcreteFooting_Rear')-midpoint('ConcreteFooting_Front')).normalized()
-    wheel_axis=(midpoint('Sheave_03')-midpoint('Sheave_01')).normalized()
-    parallel=abs(frame_axis.dot(wheel_axis))
-    assert parallel>.99999,parallel
-    return {'meshes':len(objects),'triangles':tris,'dimensions_xyz_m':dims,'frame_wheel_parallel_cosine':parallel,'maximum_dimension_error_m':max(abs(a-b) for a,b in zip(dims,report['source']['dimensions_xyz_m'])),'all_meshes_have_uv':all(len(o.data.uv_layers)>0 for o in objects),'materials':sorted(m.name for m in mats),'images':len(images),'all_images_loaded':all(im.has_data and im.size[0]>0 for im in images),'wheel_origins':{o.name:list(o.location) for o in objects if o.name.startswith('Sheave')}}
+    spacing=(midpoint('Sheave_LineA_02')-midpoint('Sheave_LineB_02')).length
+    assert abs(spacing-4)<1e-3,spacing
+    return {'meshes':len(objects),'triangles':tris,'dimensions_xyz_m':dims,'line_spacing_m':spacing,'maximum_dimension_error_m':max(abs(a-b) for a,b in zip(dims,report['source']['dimensions_xyz_m'])),'all_meshes_have_uv':all(len(o.data.uv_layers)>0 for o in objects),'materials':sorted(m.name for m in mats),'images':len(images),'all_images_loaded':all(im.has_data and im.size[0]>0 for im in images),'wheel_origins':{o.name:list(o.location) for o in objects if o.name.startswith('Sheave')}}
 
 for ext in ['fbx','glb']:
     if ext=='fbx':

@@ -1,0 +1,41 @@
+﻿blender.exe : D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Cableway\DriveMotor\Scripts\build_
+drivemotor.py:68: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+At line:1 char:404
++ ... riveMotor"; & 'D:\Application\Steam\steamapps\common\Blender\blender. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Development\... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=bpy.data.materials.new(name); m.use_nodes=True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Cableway\DriveMotor\Scripts\build_drivemotor.py:
+362: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=bpy.data.worlds.new('SoftStudio');world.use_nodes=True;scene.world=world
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\Cableway\\DriveMotor\\Exports\\DriveMotor.fbx'
+export finished in 0.0653 sec.
+INFO Draco is available, use library at D:\Application\Steam\steamapps\common\Blender\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at D:\Application\Steam\steamapps\common\Blender\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+23:30:52 | INFO: Starting glTF 2.0 export
+23:30:52 | INFO: Extracting primitive: Gearbox_Mesh
+23:30:52 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:30:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:30:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:30:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+23:30:53 | INFO: Primitives created: 4
+23:30:53 | INFO: Extracting primitive: Motor_Mesh
+23:30:53 | INFO: Primitives created: 3
+23:30:53 | INFO: Extracting primitive: Rotor_Mesh
+23:30:53 | INFO: Primitives created: 2
+23:30:53 | INFO: Extracting primitive: Skid_Mesh
+23:30:53 | INFO: Primitives created: 1
+23:30:53 | INFO: Finished glTF 2.0 export in 0.7421350479125977 s
+
+Info: Saved as "DriveMotor.blend"
+ASSET_SAVED {"asset": "DriveMotor", "blender_version": "5.2.3 LTS", "source": {"mesh_count": 4, "dimensions_xyz_m": [1.9201083183288574, 0.6247129142284393, 0.7360818358138204], "min_xyz_m": [-0.9600541591644287, -0.27000001072883606, -0.001081821508705616], "max_xyz_m": [0.9600541591644287, 0.35471290349960327, 0.7350000143051147], "objects": [{"name": "Skid", "location": [0.06005409359931946, 0.0, 0.0], "triangles": 2020, "nonmanifold_edges": 0, "zero_area_faces": 0, "uv_layers": 1, "materials": ["Motor_RustySteel"]}, {"name": "Motor", "location": [0.06005409359931946, 0.0, 0.0], "triangles": 10316, "nonmanifold_edges": 0, "zero_area_faces": 0, "uv_layers": 1, "materials": ["Motor_GreyGreenPaint", "Motor_RustySteel", "Motor_SafetyYellow", "Motor_Rubber"]}, {"name": "Rotor", "location": [-0.02994590997695923, 0.0, 0.367000013589859], "triangles": 2552, "nonmanifold_edges": 0, "zero_area_faces": 0, "uv_layers": 1, "materials": ["Motor_RustySteel", "Motor_SafetyYellow"]}, {"name": "Gearbox", "location": [0.06005409359931946, 0.0, 0.0], "triangles": 8936, "nonmanifold_edges": 0, "zero_area_faces": 0, "uv_layers": 1, "materials": ["Motor_GreyGreenPaint", "Motor_RustySteel", "Motor_SafetyYellow", "Motor_Rubber"]}], "triangles": 23824}, "rotor_axis": "Blender X through the Rotor object origin", "filler_top_m": [0.500054121017456, -0.09000000357627869, 0.7350000143051147], "unity_verified": false, "method": "Independent background Blender process"}
+00:10.000  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Cableway\DriveMotor\Previews\DriveMotor_Overall.png'
+00:13.000  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Cableway\DriveMotor\Previews\DriveMotor_Front.png'
+00:16.625  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\Cableway\DriveMotor\Previews\DriveMotor_FillerAndDrum.png'
+BUILD_COMPLETE
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

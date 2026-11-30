@@ -1,113 +1,141 @@
 {
   "asset": "CablewayStationRollerFrame",
-  "blender_version": "5.2.2 LTS",
+  "blender_version": "5.3.0",
   "source": {
-    "mesh_count": 11,
+    "mesh_count": 15,
     "dimensions_xyz_m": [
-      0.8799999952316284,
-      3.619999885559082,
-      4.835000038146973
+      4.265000343322754,
+      3.0999999046325684,
+      5.042000025510788
     ],
     "objects": [
       {
         "name": "Fasteners",
-        "triangles": 8680,
+        "triangles": 9424,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
         "name": "PortalSteelwork",
-        "triangles": 1188,
+        "triangles": 864,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
         "name": "ConnectionPlates",
-        "triangles": 2376,
+        "triangles": 1512,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
         "name": "RollerCradle",
-        "triangles": 1188,
+        "triangles": 1080,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
         "name": "BearingHousings",
-        "triangles": 4224,
+        "triangles": 3904,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
         "name": "AxleHardware",
-        "triangles": 1020,
+        "triangles": 896,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
-        "name": "ConcreteFooting_Front",
+        "name": "ConcreteFooting",
         "triangles": 108,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
-        "name": "ConcreteFooting_Rear",
-        "triangles": 108,
-        "nonmanifold_edges": 0,
-        "zero_area_faces": 0,
-        "uv_layers": 1
-      },
-      {
-        "name": "Sheave_01",
+        "name": "Sheave_LineA_01",
         "triangles": 3712,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
-        "name": "Sheave_02",
+        "name": "Sheave_LineA_02",
         "triangles": 3712,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       },
       {
-        "name": "Sheave_03",
+        "name": "Sheave_LineA_03",
+        "triangles": 3712,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1
+      },
+      {
+        "name": "Sheave_LineA_04",
+        "triangles": 3712,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1
+      },
+      {
+        "name": "Sheave_LineB_01",
+        "triangles": 3712,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1
+      },
+      {
+        "name": "Sheave_LineB_02",
+        "triangles": 3712,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1
+      },
+      {
+        "name": "Sheave_LineB_03",
+        "triangles": 3712,
+        "nonmanifold_edges": 0,
+        "zero_area_faces": 0,
+        "uv_layers": 1
+      },
+      {
+        "name": "Sheave_LineB_04",
         "triangles": 3712,
         "nonmanifold_edges": 0,
         "zero_area_faces": 0,
         "uv_layers": 1
       }
     ],
-    "triangles": 30028
+    "triangles": 47484
   },
   "method": "Background Python, no MCP",
   "unity_modified": false,
   "clearance_verified": false,
   "cable_geometry_included": false,
   "notes": [
-    "User-corrected alignment: lower frame and wheel row both extend along Y.",
-    "Existing Unity bucket height in saved report is 12.3699512 m; assembly scale unresolved.",
-    "Three sheaves independently editable around local X. Rope will be configured separately."
+    "One column between the two lines, crosshead along X stopping short of both ropes, a sheave beam on the inner side of each rope with four cantilevered sheaves; nothing outside the ropes.",
+    "Bucket grips pass over the sheave rims and the hangers pass down the outer side.",
+    "Eight sheaves independently editable around local X. Rope will be configured separately."
   ],
   "fbx_reimport": {
-    "meshes": 11,
-    "triangles": 30028,
+    "meshes": 15,
+    "triangles": 47484,
     "dimensions_xyz_m": [
-      0.8799999952316284,
-      3.6200000047683716,
-      4.835000333033378
+      4.265000343322754,
+      3.1000006198883057,
+      5.042000100016594
     ],
-    "frame_wheel_parallel_cosine": 1.0,
-    "maximum_dimension_error_m": 2.948864050722477e-07,
+    "line_spacing_m": 4.0,
+    "maximum_dimension_error_m": 7.152557373046875e-07,
     "all_meshes_have_uv": true,
     "materials": [
       "RollerFrame_Concrete",
@@ -118,32 +146,57 @@
     "images": 14,
     "all_images_loaded": true,
     "wheel_origins": {
-      "Sheave_01": [
-        0.0,
-        -0.8199999928474426,
-        4.449999809265137
+      "Sheave_LineA_01": [
+        2.0,
+        -1.13100004196167,
+        4.579999923706055
       ],
-      "Sheave_02": [
-        0.0,
-        0.0,
-        4.449999809265137
+      "Sheave_LineA_02": [
+        2.0,
+        -0.37700000405311584,
+        4.579999923706055
       ],
-      "Sheave_03": [
-        0.0,
-        0.8199999928474426,
-        4.449999809265137
+      "Sheave_LineA_03": [
+        2.0,
+        0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineA_04": [
+        2.0,
+        1.13100004196167,
+        4.579999923706055
+      ],
+      "Sheave_LineB_01": [
+        -2.0,
+        -1.13100004196167,
+        4.579999923706055
+      ],
+      "Sheave_LineB_02": [
+        -2.0,
+        -0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineB_03": [
+        -2.0,
+        0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineB_04": [
+        -2.0,
+        1.13100004196167,
+        4.579999923706055
       ]
     }
   },
   "glb_reimport": {
-    "meshes": 11,
-    "triangles": 30028,
+    "meshes": 15,
+    "triangles": 47484,
     "dimensions_xyz_m": [
-      0.8799999952316284,
-      3.619999885559082,
-      4.835000038146973
+      4.265000343322754,
+      3.0999999046325684,
+      5.042000025510788
     ],
-    "frame_wheel_parallel_cosine": 1.0,
+    "line_spacing_m": 4.0,
     "maximum_dimension_error_m": 0.0,
     "all_meshes_have_uv": true,
     "materials": [
@@ -155,50 +208,75 @@
     "images": 9,
     "all_images_loaded": true,
     "wheel_origins": {
-      "Sheave_01": [
-        0.0,
-        -0.8199999928474426,
-        4.449999809265137
+      "Sheave_LineA_01": [
+        2.0,
+        -1.13100004196167,
+        4.579999923706055
       ],
-      "Sheave_02": [
-        0.0,
-        0.0,
-        4.449999809265137
+      "Sheave_LineA_02": [
+        2.0,
+        -0.37700000405311584,
+        4.579999923706055
       ],
-      "Sheave_03": [
-        0.0,
-        0.8199999928474426,
-        4.449999809265137
+      "Sheave_LineA_03": [
+        2.0,
+        0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineA_04": [
+        2.0,
+        1.13100004196167,
+        4.579999923706055
+      ],
+      "Sheave_LineB_01": [
+        -2.0,
+        -1.13100004196167,
+        4.579999923706055
+      ],
+      "Sheave_LineB_02": [
+        -2.0,
+        -0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineB_03": [
+        -2.0,
+        0.37700000405311584,
+        4.579999923706055
+      ],
+      "Sheave_LineB_04": [
+        -2.0,
+        1.13100004196167,
+        4.579999923706055
       ]
     }
   },
-  "glb_render_mean_absolute_rgb_error": 0.00018130586249753833,
+  "glb_render_mean_absolute_rgb_error": 8.450714631180745e-06,
   "file_sha256": {
-    "Blender/CablewayStationRollerFrame.blend": "bdab27e41a2c921d240f611c45f2bbc6e5e2a57849fa2358fd36309ab74e687c",
-    "Exports/CablewayStationRollerFrame.fbx": "4deb1e871be2281e12031daf2aad4a0908dac936417686ef8fb50d23c16b3c1e",
-    "Exports/CablewayStationRollerFrame.glb": "e1a2d981eb904709f0dd3308dfcd7a47e110cebf7e467851ae5cc866f5d24190",
+    "Blender/CablewayStationRollerFrame.blend": "89b11be4e4c7971fc981cf694602bb5a9209f49ade4921acfbfd016a78c34bdd",
+    "Exports/CablewayStationRollerFrame.fbx": "ff7624c895233f7f6f4ee2d2b0748778e012f416dc75980efc177a444a9e7921",
+    "Exports/CablewayStationRollerFrame.glb": "7ccfae5d9e57c235cc98ee3366cdfa39c483f2fd41cf14a19b8341eb5905ce9d",
     "Textures/RollerFrame_Concrete_BaseColor.png": "fe3d75a31ae7d9b1d23b1ea4828e6e205a5dd398b48d4aaf36b3535c6f5db231",
     "Textures/RollerFrame_Concrete_HDRP_Mask.png": "25efd821d0c9b2079fdb8b192fb2fa78e0fc159d1a8655db012d3522bb5595d5",
     "Textures/RollerFrame_Concrete_Metallic.png": "5630edf42913f842e57308503a7e0977e721d09027a12c453b8878c22108cd37",
     "Textures/RollerFrame_Concrete_Normal.png": "58a6d73f7418aae4bce34289b09e803edd534af14770987f9f6bea65565cbb6e",
     "Textures/RollerFrame_Concrete_ORM.png": "e731e618e60971b5e75bfe3e8103b69c3efeac802e56f1d9d127b65787ba061b",
     "Textures/RollerFrame_Concrete_Roughness.png": "b6ddc19ab5cce8609a798630c2d70db92adc35646c2672ba487411398ba688dc",
-    "Textures/RollerFrame_DarkSteel_BaseColor.png": "769d799c165b4d4460b966b30ed7adfefa36e141f8d61a24182c97d4dec50dd3",
+    "Textures/RollerFrame_DarkSteel_BaseColor.png": "b97b3045b31b05f13efeaac88425a6e28089285753841e770935ab1432c91021",
     "Textures/RollerFrame_DarkSteel_HDRP_Mask.png": "352e3ebba28c50b6d04edf07342f8098f303446e41ebfddaa0fe25b3a11887ff",
     "Textures/RollerFrame_DarkSteel_Metallic.png": "30099dd5009be2b53af18861b721e4ea6a407e13400681bbe826b77ee7036c37",
     "Textures/RollerFrame_DarkSteel_Normal.png": "14718e712a3fdfb4749ab51f488f2678afec0ec307e788a8663c6eb02248af6b",
     "Textures/RollerFrame_DarkSteel_ORM.png": "cbf2ef609e700026e6f8c5be2d6da4634ac26e42ce283bc730b434c8e885dcc7",
     "Textures/RollerFrame_DarkSteel_Roughness.png": "e5d67025a775c316812e5718126bc91af99d873ef10275465a9dcc5fcc6e3719",
-    "Textures/RollerFrame_Steel_BaseColor.png": "29d1f708f8af705e90fafa8ae7bf1f11df102ff8c89863523c291fe0eeaae7dd",
+    "Textures/RollerFrame_Steel_BaseColor.png": "68fb5868e5d01683e928dfd972054d7e7145cb8a8f65dd49b126d9f520a45558",
     "Textures/RollerFrame_Steel_HDRP_Mask.png": "6e9d5e8f731a007ade274891fc10e5d0e4286f03d50700b10311d40b4e69c9b7",
     "Textures/RollerFrame_Steel_Metallic.png": "b4efb9692db8c0f03e68013b3b1e9032352ba14233992ae1ffdcb2ab588345c4",
     "Textures/RollerFrame_Steel_Normal.png": "02d7072da18cc9fdcf4abb674f624daf068c482f2032ee6e22f10759b0856f26",
     "Textures/RollerFrame_Steel_ORM.png": "570206810bfe07ed01c5f6eed55cae4a4133fc25977c07fc3db2e2c9a5e9b796",
     "Textures/RollerFrame_Steel_Roughness.png": "f0005e82bf4524c84ef86f252259434ef341c3a5a43c02d280c394ca96e4709d",
-    "Previews/RollerFrame_Front.png": "093c7d900d39f3734e2b70d81ff1ea0ffbd5d7c98ca99d2900b850a0331a73a4",
-    "Previews/RollerFrame_GLB_Roundtrip.png": "2fbe427885759c2211acf4d30da3737409085ce365397e0a6d260d81b3382326",
-    "Previews/RollerFrame_Overall.png": "1585776e34947c5df985a72ac63467e9f34a4e92b1e67d903efa58db30c4ef02",
-    "Previews/RollerFrame_WheelDetail.png": "9b64b3a755f4447e6b9c97f7422d3eae00583761256372059a367c9f0478fa8a"
+    "Previews/RollerFrame_Front.png": "0d2a781acbf58ee801155524676325e616bf5418f89fd88672a5fed5c33c78cd",
+    "Previews/RollerFrame_GLB_Roundtrip.png": "f8a2b5203747be273ae84236b4ec1d0d8b70334e4d7d48bf6beff10431756374",
+    "Previews/RollerFrame_Overall.png": "77ad833d3c4fcf6d454e57a15d0c5c11b690bcf79d0357e9e7c3aa1a0aa68957",
+    "Previews/RollerFrame_WheelDetail.png": "9fe3273bc6d8d49e2e0eb54d5ad370e89d31c19d537e64b4a83a344b469348b4"
   },
   "verification_passed": true
 }

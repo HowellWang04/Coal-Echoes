@@ -1,0 +1,83 @@
+{
+  "applied": true,
+  "drop": 1.5,
+  "minimumBucketGroundClearance": 0.258906364,
+  "lines": [
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_0.asset",
+      "rings": 662,
+      "stationRings": 26,
+      "spanRings": 40,
+      "tower01Ring": 65,
+      "sag": 0.8123382,
+      "oldMouth": [
+        -2416.97485,
+        -419.000244,
+        -1977.92139
+      ],
+      "newMouth": [
+        -2416.97485,
+        -420.500244,
+        -1977.92139
+      ],
+      "lowestNewSpanY": -420.669067,
+      "minBucketGroundClearance": 0.258906364
+    },
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_1.asset",
+      "rings": 590,
+      "stationRings": 2,
+      "spanRings": 40,
+      "tower01Ring": 41,
+      "sag": 0.8156649,
+      "oldMouth": [
+        -2413.155,
+        -419.000244,
+        -1976.73486
+      ],
+      "newMouth": [
+        -2413.155,
+        -420.500244,
+        -1976.73486
+      ],
+      "lowestNewSpanY": -420.6714,
+      "minBucketGroundClearance": 0.6544752
+    }
+  ],
+  "sunk": [
+    {
+      "name": "CablewayStationRollerFrame_LineA",
+      "position": [
+        -2416.975,
+        -425.3502,
+        -1977.9209
+      ]
+    },
+    {
+      "name": "CablewayStationRollerFrame_LineB",
+      "position": [
+        -2413.15527,
+        -425.3502,
+        -1976.73438
+      ]
+    },
+    {
+      "name": "CablewayReturnTerminal",
+      "position": [
+        -2415.06519,
+        -425.3502,
+        -1977.32764
+      ]
+    }
+  ],
+  "buckets": [
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket (1)",
+      "position": [
+        -2414.04272,
+        -420.599243,
+        -1973.87769
+      ]
+    }
+  ]
+}

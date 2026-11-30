@@ -1,0 +1,92 @@
+{
+  "removedTowers": [
+    "CablewayTower_09",
+    "CablewayTower_10"
+  ],
+  "remainingTowers": 8,
+  "minimumLastSpanRopeGroundClearance": 5.53805542,
+  "minimumLastSpanBucketGroundClearance": 2.92105532,
+  "summitJoinDistance": 0.0,
+  "meshes": [
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_0.asset",
+      "preservedRings": 346,
+      "rings": 662,
+      "unchangedPrefix": true,
+      "ropeGroundClearance": 6.94419861,
+      "first": [
+        -2410.782,
+        -419.000244,
+        -1984.37463
+      ],
+      "last": [
+        -2683.66113,
+        -208.915436,
+        -1013.35693
+      ]
+    },
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_1.asset",
+      "preservedRings": 322,
+      "rings": 590,
+      "unchangedPrefix": true,
+      "ropeGroundClearance": 5.53805542,
+      "first": [
+        -2410.782,
+        -419.000244,
+        -1984.37476
+      ],
+      "last": [
+        -2683.66113,
+        -208.915436,
+        -1013.35693
+      ]
+    }
+  ],
+  "buckets": [
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_08/CoalBucket",
+      "position": [
+        -2673.00513,
+        -256.424744,
+        -1113.30688
+      ]
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach",
+      "position": [
+        -2685.24487,
+        -213.1554,
+        -1030.07935
+      ]
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (1)",
+      "position": [
+        -2672.79419,
+        -244.561768,
+        -1087.25635
+      ]
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (2)",
+      "position": [
+        -2677.55835,
+        -227.699188,
+        -1054.85767
+      ]
+    }
+  ],
+  "replacedBindings": [
+    {
+      "index": 9,
+      "from": "In-Scene Objects/索道群/塔架/CablewayTower_09/CoalBucket",
+      "to": "CoalBucket_Approach (1)"
+    },
+    {
+      "index": 10,
+      "from": "In-Scene Objects/索道群/塔架/CablewayTower_10/CoalBucket",
+      "to": "CoalBucket_Approach (2)"
+    }
+  ]
+}

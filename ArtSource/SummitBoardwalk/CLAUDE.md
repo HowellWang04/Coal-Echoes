@@ -24,7 +24,7 @@
 - 起点在站房基础（`../Cableway/SummitStation/`）顶面后沿，桥面和基础顶面齐平，玩家从站台绕过 LineB 站棚走上去。基础栏杆的立柱挂在基础侧壁外面，柱脚外侧绕基础一圈钉着一根横木条；后沿的栏杆和横木条到栈道头一对立柱为止，和栈道扶手接成直角。
 - 第四关流程见 `Docs/design.md` 关卡4：第 2、3 步沿栈道上山头，第 4 到 7 步在观景平台上。月夜和平台上拍照的取景见 `Docs/Specs/Systems/moonlight-spec.md`。
 - 第二关的山路图上画着这段栈道和观景平台，坐标由 `../Props/MountainRoadMap/Scripts/export_layout.cs` 导出，见 `../Props/MountainRoadMap/`。
-- 平台中央的空物体 `In-Scene Objects/山顶栈道/Ridge Dormitory View` 和 `Ridge Night View` 是第四关两个回响的站位点，回响挂在 `WorkersDormitory` 和门前的 `Flagpole` 上，参数见 `Docs/Specs/Systems/echo-system-spec.md` 场景里的回响；同一层的 `Summit Lookout Spawn` 是读档时放到平台上的点。
+- 平台东侧靠前栏杆处的空物体 `In-Scene Objects/山顶栈道/Ridge Dormitory View` 和 `Ridge Night View` 是第四关两个回响的站位点（半径 0.8 米），回响挂在 `WorkersDormitory` 和门前的 `Flagpole` 上，参数见 `Docs/Specs/Systems/echo-system-spec.md` 场景里的回响；同一层的 `Summit Lookout Spawn` 是读档时放到平台上的点。
 - 根节点下的两个触发盒 `Boardwalk Zone`（平桥起头）、`Summit Lookout Zone`（观景平台）给 `Level4HintFlowManager` 判断走上栈道和到了平台，见 `Docs/Specs/Levels/level-four-spec.md`。
 
 ## 注意
@@ -34,6 +34,6 @@
 - 柱长、台阶离地和平台高度都按地形算。改了这一带地形要先重跑 `survey.cs`，再跑 `build_boardwalk.py`，把 FBX 拷到 Assets 下覆盖，看 `verification.json` 里台阶梁离地最小距离还在 0.3 米以上；只改材质或贴图就跑 `ImportBoardwalk.cs`。
 - 改了平桥长度、转角、台阶级数或平台尺寸，要同步山路图导出脚本里抄的几个常量，重新导出布局、重画山路图。
 - 吊斗挂在缆绳下约 2.6 米，经过基础前沿时斗底离顶面不到 1 米，所以前沿栏杆在两条缆线处各留 2 米宽的缺口，缺口处只有碰撞墙挡玩家，吊斗照常穿过。站房挪位、改线距或改吊斗都要重跑 `survey.cs` 和 `build_boardwalk.py`，缺口跟着缆线走。后沿的吊斗绕回转轮时离顶面 2 米多，不受栏杆影响。
-- 基础四边的碰撞墙只在栈道入口断开；站棚、滚轮架和回转轮本身没有碰撞体。
-- 白天的沙尘雾和月夜的雾都浓，广角从观景平台看不清 900 米外厂门一带，拉到 275mm 才看得出宿舍楼和厂房轮廓。站房基础挡在正南偏东，平台中间和西侧看不见宿舍楼，只有靠东的栏杆边看得见；平台改尺寸或挪位后要重新核对这条视线。厂区和星空同框那张的取景还要和月亮方位、雾一起调。
+- 基础四边的碰撞墙只在栈道入口和西侧的井架便桥处断开；西侧栏杆和碰撞墙的缺口是脚本里的 `HEADFRAME_GAP`（本脚本的 v，即站房 v − 12），和 `../MineHeadframe/` 的便桥对齐，一边改了另一边要跟着改。站棚、滚轮架和回转轮本身没有碰撞体。
+- 白天的沙尘雾和月夜的雾都浓，广角从观景平台看不清 900 米外厂门一带，拉到 275mm 才看得出宿舍楼和厂房轮廓。站房挡在平台和厂区之间，厂区只有左边一角（厂门、旗杆、宿舍楼）露在站台东北角外面；平台中间和西侧看宿舍楼会被站台栏杆和平台自己的栏杆碰撞墙挡住，只有东侧靠前栏杆那一块看得见，站位点就放在那里。平台改尺寸或挪位后要重新核对这条视线（站棚没有碰撞体，核对时要临时给站房加 MeshCollider）。厂区和星空同框那张的取景还要和月亮方位、雾一起调。
 - Play Mode 里还没走过：桥面和基础的衔接、台阶的手感、转向小平台处的栏杆接缝、吊斗穿过前沿缺口时会不会擦到立柱，要实际走一遍、看一趟确认。

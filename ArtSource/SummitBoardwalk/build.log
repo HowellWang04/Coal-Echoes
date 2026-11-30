@@ -1,0 +1,20 @@
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Scripts\build_boardwalk.py:430: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  wood.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Scripts\build_boardwalk.py:442: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  concrete.use_nodes = True
+
+FBX export starting... 'D:\\Development\\Game Dev\\Project\\Grad App Project\\Coal Echoes\\ArtSource\\SummitBoardwalk\\Exports\\SummitBoardwalk.fbx'
+export finished in 0.0139 sec.
+ASSET_SAVED {"assets": [{"name": "SummitBoardwalk", "min_blender_xyz_m": [-12.635, -41.135, -5.223], "max_blender_xyz_m": [5.747, 15.635, 10.445], "triangles": 7596, "zero_area_faces": 0}, {"name": "SummitBoardwalk_Collision", "min_blender_xyz_m": [-12.5, -41.086, -0.15], "max_blender_xyz_m": [5.712, 15.5, 10.6], "triangles": 360, "zero_area_faces": 0}], "stats": {"posts": 41, "tallest_post_m": 4.061, "footings": 43, "bridge_bents": 10, "bridge_tallest_bent_m": 3.52, "stair_min_clearance_m": 0.428, "stair_max_clearance_m": 2.455, "lookout_deck_above_ground_m": [0.33, 1.41]}, "layout": {"bridge_len_m": 20.0, "pad_len_m": 1.0, "turn_deg": 10.0, "lookout_top_m": 9.4, "risers": 51, "rise_m": 0.1843, "going_m": 0.29, "pitch_deg": 32.4, "flights": 3, "landing_m": 1.2, "lookout_m": [4.4, 3.6], "lookout_centre_uv": [-3.147, 38.845], "walk_width_m": 1.24}, "blender_version": "5.3.0"}
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Scripts\build_boardwalk.py:493: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  earth = bpy.data.materials.new('PreviewEarth'); earth.use_nodes = True
+D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Scripts\build_boardwalk.py:502: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('Sky'); world.use_nodes = True; scene.world = world
+00:08.734  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Previews\SummitBoardwalk_Side.png'
+00:15.562  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Previews\SummitBoardwalk_FromStation.png'
+00:26.218  render           | Saved: 'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SummitBoardwalk\Previews\SummitBoardwalk_FromLookout.png'
+Info: Saved as "SummitBoardwalk.blend"
+BUILD_COMPLETE
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

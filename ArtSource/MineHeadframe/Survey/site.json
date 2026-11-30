@@ -1,0 +1,5 @@
+{
+  "comment": "Layout frame of ../../MinePortal/layout.json: u, v and y relative to the foundation top; third value is the terrain height at (u, v), sampled where layout.json's placement puts the frame.",
+  "deck_y": -213.795,
+  "ground": [[4.350,20.500,-11.559], [8.650,20.500,-11.547], [4.350,24.800,-11.602], [8.650,24.800,-11.602], [16.000,20.750,-11.303], [16.000,24.550,-13.591], [4.200,16.600,-11.526], [5.200,16.600,-11.511]]
+}

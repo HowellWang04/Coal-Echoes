@@ -13,8 +13,9 @@
   4. `export_tower.py` 导出塔身 FBX 并保存源文件。
   5. `build_leg_extensions.py` 读 `leg_extensions.json` 生成各塔加长腿、底板和梯子延长段，按 `EXT_NAMES` 分标准塔与进站支架两次生成。
   6. `build_foundation.py` 生成单个水泥墩。
-  7. `build_station_terminal.py` 生成回转轮、支架和 U 形转运轨道。
-  8. `build_bucket.py` 生成约 1 立方米的吊斗。
+  7. `build_station_terminal.py` 生成回转轮、支架和 U 形转运轨道，轨道由环内的立柱和回转轮支架挑出的托梁从下面托着。
+  8. `build_bucket.py` 生成约 1 立方米的吊斗：从外侧夹住缆线的抱索器、绕过托轮的 C 形吊架、吊架内侧的行走轮和翻斗。
+  `run_pipeline.py` 不用 MCP，在后台 Blender 里把吊斗或回转站一次做完：先执行 `build_tower.py` 拿到型材函数和材质，再建模、合并展 UV、烘焙三张图、跑 `surface.py`、导出 FBX 并保存源文件，参数是 `bucket` 或 `terminal`。
   烘焙和导出用 `BAKE_SCENE`、`BAKE_SOURCE`、`BAKE_OBJECT`、`BAKE_PREFIX`、`BAKE_SIZE` 指定对象和贴图前缀。
 - `Blender/`：标准塔、进站支架、两种加长腿、水泥墩、回转站、吊斗各一份源文件，`*_status.txt` 是烘焙状态记录。
 - `Exports/`：各部件 FBX。
@@ -37,4 +38,7 @@
 - 塔移动位置后要重新计算 `leg_extensions.json`，再重跑第 5 步。
 - FBX 导到 Unity 后，Blender 坐标 (x, y, z) 对应 Unity 本地坐标 (-x, z, -y)。
 - 山脚站棚所在地面有坡，局部埋入地面，不整平；山脚站的回转站比建模基准低 1.5 米，见 `../FoothillLowering/`。
+- 吊斗的外侧是 Blender 的 -X、Unity 本地的 +X，抱索器本体、吊架的竖段和行走轮都在这一侧，塔身、滚轮架和转运轨的支撑都在另一侧。吊架外伸、行走轮位置和转运轨半径是配套的（`build_bucket.py` 的 `ARM_U`、`RAIL_U` 对 `build_station_terminal.py` 的 `RAIL_R`），吊架回弯段的高度是按塔顶横担和山坡坡度留的，改了要重跑 `../HangerClearance/` 的检查。
+- 吊斗的斗壁做成 20 毫米厚，斗口加了一圈平口沿，为的是站在斗里近看有厚度，不是实际板厚；斗身外表面的位置没有因此改变。
+- 吊斗和回转站每次重出都会重新展 UV，FBX 和 BaseColor、HDRP_Mask、Normal 三张贴图要一起复制到 Unity 资源目录覆盖同名文件。
 - 装卸煤还没做，Play Mode 没有验证过。

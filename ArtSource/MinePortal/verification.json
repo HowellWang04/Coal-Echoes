@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "name": "MinePortal",
+      "min_blender_xyz_m": [
+        -6.647,
+        -12.28,
+        -0.6
+      ],
+      "max_blender_xyz_m": [
+        6.647,
+        2.95,
+        6.4
+      ],
+      "triangles": 1009,
+      "zero_area_faces": 0,
+      "materials_used": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "MineCart",
+      "min_blender_xyz_m": [
+        -0.465,
+        -6.77,
+        0.075
+      ],
+      "max_blender_xyz_m": [
+        0.465,
+        -4.43,
+        0.961
+      ],
+      "triangles": 644,
+      "zero_area_faces": 0,
+      "materials_used": [
+        2
+      ]
+    }
+  ],
+  "blender_version": "5.3.0"
+}

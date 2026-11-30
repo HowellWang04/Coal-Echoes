@@ -1,0 +1,10 @@
+{
+  "samples": 992835, "meshColliders": 57,
+  "overlaps": [
+    "CablewayFoothillStation | CablewayReturnTerminal | Tile 0,-2/Main Terrain | 796 | x -1.31..1.31 y 1.41..1.60 z -7.47..-0.69",
+    "CablewayFoothillStation | CablewayStationRollerFrame/PortalSteelwork | Tile 0,-2/Main Terrain | 213 | x -0.16..0.16 y 1.41..1.41 z -0.18..0.18",
+    "CablewaySummitStation | CablewayReturnTerminal | CablewaySummitStation/StationFoundation | 560 | x -1.00..1.00 y -0.03..-0.03 z -9.00..-7.00",
+    "CablewaySummitStation | CablewayReturnTerminal | Tile 0,-1/Main Terrain | 64 | x -1.00..-0.85 y -0.40..-0.35 z -9.00..-8.50",
+    "CablewaySummitStation | CablewayStationRollerFrame/ConcreteFooting | CablewaySummitStation/StationFoundation | 322 | x -0.48..0.48 y -0.03..-0.03 z -0.48..0.48"
+  ]
+}

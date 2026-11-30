@@ -1,0 +1,9 @@
+{
+  "note": "Boardwalk origin on the summit station foundation top, back edge behind shell LineB. Axes follow the station root: u = right, v = forward. foundation_top_uv = [u_min, u_max, v_min, v_max]; bucket_lines_u = where the two cable lines cross the foundation front edge.",
+  "origin": [-2691.6630, -213.7954, -1010.4910],
+  "rotation_y": 351.6342,
+  "right": [0.9894, 0.1455],
+  "forward": [-0.1455, 0.9894],
+  "foundation_top_uv": [-2.5001, 12.5002, -15.5002, 0.0000],
+  "bucket_lines_u": [3.500, 7.500]
+}

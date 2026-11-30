@@ -166,68 +166,74 @@ cradle=part('RollerCradle',steel)
 bearings=part('BearingHousings',steel)
 axles=part('AxleHardware',wheelmat)
 
-# Build the portal locally, then align its long axis with the sheave row in Y.
+LINE_HALF=2.0  # Half the 4 m line spacing. The two ropes run along Y at x = +2 (LineA) and x = -2 (LineB).
+ROPE_Z=4.85    # Rope centre above the base level, the same at both stations.
+ROPE_R=.02
+SHEAVE_R=.25   # Groove bottom radius; the rope lies in the groove, so the sheave centres follow from the rope.
+SHEAVE_Z=ROPE_Z-ROPE_R-SHEAVE_R
+# The outermost sheave sits where the summit rope turns down (1.2 m out, 31 degrees): 1.2 - (SHEAVE_R + ROPE_R) * tan(15.5 deg).
+SHEAVE_Y=[-1.131,-.377,.377,1.131]
+BEAM_IN=.25    # Sheave beam centre, inboard of the rope.
+
+# Support sheaves the way a monocable line carries its rope: the rope rests on top of a row of sheaves, each on a stub
+# axle cantilevered from a beam on the inner side of the rope. Nothing stands outside the rope or under it below the
+# sheaves, so the bucket's grip rides over the rims and its hanger passes down the outer side (build_bucket.py).
+# One column between the two ropes carries the crosshead, which stops short of both ropes.
+foot=part('ConcreteFooting',concrete)
+box(foot,(0,0,.13),(.95,.95,.66))  # The bottom 0.2 m is below the base level, so it never floats over a slab.
+box(plates,(0,0,.49),(.72,.74,.06))
+ibeam(frame,(0,0,.52),(0,0,4.03),.32,.36,.04)
+for dx in [-.27,.27]:
+    for dy in [-.28,.28]:bolt((dx,dy,.535),r=.037)
+for y in [-.204,.204]:
+    box(plates,(0,y,.75),(.38,.035,.43))
+    for xx in [-.11,.11]:
+        for z in [.62,.86]:bolt((xx,y+math.copysign(.022,y),z),(0,math.copysign(1,y),0),.027)
+for dx in [-.178,.178]:
+    beam(plates,(dx*1.65,0,.53),(dx,0,.91),.036,.17)
 for side in [-1,1]:
-    x=side*1.4
-    foot=part('ConcreteFooting_'+('Front' if side<0 else 'Rear'),concrete)
-    box(foot,(x,0,.23),(.82,.88,.46))
-    box(plates,(x,0,.49),(.64,.65,.06))
-    ibeam(frame,(x,0,.52),(x,0,3.82))
-    for dx in [-.235,.235]:
-        for dy in [-.24,.24]:bolt((x+dx,dy,.535),r=.037)
-    for y in [-.164,.164]:
-        box(plates,(x,y,.75),(.32,.035,.43))
-        for xx in [-.095,.095]:
-            for z in [.62,.86]:bolt((x+xx,y+math.copysign(.022,y),z),(0,math.copysign(1,y),0),.027)
+    beam(frame,(0,0,2.84),(side*1.25,0,4.09),.135,.15)
+box(plates,(0,0,4.06),(.56,.56,.06))
+for y in [-.2,.2]:
+    box(plates,(0,y,4.19),(.46,.035,.44))
     for dx in [-.14,.14]:
-        beam(plates,(x+dx*1.65,0,.53),(x+dx,0,.91),.036,.17)
-    beam(frame,(x,0,3.05),(x-side*.64,0,3.77),.135,.15)
-    box(plates,(x,0,3.89),(.5,.48,.06))
-    for y in [-.19,.19]:
-        box(plates,(x,y,3.72),(.42,.035,.47))
-        for dx in [-.12,.12]:
-            for z in [3.58,3.83]:bolt((x+dx,y+math.copysign(.023,y),z),(0,math.copysign(1,y),0),.03)
-    for dx in [-.18,.18]:
-        for dy in [-.15,.15]:bolt((x+dx,dy,3.93),r=.03)
+        for z in [4.0,4.2,4.34]:bolt((dx,y+math.copysign(.023,y),z),(0,math.copysign(1,y),0),.03)
+for dx in [-.2,.2]:
+    for dy in [-.12,.12]:bolt((dx,dy,4.42),r=.03)
 
-# Crosshead built from a web and two flanges with visible I section.
-box(frame,(0,0,3.69),(3.26,.033,.29))
-for z in [3.53,3.85]:box(frame,(0,0,z),(3.34,.35,.035))
-for x in [-1.64,1.64]:box(plates,(x,0,3.69),(.035,.35,.33))
+# Crosshead built from a web and two flanges with visible I section, its top face under the two sheave beams.
+CROSS_HALF=LINE_HALF-.12
+box(frame,(0,0,4.25),(2*CROSS_HALF-.04,.033,.25))
+for z in [4.1075,4.3925]:box(frame,(0,0,z),(2*CROSS_HALF,.35,.035))
+for x in [-CROSS_HALF,CROSS_HALF]:box(plates,(x,0,4.25),(.035,.35,.32))
 
-# User correction on September 28. Rotate only the lower frame and its fittings.
-# The three wheel centers, bearings and cradle keep their original direction.
-for d in parts.values():
-    d['v']=[Vector((-v[1],v[0],v[2])) for v in d['v']]
+for line,rope_x in [('LineA',LINE_HALF),('LineB',-LINE_HALF)]:
+    out=math.copysign(1,rope_x)
+    beam_x=rope_x-out*BEAM_IN
+    # Sheave beam along the rope on its inner side, seated on the crosshead and kneed back to it.
+    ibeam(cradle,(beam_x,-1.53,SHEAVE_Z),(beam_x,1.53,SHEAVE_Z),.18,.34,.025)
+    for y in [-1.54,1.54]:box(plates,(beam_x,y,SHEAVE_Z),(.2,.02,.36))
+    for y in [-1,1]:
+        beam(cradle,(beam_x,y*.175,4.13),(beam_x,y*.78,SHEAVE_Z-.17),.06,.08)
+        for dx in [-.055,.055]:bolt((beam_x+dx,y*.1,SHEAVE_Z-.145),r=.022)
 
-# Longitudinal twin cradle rails and three grooved sheaves.
-for x in [-.23,.23]:
-    ibeam(cradle,(x,-1.26,4.02),(x,1.26,4.02),.15,.14,.023)
-    for y in [-.24,.24]:
-        box(plates,(x,y,3.95),(.22,.26,.12))
-        bolt((x,y,4.10),r=.026)
-for y in [-1.2,-.82,0,.82,1.2]:box(cradle,(0,y,3.96),(.61,.09,.045))
-
-for i,y in enumerate([-.82,0,.82],1):
-    z=4.45
-    for side in [-1,1]:
-        x=side*.225
-        # Tapered bearing pedestal with round top housing.
-        beam(bearings,(x,y-.13,4.08),(x,y,4.42),.065,.095)
-        beam(bearings,(x,y+.13,4.08),(x,y,4.42),.065,.095)
-        box(bearings,(x,y,4.085),(.16,.39,.055))
-        cylinder(bearings,(x,y,z),.138,.075,(1,0,0),32)
-        for dy in [-.14,.14]:bolt((x,y+dy,4.12),r=.025)
-        bolt((side*.277,y,z),(side,0,0),.065)
-        cylinder(axles,(side*.276,y,z),.097,.015,(1,0,0),32)
-    cylinder(axles,(0,y,z),.064,.63,(1,0,0),24)
-    wheel=part('Sheave_'+str(i).zfill(2),wheelmat)
-    # Smooth U groove between two raised flanges and a recessed disc.
-    profile=[(-.093,.077),(-.093,.135),(-.064,.17),(-.064,.307),(-.109,.328),(-.112,.366),(-.09,.385),(-.064,.378),(-.05,.35),(-.027,.334),(0,.328),(.027,.334),(.05,.35),(.064,.378),(.09,.385),(.112,.366),(.109,.328),(.064,.307),(.064,.17),(.093,.135),(.093,.077)]
-    lathe(wheel,(0,y,z),profile,sides=64)
-    for side in [-1,1]:
-        lathe(wheel,(0,y,z),[(side*.066,.273),(side*.08,.28),(side*.079,.293),(side*.065,.296)],sides=64)
-    wheel['pivot']=(0,y,z)
+    for i,y in enumerate(SHEAVE_Y,1):
+        z=SHEAVE_Z
+        # Stub axle through the beam web, bearing housing bolted to the web between beam and sheave.
+        cylinder(axles,(rope_x-out*.13,y,z),.05,.44,(1,0,0),24)
+        cylinder(axles,(rope_x-out*.2775,y,z),.085,.03,(1,0,0),6)
+        box(bearings,(rope_x-out*.2275,y,z),(.02,.30,.27))
+        cylinder(bearings,(rope_x-out*.16,y,z),.115,.15,(1,0,0),32)
+        for dy in [-.115,.115]:
+            for dz in [-.1,.1]:bolt((rope_x-out*.2175,y+dy,z+dz),(out,0,0),.022)
+        bolt((rope_x+out*.078,y,z),(out,0,0),.04)
+        wheel=part('Sheave_'+line+'_'+str(i).zfill(2),wheelmat)
+        # Narrow rim with a U groove for the rope, flanges 8 mm below the rope centre so the grip passes over them.
+        profile=[(-.075,.06),(-.075,.105),(-.03,.135),(-.03,.228),(-.046,.24),(-.048,.254),(-.04,.262),(-.03,.2605),(-.022,.256),(-.012,.2515),(0,.25),(.012,.2515),(.022,.256),(.03,.2605),(.04,.262),(.048,.254),(.046,.24),(.03,.228),(.03,.135),(.075,.105),(.075,.06)]
+        lathe(wheel,(rope_x,y,z),profile,sides=64)
+        for side in [-1,1]:
+            lathe(wheel,(rope_x,y,z),[(side*.031,.196),(side*.04,.201),(side*.039,.211),(side*.03,.214)],sides=64)
+        wheel['pivot']=(rope_x,y,z)
 
 objects=[]
 for name,d in parts.items():
@@ -275,7 +281,7 @@ for name,loc,power,size in [('Key',(-4,-5,9),1400,5),('Fill',(5,-1,6),750,4),('R
     data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=size
     ob=bpy.data.objects.new(name,data);studio.objects.link(ob);ob.location=loc;ob.rotation_euler=(Vector((0,0,2.5))-ob.location).to_track_quat('-Z','Y').to_euler()
 camdata=bpy.data.cameras.new('PreviewCamera');camera=bpy.data.objects.new('PreviewCamera',camdata);studio.objects.link(camera);scene.camera=camera
-camdata.type='ORTHO';camdata.ortho_scale=6.4
+camdata.type='ORTHO';camdata.ortho_scale=7.6
 camera.location=(10,-8,7);camera.rotation_euler=(Vector((0,0,2.45))-camera.location).to_track_quat('-Z','Y').to_euler()
 scene.render.engine='CYCLES'
 prefs=bpy.context.preferences.addons['cycles'].preferences
@@ -297,10 +303,10 @@ def inspect(meshes):
     report['triangles']=sum(o['triangles'] for o in report['objects'])
     return report
 
-report={'asset':'CablewayStationRollerFrame','blender_version':bpy.app.version_string,'source':inspect(objects),'method':'Background Python, no MCP','unity_modified':False,'clearance_verified':False,'cable_geometry_included':False,'notes':['User-corrected alignment: lower frame and wheel row both extend along Y.','Existing Unity bucket height in saved report is 12.3699512 m; assembly scale unresolved.','Three sheaves independently editable around local X. Rope will be configured separately.']}
+report={'asset':'CablewayStationRollerFrame','blender_version':bpy.app.version_string,'source':inspect(objects),'method':'Background Python, no MCP','unity_modified':False,'clearance_verified':False,'cable_geometry_included':False,'notes':['One column between the two lines, crosshead along X stopping short of both ropes, a sheave beam on the inner side of each rope with four cantilevered sheaves; nothing outside the ropes.','Bucket grips pass over the sheave rims and the hangers pass down the outer side.','Eight sheaves independently editable around local X. Rope will be configured separately.']}
 assert all(x['nonmanifold_edges']==0 and x['zero_area_faces']==0 for x in report['source']['objects']), report['source']
 scene['asset_name']='CablewayStationRollerFrame'
-scene['status']='Standalone model; site placement and bucket clearance pending'
+scene['status']='Standalone model; site placement and bucket clearance are checked in Unity'
 bpy.ops.object.select_all(action='DESELECT')
 for o in objects:o.select_set(True)
 bpy.context.view_layer.objects.active=objects[0]
@@ -319,10 +325,10 @@ bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Blender/CablewayStationRollerFram
 (ROOT/'verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
 print('MODEL_SAVED',json.dumps(report['source']),flush=True)
 bpy.ops.render.render(write_still=True)
-camera.location=(7,-9,6.9);target=Vector((0,0,4.2));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=3.35
+camera.location=(9,-9,6.9);target=Vector((2,0,4.45));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=3.35
 scene.render.filepath=str(ROOT/'Previews/RollerFrame_WheelDetail.png')
 bpy.ops.render.render(write_still=True)
-camera.location=(12,0,5.3);target=Vector((0,0,2.43));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=6.1
+camera.location=(0,-12,5.3);target=Vector((0,0,2.43));camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camdata.ortho_scale=6.4
 scene.render.filepath=str(ROOT/'Previews/RollerFrame_Front.png')
 bpy.ops.render.render(write_still=True)
 print('BUILD_AND_RENDERS_COMPLETE',flush=True)

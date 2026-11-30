@@ -1,0 +1,9 @@
+{
+  "routeLength": 2141.5, "meshColliders": 68,
+  "route": [
+    { "stand": "0.24,-2.55,0.60", "hits": [] }
+  ],
+  "self": [
+    { "stand": "0.24,-2.55,0.60", "closest": 0.300, "blockedYaws": [] }
+  ]
+}

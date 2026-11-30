@@ -1,0 +1,396 @@
+{
+  "applied": true,
+  "routeLength": 2141.52026,
+  "buckets": 36,
+  "spacing": 59.4866753,
+  "secondsApart": 23.79467,
+  "anchor": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket (1)",
+  "anchorDistance": 2124.24854,
+  "slots": [
+    {
+      "slot": 1,
+      "distance": 42.2148438,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_24",
+      "position": [
+        -2423.28662,
+        -419.1087,
+        -1944.123
+      ]
+    },
+    {
+      "slot": 2,
+      "distance": 101.70166,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_23",
+      "position": [
+        -2440.361,
+        -404.272247,
+        -1889.156
+      ]
+    },
+    {
+      "slot": 3,
+      "distance": 161.188232,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_22",
+      "position": [
+        -2457.05054,
+        -384.975739,
+        -1835.43
+      ]
+    },
+    {
+      "slot": 4,
+      "distance": 220.675049,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_21",
+      "position": [
+        -2473.456,
+        -363.0962,
+        -1782.62268
+      ]
+    },
+    {
+      "slot": 5,
+      "distance": 280.161621,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_20",
+      "position": [
+        -2484.64038,
+        -346.616425,
+        -1727.20837
+      ]
+    },
+    {
+      "slot": 6,
+      "distance": 339.648438,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_19",
+      "position": [
+        -2492.69873,
+        -332.903961,
+        -1669.89539
+      ]
+    },
+    {
+      "slot": 7,
+      "distance": 399.135,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_18",
+      "position": [
+        -2500.64038,
+        -316.0397,
+        -1613.41248
+      ]
+    },
+    {
+      "slot": 8,
+      "distance": 458.621582,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_17",
+      "position": [
+        -2508.3335,
+        -313.8191,
+        -1555.3175
+      ]
+    },
+    {
+      "slot": 9,
+      "distance": 518.1084,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_16",
+      "position": [
+        -2515.97949,
+        -312.989838,
+        -1496.34875
+      ]
+    },
+    {
+      "slot": 10,
+      "distance": 577.595,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_15",
+      "position": [
+        -2544.187,
+        -307.7934,
+        -1446.27454
+      ]
+    },
+    {
+      "slot": 11,
+      "distance": 637.0818,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_14",
+      "position": [
+        -2580.66968,
+        -298.8059,
+        -1400.16992
+      ]
+    },
+    {
+      "slot": 12,
+      "distance": 696.568359,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_13",
+      "position": [
+        -2615.67676,
+        -287.543732,
+        -1353.78955
+      ]
+    },
+    {
+      "slot": 13,
+      "distance": 756.054932,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_12",
+      "position": [
+        -2640.45264,
+        -286.6008,
+        -1299.73352
+      ]
+    },
+    {
+      "slot": 14,
+      "distance": 815.541748,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_11",
+      "position": [
+        -2665.11963,
+        -280.9546,
+        -1245.91431
+      ]
+    },
+    {
+      "slot": 15,
+      "distance": 875.0283,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_10",
+      "position": [
+        -2668.05176,
+        -273.682678,
+        -1187.531
+      ]
+    },
+    {
+      "slot": 16,
+      "distance": 934.515137,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (1)",
+      "position": [
+        -2668.033,
+        -261.9142,
+        -1129.237
+      ]
+    },
+    {
+      "slot": 17,
+      "distance": 994.0017,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (2)",
+      "position": [
+        -2674.56738,
+        -238.510117,
+        -1075.19824
+      ]
+    },
+    {
+      "slot": 18,
+      "distance": 1053.48853,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach",
+      "position": [
+        -2682.136,
+        -209.6872,
+        -1023.72791
+      ]
+    },
+    {
+      "slot": 19,
+      "distance": 1112.9751,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_09",
+      "position": [
+        -2682.08179,
+        -225.55069,
+        -1051.58765
+      ]
+    },
+    {
+      "slot": 20,
+      "distance": 1172.46167,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_08/CoalBucket",
+      "position": [
+        -2674.352,
+        -252.282715,
+        -1104.14722
+      ]
+    },
+    {
+      "slot": 21,
+      "distance": 1231.94849,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_08",
+      "position": [
+        -2671.957,
+        -268.768951,
+        -1160.88721
+      ]
+    },
+    {
+      "slot": 22,
+      "distance": 1291.435,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_07/CoalBucket",
+      "position": [
+        -2671.93774,
+        -277.929352,
+        -1219.64648
+      ]
+    },
+    {
+      "slot": 23,
+      "distance": 1350.92188,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_07",
+      "position": [
+        -2655.99756,
+        -284.499481,
+        -1275.284
+      ]
+    },
+    {
+      "slot": 24,
+      "distance": 1410.40845,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_06/CoalBucket",
+      "position": [
+        -2631.255,
+        -287.696564,
+        -1329.269
+      ]
+    },
+    {
+      "slot": 25,
+      "distance": 1469.89526,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_06",
+      "position": [
+        -2601.87866,
+        -292.954254,
+        -1379.77954
+      ]
+    },
+    {
+      "slot": 26,
+      "distance": 1529.38184,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_05",
+      "position": [
+        -2565.57715,
+        -303.85733,
+        -1425.61292
+      ]
+    },
+    {
+      "slot": 27,
+      "distance": 1588.86841,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_05/CoalBucket",
+      "position": [
+        -2528.90845,
+        -310.875946,
+        -1471.91028
+      ]
+    },
+    {
+      "slot": 28,
+      "distance": 1648.35522,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_04",
+      "position": [
+        -2515.712,
+        -314.04184,
+        -1528.43225
+      ]
+    },
+    {
+      "slot": 29,
+      "distance": 1707.8418,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_04/CoalBucket",
+      "position": [
+        -2508.181,
+        -312.1587,
+        -1587.391
+      ]
+    },
+    {
+      "slot": 30,
+      "distance": 1767.32861,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_03",
+      "position": [
+        -2500.35913,
+        -325.389282,
+        -1644.09143
+      ]
+    },
+    {
+      "slot": 31,
+      "distance": 1826.81519,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_03/CoalBucket",
+      "position": [
+        -2492.34668,
+        -340.579865,
+        -1701.037
+      ]
+    },
+    {
+      "slot": 32,
+      "distance": 1886.302,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_02",
+      "position": [
+        -2484.228,
+        -352.534821,
+        -1758.73364
+      ]
+    },
+    {
+      "slot": 33,
+      "distance": 1945.78857,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket",
+      "position": [
+        -2468.735,
+        -375.199,
+        -1811.28247
+      ]
+    },
+    {
+      "slot": 34,
+      "distance": 2005.27515,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/吊斗/CoalBucket_01",
+      "position": [
+        -2452.10278,
+        -395.0211,
+        -1864.82983
+      ]
+    },
+    {
+      "slot": 35,
+      "distance": 2064.762,
+      "what": "moved",
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_01/CoalBucket",
+      "position": [
+        -2435.27954,
+        -412.895416,
+        -1918.98792
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "hierarchy": "In-Scene Objects/索道群/索道移动管理",
+  "oldRoutePoints": 1250,
+  "routePoints": 1250,
+  "oldRouteLength": 2141.439,
+  "routeLength": 2141.52148,
+  "bucketCount": 12,
+  "automaticStart": false,
+  "speed": 2.5,
+  "buckets": [
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_01/CoalBucket",
+      "position": [
+        -2430.30054,
+        -416.979736,
+        -1935.01831
+      ],
+      "routeOffset": 0.00126859185
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket",
+      "position": [
+        -2456.99854,
+        -389.293854,
+        -1849.06921
+      ],
+      "routeOffset": 0.00128173828
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket (1)",
+      "position": [
+        -2414.04272,
+        -420.599243,
+        -1973.87769
+      ],
+      "routeOffset": 0.0002746582
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_03/CoalBucket",
+      "position": [
+        -2484.65674,
+        -351.991943,
+        -1755.68933
+      ],
+      "routeOffset": 0.000696576666
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_04/CoalBucket",
+      "position": [
+        -2507.65186,
+        -311.831268,
+        -1591.53345
+      ],
+      "routeOffset": 0.001409106
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_05/CoalBucket",
+      "position": [
+        -2526.75024,
+        -311.163757,
+        -1474.63477
+      ],
+      "routeOffset": 0.000742524746
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_06/CoalBucket",
+      "position": [
+        -2619.988,
+        -287.603973,
+        -1353.851
+      ],
+      "routeOffset": 0.00180053711
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_07/CoalBucket",
+      "position": [
+        -2671.93384,
+        -279.2611,
+        -1232.52014
+      ],
+      "routeOffset": 0.00150033552
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_08/CoalBucket",
+      "position": [
+        -2673.00513,
+        -256.424744,
+        -1113.30688
+      ],
+      "routeOffset": 0.000496790162
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (1)",
+      "position": [
+        -2672.79419,
+        -244.561768,
+        -1087.25635
+      ],
+      "routeOffset": 0.000195407847
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (2)",
+      "position": [
+        -2677.55835,
+        -227.699188,
+        -1054.85767
+      ],
+      "routeOffset": 0.0005214846
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach",
+      "position": [
+        -2685.24487,
+        -213.1554,
+        -1030.07935
+      ],
+      "routeOffset": 0.000207541976
+    }
+  ]
+}

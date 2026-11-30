@@ -1,0 +1,113 @@
+{
+  "station": "In-Scene Objects/索道群/站房/CablewaySummitStation",
+  "stationPosition": [
+    -2684.47583,
+    -213.765442,
+    -1021.56274
+  ],
+  "stationYaw": 351.634216,
+  "removedTransforms": 20,
+  "movedTransforms": 43,
+  "added": [
+    "In-game UI Root/CameraKeyHintUIRoot/Hints/Row_V/LabelGroup/Label/TMP SubMeshUI [Imprima 400 SDF - Pickup Underlay + LiberationSans SDF Atlas]",
+    "In-game UI Root/MainMenuUIRoot/MenuPresentation/Newspaper/Spread/leadColumn1/TMP SubMeshUI [Spread Fangsong SDF Material]",
+    "In-game UI Root/MainMenuUIRoot/MenuPresentation/Newspaper/Spread/toolsColumn1/TMP SubMeshUI [Spread Fangsong SDF Material]",
+    "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (1)",
+    "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (2)"
+  ],
+  "unexpectedSceneChanges": [
+    "Missing In-game UI Root/CameraKeyHintUIRoot/Hints/Row_V/LabelGroup/Label/TMP SubMeshUI [Imprima 400 SDF - Pickup Underlay + LiberationSans SDF Atlas]",
+    "Missing In-game UI Root/MainMenuUIRoot/MenuPresentation/Newspaper/Spread/leadColumn1/TMP SubMeshUI [Spread Fangsong SDF Material]",
+    "Missing In-game UI Root/MainMenuUIRoot/MenuPresentation/Newspaper/Spread/toolsColumn1/TMP SubMeshUI [Spread Fangsong SDF Material]"
+  ],
+  "towers": [
+    "CablewayTower_01",
+    "CablewayTower_02",
+    "CablewayTower_03",
+    "CablewayTower_04",
+    "CablewayTower_05",
+    "CablewayTower_06",
+    "CablewayTower_07",
+    "CablewayTower_08"
+  ],
+  "bucketMeshesInScene": 12,
+  "boundBuckets": [
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_01/CoalBucket",
+      "routeOffset": 0.00126859185
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket",
+      "routeOffset": 0.00128173828
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_02/CoalBucket (1)",
+      "routeOffset": 0.000244140625
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_03/CoalBucket",
+      "routeOffset": 0.000696576666
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_04/CoalBucket",
+      "routeOffset": 0.001409106
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_05/CoalBucket",
+      "routeOffset": 0.000742524746
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_06/CoalBucket",
+      "routeOffset": 0.00180053711
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_07/CoalBucket",
+      "routeOffset": 0.00150033552
+    },
+    {
+      "path": "In-Scene Objects/索道群/塔架/CablewayTower_08/CoalBucket",
+      "routeOffset": 0.000496790162
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (1)",
+      "routeOffset": 0.0002962721
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach (2)",
+      "routeOffset": 0.000507225632
+    },
+    {
+      "path": "In-Scene Objects/索道群/站房/CablewaySummitStation/CoalBucket_Approach",
+      "routeOffset": 0.000207541976
+    }
+  ],
+  "missingScripts": 0,
+  "terrainAssetsChecked": 60,
+  "terrainChanges": [],
+  "badAssets": [],
+  "cables": [
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_0.asset",
+      "vertexCount": 5296,
+      "rollerErrors": [
+        0.000185631186,
+        0.000123020291,
+        0.000123020291
+      ]
+    },
+    {
+      "asset": "Assets/TerrainData/SheepRangeDEM/Cable_1.asset",
+      "vertexCount": 4720,
+      "rollerErrors": [
+        0.0001258272,
+        0.0005217078,
+        0.000183740151
+      ]
+    }
+  ],
+  "summitJoinDistance": 0.000244140625,
+  "foothillJoinDistance": 0.000122070313,
+  "routePoints": 1250,
+  "sceneSaved": true,
+  "playModeRun": false
+}
