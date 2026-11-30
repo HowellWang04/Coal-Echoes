@@ -19,9 +19,9 @@
 - 画的是 `In-Scene Objects/室内空间/207`，房间的做法见 `Docs/Specs/Levels/level-two-spec.md` 的 207 室一节，对象名和层级见 `../../Room207/CLAUDE.md`。
 - 房间横放，门在左、窗在右，是玩家从门口走向窗下抽屉的方向；屋里面向窗户时的左侧在图的上方。
 - 207 的家具、门窗、灯或截图改了，先重跑导出脚本和 `../../Room207/Scripts/render-previews.cs`，再跑画图脚本。
-- 作品集 Figma 文件是“王冠豪-总排版”，项目一页面。Level design 在 `Frame 15`（节点 `641:547`）的右半边：新版是放在里面的画框 `Level design (Room 207)`（节点 `688:101`），标题和旧版一样从 x 1057 起；上一版光分三层画的 `Level design (Room 207, layered light)`（节点 `679:49`）隐藏在同一位置；旧版的标题、平面图组 `Group 6`、标签、Goals、图例和两张截图（`641:606`、`641:607`、`641:639` 到 `641:650`）都隐藏着没删，要换回来就重新显示它们、隐藏新画框。
-- `push_to_figma.py` 每次在 `Frame 15` 右侧新建一个画框，不会自己替换；重推后要手动把新画框移进 `Frame 15`、删掉或隐藏上一版。
-- 推送到 Figma 要先用 Figma 桌面版打开那个文件、运行开发插件 Figwright（显示 Connected），再 `node figwright-bridge.mjs` 起桥接，然后跑 `push_to_figma.py`。Figwright 只配在 `~/.codex/config.toml` 里，Claude Code 的配置里没有。
+- 作品集 Figma 文件是“王冠豪-总排版”，项目一页面。Level design 在 `05 Gameplay and Level Design`（节点 `641:547`）的右半边：新版是放在里面的画框 `Level design (Room 207)`（节点 `688:101`），标题从 x 1057 起；旧版和光分三层的上一版都已删除，要找回用 Figma 的版本历史。两张截图节点名是 `5.5 Room 207 Eye from Door` 和 `5.6 Room 207 Eye on Drawer`（节点 `688:148`、`688:149`）。总排版页面里的 `CE · 05 / Gameplay and Room 207`（节点 `1051:457`）是这一页排好版的副本，同名的两张截图是节点 `1051:571` 和 `1051:572`；重拍截图后用 `set_image_fill` 把两处都换掉。
+- `push_to_figma.py` 每次在 `05 Gameplay and Level Design` 右侧新建一个画框，不会自己替换；重推后要手动把新画框移进 `05 Gameplay and Level Design`、删掉上一版，图片按 `Docs/ai-rules/portfolio-figma-naming-rules.md` 命名。
+- 推送到 Figma 要先用 Figma 桌面版打开那个文件、运行开发插件 Figwright（显示 Connected），再 `node figwright-bridge.mjs` 起桥接，然后跑 `push_to_figma.py`。Claude Code 也能直接用 Figwright 的 MCP 工具，不必起桥接。
 
 ## 注意
 
