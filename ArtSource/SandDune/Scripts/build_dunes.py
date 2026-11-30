@@ -24,17 +24,19 @@ DRIFT = 0.9  # extra height where sand banks up against a wall
 DRIFT_FALL = 1.8
 
 # solids: building footprints (u0, u1, v0, v1) cut out of the sand. Their faces get a skirt, so windows show sand.
+# A fifth value sets how much sand banks up against that building instead of DRIFT.
 # ends: (side, v, slope) where the sand runs out past the buildings or over a wall into open ground.
 # The factory walls are not solids: the side dunes bury them (top at 3.68 m) and spill down the outside.
 DUNES = {
     'SandDune_MainRoad': dict(
         seed=5, origin=(30.0, -3.6), domain=((17.0, 50.0), (-18.0, 13.0)),
-        crest=29.6, bow=1.6, bow_span=(-11.65, 4.5), height=4.9,
+        crest=29.6, bow=1.6, bow_span=(-11.65, 4.5),
+        arch=(-3.4, 5.4, 0.28, 0.13, 2.5),  # round top over the road, falling lowest to the concrete house on the left
         slip=math.tan(math.radians(42)), crest_round=1.2,  # steeper than repose and a sharper crest, so it reads as unclimbable
-        solids=[(24.43, 34.53, 4.5, 99.0),  # WorkersDormitory, road-side gable at v 4.45
-                (-99.0, 24.5, -99.0, -10.9),  # SM_ConcreteHouse_Pack_2_C_4
-                (26.8, 43.8, -99.0, -11.65)],  # SM_ConcreteHouse_Pack_2_C_2
-        ends=[(-1, -11.0, 0.9), (1, 4.5, 0.6)],
+        solids=[(24.43, 34.53, 4.5, 99.0, 0.5),  # WorkersDormitory, road-side gable at v 4.45
+                (-99.0, 24.5, -99.0, -10.9, 2.0),  # SM_ConcreteHouse_Pack_2_C_4, banks enough sand to fill the alley
+                (26.8, 43.8, -99.0, -11.65, 0.0)],  # SM_ConcreteHouse_Pack_2_C_2, no drift, so no shoulder at the low end
+        ends=[(-1, -11.0, 0.4), (1, 4.5, 0.6)],
     ),
     # Between the concrete houses and the left factory wall (inner face v -44.69, outer -45.19).
     'SandDune_Left': dict(
@@ -84,8 +86,15 @@ def surface(u, v, cfg):
     lo, hi = cfg['bow_span']
     t = min(max((v - lo) / (hi - lo), 0.0), 1.0)
     crest = cfg['crest'] - cfg['bow'] * math.sin(math.pi * t) + 1.0 * noise.noise(Vector((v * 0.1, 2.1, seed)))
-    height = cfg['height'] + 0.45 * noise.noise(Vector((v * 0.15, 7.3, seed)))
-    height += DRIFT * max(math.exp(-rect_distance(u, v, r) / DRIFT_FALL) for r in cfg['solids'])
+    if 'arch' in cfg:
+        # A smooth arch instead of a noisy level top: its peak, and how fast each side falls away (m per m) once
+        # it is `rounding` metres past the peak.
+        peak_v, peak, left, right, rounding = cfg['arch']
+        dv = v - peak_v
+        height = peak - (left if dv < 0 else right) * (math.hypot(dv, rounding) - rounding)
+    else:
+        height = cfg['height'] + 0.45 * noise.noise(Vector((v * 0.15, 7.3, seed)))
+    height += max((r[4] if len(r) > 4 else DRIFT) * math.exp(-rect_distance(u, v, r) / DRIFT_FALL) for r in cfg['solids'])
     d = u - crest
     h = smin(height + d * cfg.get('slip', SLIP), height - d * cfg.get('stoss', STOSS), cfg.get('crest_round', CREST_ROUND))
     for side, edge, slope in cfg['ends']:

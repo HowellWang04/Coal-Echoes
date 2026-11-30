@@ -1,11 +1,16 @@
-"""Export each dune as one FBX at its origin with LOD0 to LOD2; Unity builds the LODGroup from the suffixes."""
+"""Export each dune as one FBX at its origin with LOD0 to LOD2; Unity builds the LODGroup from the suffixes.
+
+Names given after `--` on the Blender command line export only those dunes."""
 import bpy
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(r'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\ArtSource\SandDune')
 UNITY = Path(r'D:\Development\Game Dev\Project\Grad App Project\Coal Echoes\Assets\Art Resources\Environment\SandDune')
-NAMES = ['SandDune_MainRoad', 'SandDune_Left', 'SandDune_Right']
+NAMES = ['SandDune_MainRoad', 'SandDune_Left', 'SandDune_Right', 'SandDune_DormYard']
+if '--' in sys.argv:
+    NAMES = sys.argv[sys.argv.index('--') + 1:]
 RATIOS = [1.0, 0.3, 0.08]
 
 coll = bpy.data.collections['SandDunes']

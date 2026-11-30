@@ -10,7 +10,7 @@
 - `route.py`：在本目录下运行，定两条路的控制点和宽度，按坡度上限 20 度用最小二乘算两段上坡的纵断面，换算成 0.25 米网格的高度改动；输出 `route.json`、`grading.json` 和 `route-plan.png`（整平前后的坡度图）。需要 numpy、scipy、matplotlib。
 - `apply.cs`：按 `route.json` 在 `工厂支路` 下建两条路，可重复执行，重跑会替换这两条，不保存场景。
 - `grade.cs`：按 `grading.json` 改高度源和地形，带 `apply` 开关，先用 false 干跑。
-- `Previews/`：`request-top.webp` 是用户画线的原图；`before-*`、`after-*` 是改前改后的同机位俯视、站房近景和眼高视角。
+- `Previews/`：`request-top.webp` 是用户画线的原图；`before-*`、`after-*` 是改前改后的同机位俯视、站房近景和眼高视角；`level3-spawn-eye.jpg` 是第三关落点 `Main Road End Spawn`（坡脚分叉点）的眼高视角。
 - 脚本都通过 Unity MCP 的 execute_code 运行。
 
 ## 与其他部分的关系
