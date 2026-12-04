@@ -37,7 +37,19 @@
  │   └── Plugins/                   DOTween、MapMagic、TextMesh Pro
  ├── ArtSource/                     美术源文件，主要是 Blender 工程（.blend）和 Python 建模、贴图脚本
  ├── TerrainReferences/             真实地形高度图和导入记录
- ├── Docs/                          设计文档、剧本、游戏文本、关卡和系统 Spec、技术栈
++├── Docs/                          人类接口：我的设计全部先写在这里，里面的内容由我全局把控
+ │   ├── design.md                  设计文档：关卡、键位、系统组成、关卡流程，给人阅读
+ │   ├── script.md                  剧本：按场次写玩家从打开游戏到结尾经历的事情
+ │   ├── game-text.md               按出现顺序汇总游戏里的全部文字，供通读
+ │   ├── art-resources.md           按关卡列要做的美术资源和用途
+ │   ├── sound-effects.md           按关卡列要做的音效、环境声和用途
+ │   ├── json-*.md                  外公日记、内心独白、任务提示、过场文字的可改正文，游戏用的 JSON 由它们生成
+ │   ├── Specs/
+ │   │   ├── Levels/                每关一份 Spec，对照设计文档列出已实现、未实现和待确认的内容
+ │   │   └── Systems/               跨关卡系统的 Spec：回响、回响取景提示、月光、相机音效、UI 音效
+ │   ├── ai-rules/                  给 AI 助手的规则，写明上面每份文档该怎么改；单独放，文档正文里不写给 AI 的说明
+ │   ├── References/                Spec 用到的参考图
+ │   └── tech-stack.*.md            引擎、插件、地形与美术工具，中英文各一份
  ├── ReadmeBackup/                  改写前的旧 README 备份
  ├── AGENTS.md                      给 AI 助手的工作规则（Codex 读取）
  ├── CLAUDE.md                      引用 AGENTS.md（供 Claude Code 读取）

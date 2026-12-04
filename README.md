@@ -37,7 +37,19 @@ Open with Unity 6000.4.6f1. The main scene, and the only scene in the build list
  │   └── Plugins/                   DOTween, MapMagic, TextMesh Pro
  ├── ArtSource/                     Art source files, mainly Blender projects (.blend) and Python modeling and texture scripts
  ├── TerrainReferences/             Real-world heightmaps and import notes
- ├── Docs/                          Design doc, script, game text, level and system specs, tech stack
++├── Docs/                          The human interface: I write every design here first and keep all of its contents under my control
+ │   ├── design.md                  Design doc: levels, controls, systems and level flow, written for people to read
+ │   ├── script.md                  Script: the story scene by scene, from opening the game to the ending
+ │   ├── game-text.md               Every line of in-game text in the order it appears, for reading straight through
+ │   ├── art-resources.md           Art assets to make for each level and what they are for
+ │   ├── sound-effects.md           Sound effects and ambience to make for each level and what they are for
+ │   ├── json-*.md                  Editable text of grandpa's diary, inner monologue, hints and cutscenes; the game's JSON is generated from these
+ │   ├── Specs/
+ │   │   ├── Levels/                One spec per level, checked against the design doc: what is built, what is not, what is still open
+ │   │   └── Systems/               Specs for systems that span levels: echoes, echo targeting, moonlight, camera sound, UI sound
+ │   ├── ai-rules/                  Rules for AI assistants on how to edit each doc above, kept apart so the docs hold no AI instructions
+ │   ├── References/                Reference images for the specs
+ │   └── tech-stack.*.md            Engine, plugins, terrain and art tools, in English and Chinese
  ├── ReadmeBackup/                  Backup of the README before it was rewritten
  ├── AGENTS.md                      Working rules for AI assistants (read by Codex)
  ├── CLAUDE.md                      Imports AGENTS.md for Claude Code
