@@ -10,7 +10,7 @@ EditorUtility.CopySerialized(src.GetComponent<UnityEngine.Rendering.HighDefiniti
 cam.cullingMask &= ~(1 << LayerMask.NameToLayer("CameraModel"));
 cam.enabled = false;
 var shots = new (string name, int w, int h, float fov, Vector3 pos, Vector3 at)[] {
-("image131_gate_wide", 3728, 1775, 60f, new Vector3(-2214.88f, -429.3f, -1726.70f), new Vector3(-2229.69f, -427.8f, -1724.36f)),
+("image131_gate_wide", 3840, 1828, 60f, new Vector3(-2214.88f, -429.3f, -1726.70f), new Vector3(-2229.69f, -427.8f, -1724.36f)),
 ("image200_motorcycle", 2828, 1386, 60f, new Vector3(-2217.73f, -429.7f, -1727.07f), new Vector3(-2232.71f, -430.1f, -1726.29f)),
 ("6.21_Build_Wall_Posters", 2980, 1440, 80f, new Vector3(-2221.83f, -429.2f, -1732.78f), new Vector3(-2229.01f, -428.4f, -1729.63f)),
 ("image144_explore", 1549, 866, 62f, new Vector3(-2262f, -429.2f, -1757f), new Vector3(-2320f, -426f, -1830f)),

@@ -9,7 +9,7 @@
 - `render_gate_cover.cs`：Unity MCP `execute_code` 的一次性脚本，从离地约 0.6 米的低机位稍微仰着顺围墙看，海报、厂门和摩托车都在画面里，直接按封面 2200×600 的比例出图。
 - `render_gate_shots.cs`：同样的做法，按机位表渲染其余场景图。
 - `make_cover_newspaper.py`：把主菜单截图贴到一张三维网格纸上，中缝下凹、被风吹出波浪、右上和左下两个角卷起露出纸背，转好角度投影后放进开头 `BOX` 框住的摩托车上方，生成透明底的 `Renders/1.2_Cover_Newspaper.png` 和叠好的 `cover_newspaper_preview`；弯曲、卷角、转角和光照都是开头的常量，坐标是封面 Frame 的像素，参数是一张主菜单截图，现在的报纸用的是拍 13.2 时 Play Mode 截的 4K 主菜单，原图没进仓库，重做时用 `../GameScreenshots/Renders/13.2_Newspaper_Menu.png` 或重拍一张。
-- `Renders/`：用在 Figma 里的图和 Figma 节点同名，见 `Docs/ai-rules/portfolio-figma-naming-rules.md`。`1.1_Cover_Gate_Posters` 是第一页封面，`1.2_Cover_Newspaper` 是叠在它上面的报纸，`4.1_Curve_Gate` 是情绪曲线第一个节点，`13.6_Mountain_Road_Map` 是 207 里拿起山路图、开着翻译、浮窗停在约定那句话上的 Play Mode 截图，拍法见 `../GameScreenshots/CLAUDE.md`，`6.21_Build_Wall_Posters` 是沿围墙看，海报在近处、厂门在远处。没用在 Figma 里的保留原名：`menu_newspaper_before` 是去沙尘前的主菜单，`image149_handheld`、`image144_explore`、`image150_diary` 是情绪曲线旧版的三张，`image131_gate_wide` 是厂门全景，个人网站 Coal Echoes 页的背景和完整游玩视频封面 `hero-gate.webp` 是它缩到 2400 宽的 WebP，`image200_motorcycle` 是摩托车在前景、海报和厂门在后面。
+- `Renders/`：用在 Figma 里的图和 Figma 节点同名，见 `Docs/ai-rules/portfolio-figma-naming-rules.md`。`1.1_Cover_Gate_Posters` 是第一页封面，`1.2_Cover_Newspaper` 是叠在它上面的报纸，`4.1_Curve_Gate` 是情绪曲线第一个节点，`13.6_Mountain_Road_Map` 是 207 里拿起山路图、开着翻译、浮窗停在约定那句话上的 Play Mode 截图，拍法见 `../GameScreenshots/CLAUDE.md`，`6.21_Build_Wall_Posters` 是沿围墙看，海报在近处、厂门在远处。没用在 Figma 里的保留原名：`menu_newspaper_before` 是去沙尘前的主菜单，`image149_handheld`、`image144_explore`、`image150_diary` 是情绪曲线旧版的三张，`image131_gate_wide` 是厂门全景，个人网站 Coal Echoes 页的背景和完整游玩视频封面 `hero-gate.webp` 是它原尺寸 3840 宽转成的 WebP（质量 88），尺寸不缩是为了高分屏上不糊，`image200_motorcycle` 是摩托车在前景、海报和厂门在后面。
 
 ## 与其他部分的关系
 
