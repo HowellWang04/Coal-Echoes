@@ -2,6 +2,15 @@
 
 [English](README.md) | 中文
 
+> [!TIP]
+> **▶ 完整实机流程**可以在[我的作品集](https://guanhao.me/portfolio/coal-echoes#playthrough)或 [YouTube](https://www.youtube.com/watch?v=k3aY5A1Cb9Y) 观看。
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=k3aY5A1Cb9Y">
+    <img src="https://img.youtube.com/vi/k3aY5A1Cb9Y/maxresdefault.jpg" alt="煤火回声完整实机流程 YouTube 视频" width="720">
+  </a>
+</p>
+
 煤火回声是一款第一人称叙事探索游戏。主角带着已故外公的日记和一张旧合照，回到中国西北一座废弃的洗煤厂。
 
 主角拍下过去留下的痕迹，做一本手账，坐上旧的运煤索道去到山脊。外公当年和工友约好要在那里一起看全厂的灯火，最后没能成行。

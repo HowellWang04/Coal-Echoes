@@ -2,6 +2,15 @@
 
 English | [中文](README.zh-CN.md)
 
+> [!TIP]
+> **▶ Watch the full playthrough** on [my portfolio](https://guanhao.me/portfolio/coal-echoes#playthrough) or on [YouTube](https://www.youtube.com/watch?v=k3aY5A1Cb9Y).
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=k3aY5A1Cb9Y">
+    <img src="https://img.youtube.com/vi/k3aY5A1Cb9Y/maxresdefault.jpg" alt="Coal Echoes full playthrough on YouTube" width="720">
+  </a>
+</p>
+
 Coal Echoes is a narrative exploration game played in first person. Carrying their late grandfather’s diary and an old group photo, the protagonist returns to an abandoned coal washing plant in northwest China.
 
 The protagonist photographs traces of the past, keeps a scrapbook, and rides the old coal ropeway up to the ridge where the grandfather and his coworker had planned to watch the plant’s lights, a trip they never made.
