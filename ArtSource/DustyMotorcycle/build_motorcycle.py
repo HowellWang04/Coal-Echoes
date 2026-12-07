@@ -361,6 +361,9 @@ for x in (-.93,-1.00,-1.07,-1.12):
 box('TailLampHousing',(-.955,0,.782),(.065,.12,.075),'Black_Frame',.01)
 box('Red_TailLens',(-.994,0,.785),(.018,.102,.052),'Tail_Red',.008)
 box('RearPlate',(-1.014,0,.675),(.008,.168,.087),'Warm_Ivory',.004)
+# Cross tube joins the two top rail ends and carries the lamp; a flat bracket hangs the plate under it.
+rod('TailLampCrossTube',(-.912,-.108,.79),(-.912,.108,.79),.016,'Black_Frame',16)
+box('PlateBracket',(-.993,0,.7275),(.036,.06,.055),'Black_Frame',.004)
 
 # Small luggage box on the rear rack, with a separate lid seam, latch and straps.
 box('StorageBox',(-1.055,0,.990),(.29,.34,.192),'Old_Olive_Storage',.018)

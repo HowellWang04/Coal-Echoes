@@ -6,7 +6,7 @@
 
 ## 内容
 
-- `build_motorcycle.py`：在 Blender 5.2 里生成模型并烘焙 4096 贴图，`build.log` 是运行输出，`Motorcycle_Packed.bake.png` 是烘焙图集。
+- `build_motorcycle.py`：在 Blender 5.3 里生成模型并烘焙 4096 贴图，`build.log` 是运行输出，`Motorcycle_Packed.bake.png` 是烘焙图集。
 - `Dusty_Red_Motorcycle.blend`：可编辑模型和摄影棚预览，摄影棚不导出。`Dusty_Red_Motorcycle.glb`：交换文件。
 - `ImportMotorcycle.cs`、`PlaceMotorcycle.cs`：Unity CLI eval 的一次性编辑器代码，前者设 HDRP 材质和预制体并保留日记拾取配置，后者把实例放到玩家左前方。
 - `asset_report.json`、`unity_validation.json`：模型统计和场景里的坐标与检查。
