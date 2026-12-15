@@ -13,7 +13,7 @@ English | [中文](README.zh-CN.md)
 
 Coal Echoes is a narrative exploration game played in first person. Carrying their late grandfather’s diary and an old group photo, the protagonist returns to an abandoned coal washing plant in northwest China.
 
-The protagonist photographs traces of the past, keeps a scrapbook, and rides the old coal ropeway up to the ridge where the grandfather and his coworker had planned to watch the plant’s lights, a trip they never made.
+The protagonist photographs traces of the past, keeps a scrapbook, and rides the old coal cableway up to the ridge where the grandfather and his coworker had planned to watch the plant’s lights, a trip they never made.
 
 The ending does not bring the lights back. The plant has gone quiet, and the mountain has taken it in under the moon and the wind. That peace does not erase the people who left. They were here. The protagonist sees what remains, remembers it, and carries it home for the next generation.
 
