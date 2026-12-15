@@ -21,6 +21,15 @@ Coal Echoes is a quiet remembrance of the ordinary people who spent decades work
 
 Keywords: Narrative Exploration · Photography · Scrapbook · Grandfather's Diary · Coal Industry · Industrial Heritage · Northwest China · Family Memory
 
+## Authorship, AI use and third-party assets
+
+Coal Echoes is a solo project. I designed the levels and systems and wrote the story.
+
+- **Writing.** I wrote the original Chinese drafts of the story and all in-game text, including the grandfather's diary, the inner monologue, the cutscene text, the ending and the scrapbook notes. For the English text in the game, AI helped turn my drafts into natural English grammar and phrasing. I then reviewed each line and went back and forth with the AI until the wording carried the tone I intended.
+- **AI-assisted development.** I used Claude Code and Codex as development assistants, guided by the rules and specs I maintain in `AGENTS.md` and `Docs/`. They draft code and the Blender scripts that generate my own model designs, regenerate the game's JSON files from the text docs, and carry out edits I direct. I review every change. Commits marked `Co-Authored-By: Claude` are edits made this way.
+- **AI-generated images.** The concept images for the cableway tower and the early newspaper menu, and the newsprint paper texture of the main menu, were made with an image generator. The clean dormitory textures in the main menu transition were made by editing textures from the Industrial Harbour pack with an image generator.
+- **Third-party assets.** The plant and terrain use the scene asset packs, terrain textures, fonts and HDRI listed in the [tech stack](Docs/tech-stack.en.md). The four music tracks are CC0 pieces from Freesound by txirimiri and Andrewkn. Sound effects are CC0 recordings from Freesound and recordings from the Sonniss GDC bundles, cut and mixed with the scripts in `ArtSource/`.
+
 ## Opening the project
 
 Open with Unity 6000.4.6f1. The main scene, and the only scene in the build list, is `Assets/Scenes/Main Game Scene.unity`.
