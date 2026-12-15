@@ -226,7 +226,7 @@ New Echo Discovered
 **拍照后手账文字**
 
 > Tried to match the angle of your photo. Close enough.
-> The gate is chained now, and sand has drifted in where you all stood.
+> The banner is gone, the gate is chained, and the wind is full of sand.
 
 ### 门卫室　值班记录本
 

@@ -146,7 +146,7 @@ gate = Image.open(HERE / 'Renders/gate_retake.png')
 road = Image.open(HERE / 'Renders/mountain_road_map.png')
 items = [  # photo, echo text, note layout, centre (canvas units in the crop), element rotation
     (group, None, None, (112, 112), 3.0),
-    (gate, "Tried to match the angle of your photo. Close enough.\nThe gate is chained now, and sand has drifted in where you all stood.", ('Below', 0.25, -4), (300, 94), -2.0),
+    (gate, "Tried to match the angle of your photo. Close enough.\nThe banner is gone, the gate is chained, and the wind is full of sand.", ('Below', 0.25, -4), (300, 94), -2.0),
     (road, "Jianguo's pencil. \"The night we are off, go up together.\"\nI put it back in the drawer. A photo is enough for me.", ('Below', 0.25, -4), (488, 102), 2.0),
 ]
 for photo, text, layout, (x, y), rot in items:
