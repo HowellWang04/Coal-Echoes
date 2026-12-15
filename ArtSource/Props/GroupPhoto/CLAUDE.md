@@ -31,3 +31,4 @@
 - 重拍机位要重新校时，在 Scene 视图对好画面后选中 `Group Photo Retake View` 执行 GameObject > Align With View，再把泛光圆圈挪到它正下方（贴花比地面高 0.4 米）；圆圈不会自动跟着走。重渲合照背景不会改重拍机位。
 - 相册缩略图不带透明通道，旧照不能做异形花边；合照不加相纸白边，相册和手账里只显示照片本身，相框由 UI 统一加。
 - HDRP 贴花的自发光只取贴图颜色、不看透明度，`RetakeCircle.mat` 的 Emissive Map 要用颜色已乘透明度的 `RetakeCircle_Emissive.png`；换成 `RetakeCircle.png` 会让整个投影方块发出淡橙色的光。
+- 合照里的路灯已换成和场景一致的木杆灯（2026 年 12 月 15 日）。`Background/gate_d16_y5_f42.png`、`GroupPhoto_Background_1920.png` 和 `Generated/group-photo-v2-composite.png` 是用 `Scripts/patch_street_lamps.py` 换过灯的版本，换灯前的原图在 `Background/LampPatch/before/`，`LampPatch/` 下五张是 `RenderLampPatch.cs` 渲的换灯素材。这次砖墙去污没有恢复，脚本里的 `_clean` 输入当时用的是未去污的原图，只为跑通，没有留下 `_clean` 文件；以后要重跑，先把两个 `_clean` 输入补齐。

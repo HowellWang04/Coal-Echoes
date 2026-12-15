@@ -1,0 +1,125 @@
+{
+  "assets": [
+    {
+      "name": "StreetLamp_Wood",
+      "min_xyz_m": [
+        -0.135,
+        -0.8,
+        -0.45
+      ],
+      "max_xyz_m": [
+        0.1918,
+        0.8,
+        8.435
+      ],
+      "triangles": 608,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "StreetLamp_Wood"
+      ]
+    },
+    {
+      "name": "StreetLamp_Metal",
+      "min_xyz_m": [
+        -0.214,
+        -1.359,
+        -0.45
+      ],
+      "max_xyz_m": [
+        0.3252,
+        0.71,
+        8.141
+      ],
+      "triangles": 13332,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "StreetLamp_Metal"
+      ]
+    },
+    {
+      "name": "StreetLamp_Bulb",
+      "min_xyz_m": [
+        -0.031,
+        -1.176,
+        6.249
+      ],
+      "max_xyz_m": [
+        0.031,
+        -1.114,
+        6.355
+      ],
+      "triangles": 356,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "StreetLamp_Glass"
+      ]
+    },
+    {
+      "name": "StreetLamp_Wire",
+      "min_xyz_m": [
+        -0.0719,
+        -1.1505,
+        6.4048
+      ],
+      "max_xyz_m": [
+        0.2142,
+        -0.1316,
+        8.1009
+      ],
+      "triangles": 6880,
+      "zero_area_faces": 0,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "StreetLamp_Wire"
+      ]
+    }
+  ],
+  "layout": {
+    "pole_top_m": 8.4,
+    "pole_buried_m": 0.45,
+    "pole_diameter_mm": [
+      270.0,
+      200.0
+    ],
+    "crossarm_centre_z_m": 7.95,
+    "shade_rim_z_m": 6.221,
+    "lamp_reach_m": 1.145,
+    "stub_top_m": 1.9,
+    "line_wire_points_unity_local": [
+      [
+        -0.1468,
+        8.1465,
+        -0.66
+      ],
+      [
+        -0.1468,
+        8.1465,
+        -0.24
+      ],
+      [
+        -0.1468,
+        8.1465,
+        0.24
+      ],
+      [
+        -0.1468,
+        8.1465,
+        0.66
+      ]
+    ]
+  },
+  "blender_version": "5.3.0",
+  "method": "Independent background Blender process, procedural timber, iron, enamel, porcelain and concrete baked in Cycles",
+  "unity_verified": false
+}
