@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BackpackItemDefinition
   itemId: lock_pick
   displayName: Lock Pick
-  usage: Grandpa's old lock pick. It can still open a simple door lock.
+  usage: Grandpa's old lock pick. Half the dorm borrowed it at some point. It still opens a simple door lock.
   icon: {fileID: 21300000, guid: d610332aa27c96349a5d0e13cd2f1dcd, type: 3}
   inspectPrefab: {fileID: 3931998125616948927, guid: fac5b691e47706049832bbbab478cc8c,
     type: 3}

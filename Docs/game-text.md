@@ -132,8 +132,8 @@ The Factory Gate
 **T1.4**
 
 □ Look at the Group Photo and arrange it
-　□ Switch to the Photo Album tab and add the Group Photo from the Photo Album to the Scrapbook
-　□ Switch to the Scrapbook tab, move the Group Photo into the Scrapbook and arrange your Scrapbook freely
+　□ Switch to the Photo Album tab, right-click the Group Photo and choose Add to Scrapbook
+　□ Switch to the Scrapbook tab and drag the Group Photo in. Right-drag to rotate, scroll to resize
 
 **T1.5**
 
@@ -202,7 +202,7 @@ New Echo Discovered
 
 | 物品        | 用途说明                                                       |
 | ----------- | -------------------------------------------------------------- |
-| Lock Pick   | Grandpa's old lock pick. It can still open a simple door lock. |
+| Lock Pick   | Grandpa's old lock pick. Half the dorm borrowed it at some point. It still opens a simple door lock. |
 | Bolt Cutter | Heavy cutters from the guardhouse, strong enough for a chain.  |
 
 ### 厂门外的宣传画

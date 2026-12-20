@@ -5,7 +5,7 @@
 | id | 触发时机 | 独白 | 中文意思 |
 | --- | --- | --- | --- |
 | M1.1 | 开场结束，开放操作 | Chained shut.<br>I’d better get Grandpa’s things off the bike first. | 锁着的。先把外公的东西从车上拿下来吧。 |
-| M1.2 | 从储物箱拿到 Lock Pick | Grandpa’s old lock pick.<br>He used to joke it could open any door in the plant. | 外公的旧撬锁工具，他以前总开玩笑说厂里哪扇门都打得开。 |
+| M1.2 | 从储物箱拿到 Lock Pick | Grandpa’s old lock pick.<br>Whenever someone in the dorm got locked out, they went to him. | 外公的旧撬锁工具。宿舍里谁把自己锁在门外，都会去找他。 |
 | M1.3 | 第一次打开 Player's Panel | Let me take a proper look at what Grandpa left.<br>His diary first. | 好好看看外公留下的东西吧。先看日记。 |
 | M1.4 | 出现读日记第一页的提示后，翻到日记第一页 | Hmm... | 嗯…… |
 | M1.5 | 点掉 M1.4，读完日记第一页 | So the photo was taken his first day here.<br>Let me take another look at it. | 这张照片原来是他进厂第一天拍的。再好好看看它吧。 |

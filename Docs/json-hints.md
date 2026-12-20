@@ -11,8 +11,8 @@
 | T1.2 |  | T1.2_open_panel |  | Press [Tab] to open the Player's Panel | 按 [Tab] 打开 Player's Panel |
 | T1.3 |  | T1.3_diary_first_page |  | Read the first page of Grandpa's Diary | 读一读 Grandpa's Diary 第一页 |
 | T1.4 |  | T1.4_group_photo |  | Look at the Group Photo and arrange it | 查看 Group Photo 并整理 Group Photo |
-| T1.4 |  | T1.4_add_to_scrapbook | T1.4_group_photo | Switch to the Photo Album tab and add the Group Photo from the Photo Album to the Scrapbook | 切换到 Photo Album Tab，把 Photo Album 里的 Group Photo 添加到 Scrapbook |
-| T1.4 |  | T1.4_place_in_scrapbook | T1.4_group_photo | Switch to the Scrapbook tab, move the Group Photo into the Scrapbook and arrange your Scrapbook freely | 切换到 Scrapbook Tab，移动 Group Photo 至 Scrapbook，自由整理你的 Scrapbook |
+| T1.4 |  | T1.4_add_to_scrapbook | T1.4_group_photo | Switch to the Photo Album tab, right-click the Group Photo and choose Add to Scrapbook | 切换到 Photo Album Tab，右键点击 Group Photo，选择 Add to Scrapbook |
+| T1.4 |  | T1.4_place_in_scrapbook | T1.4_group_photo | Switch to the Scrapbook tab and drag the Group Photo in. Right-drag to rotate, scroll to resize | 切换到 Scrapbook Tab，把 Group Photo 拖进去。右键拖动旋转，滚轮缩放 |
 | T1.5 |  | T1.5_retake_photo |  | Retake the Group Photo at the factory gate | 在工厂大门前重拍 Group Photo |
 | T1.5 |  | T1.5_close_panel | T1.5_retake_photo | Press [Tab] to close the Player's Panel | 按 [Tab] 关闭 Player's Panel |
 | T1.5 |  | T1.5_raise_camera | T1.5_retake_photo | Press [1] to raise the Camera | 按 [1] 举起 Camera |
