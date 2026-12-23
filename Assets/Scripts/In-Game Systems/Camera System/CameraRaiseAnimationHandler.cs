@@ -47,9 +47,11 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
     {
         CameraSoundPlayer.Play(CameraSound.Handle);
         if (current != null) StopCoroutine(current);
+        float fromWeight = HandheldFocusWeight;
         SetCameraModelVisible(true);
         current = StartCoroutine(AnimateRoutine(startLocalPosition, startLocalRotation, startLocalScale,
                                                 endLocalPosition,   endLocalRotation,   endLocalScale,
+                                                fromWeight, 1f,
                                                 hideOnComplete: false, onComplete));
     }
 
@@ -57,6 +59,7 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
     {
         CameraSoundPlayer.Play(CameraSound.Handle);
         if (current != null) StopCoroutine(current);
+        float fromWeight = HandheldFocusWeight;
         SetCameraModelVisible(true);
         hideCameraModelShadows();
         cameraModel.transform.localPosition    = endLocalPosition;
@@ -64,7 +67,17 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
         cameraModel.transform.localScale       = endLocalScale;
         current = StartCoroutine(AnimateRoutine(endLocalPosition, endLocalRotation, endLocalScale,
                                                 startLocalPosition, startLocalRotation, startLocalScale,
+                                                fromWeight, 0f,
                                                 hideOnComplete: true, onComplete));
+    }
+
+    // The handheld depth of field fades in and out with the raise and lower, starting from wherever it is, so the
+    // view doesn't jump when the camera comes up or goes away.
+    private float HandheldFocusWeight => handheldFocusVolume != null ? handheldFocusVolume.weight : 0f;
+
+    private void SetHandheldFocusWeight(float weight)
+    {
+        if (handheldFocusVolume != null) handheldFocusVolume.weight = weight;
     }
 
     public void SetCameraModelVisible(bool visible)
@@ -78,11 +91,13 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
     private IEnumerator AnimateRoutine(
         Vector3 fromPos, Vector3 fromRot, Vector3 fromScale,
         Vector3 toPos,   Vector3 toRot,   Vector3 toScale,
+        float fromWeight, float toWeight,
         bool hideOnComplete, Action onComplete)
     {
         cameraModel.transform.localPosition    = fromPos;
         cameraModel.transform.localEulerAngles = fromRot;
         cameraModel.transform.localScale       = fromScale;
+        SetHandheldFocusWeight(fromWeight);
         UpdateHandheldFocus();
 
         float elapsed = 0f;
@@ -94,6 +109,7 @@ public sealed class CameraRaiseAnimationHandler : MonoBehaviour
             cameraModel.transform.localPosition    = Vector3.Lerp(fromPos,   toPos,   t);
             cameraModel.transform.localEulerAngles = Vector3.Lerp(fromRot,   toRot,   t);
             cameraModel.transform.localScale       = Vector3.Lerp(fromScale, toScale, t);
+            SetHandheldFocusWeight(Mathf.Lerp(fromWeight, toWeight, t));
             UpdateHandheldFocus();
 
             yield return null;
