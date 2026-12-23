@@ -190,16 +190,12 @@ Start New Game 不重载场景，电机的 `ItemUsePoint` 回到没用过，`Ins
 
 文字已定，在[过场文字](../../json-cutscene-text.md)里，id 是 `ride_to_summit`，JSON 和游戏文本已同步。跳过和不跳过的玩家都在快到站时读这一段，读完画面亮起时吊斗还在路上、已是夜里，所以文字写天在路上黑下来，最后一句停在快到上站，接上画面里吊斗进站。山下没有灯这件事留给第四关站上山脊时再看，这里不说破。
 
-第二段借第五座塔架用上外公日记第三页 1983 年山洪那篇。日记一拿到就能翻全，第三关没有专门读它的一步，写在这里所有玩家都会读到。吊斗路过 5 号塔时不另弹独白，跳过的玩家看不到，独白还会把乘坐中的玩家定住。
+第一段借第五座塔架用上外公日记第三页 1983 年沙尘暴那篇。日记一拿到就能翻全，第三关没有专门读它的一步，写在这里所有玩家都会读到。吊斗路过 5 号塔时不另弹独白，跳过的玩家看不到，独白还会把乘坐中的玩家定住。
 
-1. The bucket climbed the line tower by tower, the opposite way the coal used to come down. I counted the towers the way Jianguo had marked them on his map.
-   （吊斗沿着缆线一座塔一座塔往上走，和当年煤运下来的方向相反。我照着建国在图上画的，一座一座数着塔架。）
-2. Past the fifth tower, I thought of the summer of '83. The flood had washed out its footing, the line had stopped, and Jianguo had put the map back in the drawer.
-   （过第五座塔时，我想起八三年夏天。山洪冲垮了它的地基，索道停了，建国又把图收回了抽屉。）
-3. Somewhere past the last tower, the sun went down behind the ridge, and the plant below slipped into the dusk.
-   （过了最后一座塔，太阳落到山脊后面，山下的厂区沉进了暮色里。）
-4. They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead.
-   （他们约的是夜里上山，来看灯。现在天黑了，上站就在前面。）
+1. Past the fifth tower, I thought of the spring of '83. A sandstorm had thrown the rope off it, the line had stopped, and Jianguo had put the map back in the drawer.
+   （过第五座塔时，我想起八三年春天。沙尘暴把缆绳刮脱了，索道停了，建国又把图收回了抽屉。）
+2. By the last tower, the sun was down. They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead.
+   （到最后一座塔时，太阳已经落山了。他们约的是夜里上山，来看灯。现在天黑了，上站就在前面。）
 
 ## 美术资源
 

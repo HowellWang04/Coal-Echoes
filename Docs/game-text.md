@@ -459,10 +459,8 @@ Hold to Skip
 
 坐吊斗快到山顶站时，或中途长按 Space 跳过时画面淡出，读法和进入宿舍过场相同；读完淡入时已是月夜，吊斗快到上站
 
-1. The bucket climbed the line tower by tower, the opposite way the coal used to come down. I counted the towers the way Jianguo had marked them on his map.
-2. Past the fifth tower, I thought of the summer of '83. The flood had washed out its footing, the line had stopped, and Jianguo had put the map back in the drawer.
-3. Somewhere past the last tower, the sun went down behind the ridge, and the plant below slipped into the dusk.
-4. They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead.
+1. Past the fifth tower, I thought of the spring of '83. A sandstorm had thrown the rope off it, the line had stopped, and Jianguo had put the map back in the drawer.
+2. By the last tower, the sun was down. They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead.
 
 ---
 
@@ -614,13 +612,13 @@ Next time, then.
 
 右半页
 
-**July 18, 1983**
+**April 18, 1983**
 
 I have not written in this book for a long time.
 
-Jianguo and I were both off on Saturday night. We had it all planned this time. But it had rained for three days by then, and the water coming down the north gully washed out the footing of the fifth tower. The cableway was stopped.
+Jianguo and I were both off on Saturday night. We had it all planned this time. But a sandstorm had been blowing for three days by then, and the wind threw the rope off the fifth tower. The cableway was stopped.
 
-They say it will run again after the rains.
+They say it will run again once the wind dies down and the rope is back on.
 
 Jianguo said once it runs, then. He took the map out of the drawer, looked at it a while, and put it back.
 

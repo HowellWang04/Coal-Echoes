@@ -19,7 +19,7 @@
 | markerId | 正文 |
 | --- | --- |
 | p03_body_01 | December 26, 1980<br><br>My girl is one year old today.<br><br>It was also the first night Jianguo and I were both off. Before I went home this morning, I told him I might not make it back by dark. He said go. The lights will still be there.<br><br>I did not make it back. She still will not let anyone but her mother hold her. My wife has not slept a full night in months. I could not leave her with all of it.<br><br>Next time, then. |
-| p03_body_02 | July 18, 1983<br><br>I have not written in this book for a long time.<br><br>Jianguo and I were both off on Saturday night. We had it all planned this time. But it had rained for three days by then, and the water coming down the north gully washed out the footing of the fifth tower. The cableway was stopped.<br><br>They say it will run again after the rains.<br><br>Jianguo said once it runs, then. He took the map out of the drawer, looked at it a while, and put it back. |
+| p03_body_02 | April 18, 1983<br><br>I have not written in this book for a long time.<br><br>Jianguo and I were both off on Saturday night. We had it all planned this time. But a sandstorm had been blowing for three days by then, and the wind threw the rope off the fifth tower. The cableway was stopped.<br><br>They say it will run again once the wind dies down and the rope is back on.<br><br>Jianguo said once it runs, then. He took the map out of the drawer, looked at it a while, and put it back. |
 
 ## p04 The Cableway Stops
 

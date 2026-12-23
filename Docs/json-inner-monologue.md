@@ -23,7 +23,7 @@
 | M2.2 | 走到宿舍入口 | Locked too.<br>Good thing I still have Grandpa’s lock pick. | 这里也锁着。还好外公的撬锁工具还在。 |
 | M2.3 | 读完进入宿舍的过场文字，来到 207 室 | Four beds, one table, one stove.<br>Just like he wrote. | 四张床，一张桌子，一个炉子。和他写的一样。 |
 | M2.4 | 看完山路图放回抽屉 | He said it would stay in the drawer until the night they went.<br>It’s still here. | 他说这张图要留在抽屉里，等到上山那晚。它还在这儿。 |
-| M2.5 | 拍下山路图 | The map stays where he left it.<br>I’ll go up there myself, Grandpa. | 图就留在他放的地方。我自己上去看看，外公。 |
+| M2.5 | 拍下山路图 | The map stays here.<br>I’ll go up there myself, Grandpa. | 图就留在这里。我自己上去看看，外公。 |
 
 ## 第三关　索道站始发站
 

@@ -18,10 +18,8 @@
 | --- | --- | --- | --- |
 | follow_map | 紧接着离开宿舍的过场，同一次黑屏里读，读完来到通往下站的小路坡脚、煤堆旁 | Behind the plant, I looked at the photo I had taken of Jianguo's map. His pencil line ran down the main road, all the way to the end. | 到了工厂后方，我看着拍下的那张建国的图。他的铅笔线沿着主路一直画到尽头。 |
 | follow_map |  | I followed it past the empty workshops. Where the road ran out, a small path turned off toward the lower station, just as he had drawn it. | 我顺着它走过一排空厂房。主路到头的地方，一条小路拐向索道下站，和他画的一样。 |
-| ride_to_summit | 坐吊斗快到山顶站时，或中途长按 Space 跳过；读完淡入时已是月夜，吊斗快到上站 | The bucket climbed the line tower by tower, the opposite way the coal used to come down. I counted the towers the way Jianguo had marked them on his map. | 吊斗沿着缆线一座塔一座塔往上走，和当年煤运下来的方向相反。我照着建国在图上画的，一座一座数着塔架。 |
-| ride_to_summit |  | Past the fifth tower, I thought of the summer of '83. The flood had washed out its footing, the line had stopped, and Jianguo had put the map back in the drawer. | 过第五座塔时，我想起八三年夏天。山洪冲垮了它的地基，索道停了，建国又把图收回了抽屉。 |
-| ride_to_summit |  | Somewhere past the last tower, the sun went down behind the ridge, and the plant below slipped into the dusk. | 过了最后一座塔，太阳落到山脊后面，山下的厂区沉进了暮色里。 |
-| ride_to_summit |  | They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead. | 他们约的是夜里上山，来看灯。现在天黑了，上站就在前面。 |
+| ride_to_summit | 坐吊斗快到山顶站时，或中途长按 Space 跳过；读完淡入时已是月夜，吊斗快到上站 | Past the fifth tower, I thought of the spring of '83. A sandstorm had thrown the rope off it, the line had stopped, and Jianguo had put the map back in the drawer. | 过第五座塔时，我想起八三年春天。沙尘暴把缆绳刮脱了，索道停了，建国又把图收回了抽屉。 |
+| ride_to_summit |  | By the last tower, the sun was down. They had planned to come up at night, to see the lights. It was night now, and the upper station was just ahead. | 到最后一座塔时，太阳已经落山了。他们约的是夜里上山，来看灯。现在天黑了，上站就在前面。 |
 
 ## 第四关　索道终点站
 
