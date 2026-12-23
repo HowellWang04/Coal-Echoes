@@ -1,4 +1,4 @@
-"""Draws the high-res TextArea frame, five themed scrapbook stickers and three ink stamps.
+"""Draws the high-res TextArea frame, six themed scrapbook stickers and three ink stamps.
 
 Usage: python -I draw_scrapbook_art.py <out_dir>
 """
@@ -346,6 +346,38 @@ def plant_stamp():
     finish(art, "Sticker_PlantStamp", die_cut=False)
 
 
+# ---------------------------------------------------------------- 6. bare stone ridges with a survey flag
+def stone_ridge():
+    art, d = new_layer()
+    circle(d, 690, 405, 82, (250, 226, 168, 255))  # low sun sitting on the far ridge
+
+    # far ridge, pale, sloping down at both ends
+    poly(d, [(130, 720), (215, 520), (290, 560), (400, 390), (500, 480), (600, 420), (700, 470), (800, 430), (870, 720)],
+         (226, 203, 159, 255))
+
+    # main ridge: bare rock lit from the west, so each peak's east face is in shade, falling to a spur at its foot
+    base = 790
+    ridge = [(110, base), (180, 650), (330, 420), (420, 530), (560, 270), (680, 500), (780, 405), (890, base)]
+    poly(d, ridge, RUST + (255,))
+    shade = (138, 86, 56, 255)
+    for (px, py), (vx, vy) in zip(ridge[1:-1], ridge[2:]):
+        if vy > py:  # a peak followed by the slope down to its valley
+            poly(d, [(px, py), (vx, vy), (vx - (vx - px) * 0.15, base), (px + (vx - px) * 0.25, base)], shade)
+
+    # foothills in front with a rounded foot, and two survey contour lines across them
+    foot = [(110 + t * 26, 830 + 45 * math.sin(math.pi * t / 30)) for t in range(31)]
+    poly(d, [(110, 800), (240, 715), (400, 765), (560, 695), (730, 775), (890, 725), (890, 830)] + foot[::-1], (101, 74, 52, 255))
+    for offset in (0, 30):
+        pts = [(175 + t * 22, 785 + offset - 18 * math.sin(t * 0.42) + 30 * math.sin(math.pi * t / 30)) for t in range(0, 31)]
+        thick(d, pts, 6, (226, 203, 159, 190))
+
+    # survey flag on the main summit
+    thick(d, [(560, 272), (560, 160)], 10, INK + (255,))
+    poly(d, [(565, 162), (650, 186), (565, 212)], RED + (255,))
+    circle(d, 560, 158, 9, INK + (255,))
+    finish(art, "Sticker_StoneRidge")
+
+
 # ---------------------------------------------------------------- ink stamp helpers
 SEAL_RED = (184, 52, 42)
 BLUE_BLACK = (50, 60, 88)
@@ -496,6 +528,7 @@ miner_helmet()
 ridge_night()
 enamel_mug()
 plant_stamp()
+stone_ridge()
 postmark_1980()
 plant_seal()
 cableway_tower()

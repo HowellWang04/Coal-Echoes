@@ -2,11 +2,11 @@
 
 ## 用途
 
-剪贴簿文本框框图、五张贴纸和三枚油墨印章的绘图脚本。贴纸按剧情画：索道吊斗、矿灯安全帽、山顶夜景徽章、搪瓷缸、洗煤厂邮票。印章是外公进厂那天的石炭井日期戳（1980.10.03）、中间画厂房烟囱剪影的石炭井洗煤厂公章、挂着吊斗的索道塔架章。
+剪贴簿文本框框图、六张贴纸和三枚油墨印章的绘图脚本。贴纸按剧情画：索道吊斗、矿灯安全帽、山顶夜景徽章、搪瓷缸、洗煤厂邮票、插着测量旗的石山。印章是外公进厂那天的石炭井日期戳（1980.10.03）、中间画厂房烟囱剪影的石炭井洗煤厂公章、挂着吊斗的索道塔架章。
 
 ## 内容
 
-- `Scripts/draw_scrapbook_art.py`：用 Pillow 程序化绘制，4 倍超采样后缩小。`python -I Scripts/draw_scrapbook_art.py <输出目录>` 输出 `TextArea.png`（1632 × 904），`Sticker_CablewayBucket.png`、`Sticker_MinerHelmet.png`、`Sticker_RidgeNight.png`、`Sticker_EnamelMug.png`、`Sticker_PlantStamp.png`，以及 `Stamp_Postmark1980.png`、`Stamp_PlantSeal.png`、`Stamp_CablewayTower.png`（各 1024 × 1024）。印章文字用 `Assets/Art Resources/UI/Fonts/Imprima 400.ttf`。
+- `Scripts/draw_scrapbook_art.py`：用 Pillow 程序化绘制，4 倍超采样后缩小。`python -I Scripts/draw_scrapbook_art.py <输出目录>` 输出 `TextArea.png`（1632 × 904），`Sticker_CablewayBucket.png`、`Sticker_MinerHelmet.png`、`Sticker_RidgeNight.png`、`Sticker_EnamelMug.png`、`Sticker_PlantStamp.png`、`Sticker_StoneRidge.png`，以及 `Stamp_Postmark1980.png`、`Stamp_PlantSeal.png`、`Stamp_CablewayTower.png`（各 1024 × 1024）。印章文字用 `Assets/Art Resources/UI/Fonts/Imprima 400.ttf`。
 
 ## 与其他部分的关系
 
