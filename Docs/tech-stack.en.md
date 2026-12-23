@@ -35,10 +35,13 @@
 - Logo: Python script using Pillow and fontTools to generate outlines and transparent images from fonts
 - Sky HDRI: Poly Haven Kloofendal 48d Partly Cloudy Pure Sky (CC0)
 
-## AI Collaboration
+## AI-Assisted Workflow
 
-- Claude Code (Claude Opus 5.5) and Codex (GPT 6 Astra, high reasoning) write code and docs, share the AGENTS.md rules and keep progress in repository docs so either can pick up the work
-- Unity MCP (CoplayDev/unity-mcp v10.2.0): AI edits scenes, Inspector values and asset references directly
+- Claude Code (Claude Opus 5.5) and Codex (GPT 6 Astra, high reasoning) are used as development assistants. I set the overall design, structure and specifications of the game myself, review each change and direct revisions until the result matches what I want
+- Both follow a shared rule set that I maintain: AGENTS.md, per-module Markdown files, and written specs for each level and system. Progress is kept in repository docs so either can pick up the work
+- Unity MCP (CoplayDev/unity-mcp v10.2.0) connects them to the Unity Editor for scenes, Inspector values and asset references
+- The models are my own designs. I iteratively prompt the assistants to write the Blender scripts that generate them
+- In areas new to me, such as shader programming and terrain processing, they walk me through the underlying concepts and draft first implementations, which I then study, modify and refine myself
 
 ## Version Control
 
