@@ -33,7 +33,8 @@
 | M3.2 | 走进索道下站 | The buckets are still hanging where they stopped.<br>If I can get this motor turning, they’ll go up again. | 吊斗还挂在它们停下的地方。要是能让这台电机转起来，它们就会再往上走。 |
 | M3.3 | 拿到 Oil Can | There’s still oil in it.<br>Maybe enough to free up that motor. | 里面还有油，也许够让那台电机松动。 |
 | M3.4 | 给电机上油，索道动起来 | It’s moving. Nobody ever cut the power.<br>The empty buckets are heading up, just like Jianguo said. | 动了，一直没人拉过闸。空吊斗往山上走了，和建国说的一样。 |
-| M3.5 | 坐吊斗上山，到半路 | Nothing but sand and bare hills, as far as I can see.<br>Not a soul left out here. | 放眼望去只有沙子和秃山。这里一个人也没有了。 |
+| M3.5 | 坐吊斗时第一次长按跳过，画面亮起后 | I can see the whole plant from up here.<br>Grandpa only ever saw it from down there. | 从这上面能看到整座厂。外公一直只从下面看过它。 |
+| M3.6 | 坐吊斗上山，到半路 | Nothing but sand and bare hills, as far as I can see.<br>Not a soul left out here. | 放眼望去只有沙子和秃山。这里一个人也没有了。 |
 
 ## 第四关　索道终点站
 

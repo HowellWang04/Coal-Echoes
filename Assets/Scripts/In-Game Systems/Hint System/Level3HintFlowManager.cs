@@ -12,7 +12,8 @@ using UnityEngine;
 // The cableway is started here once the motor has been used, never from the use point's onRestored, which runs while
 // the main menu is still up; the one check covers both the first oiling and Continue. Once the ride has reached the
 // summit, CablewayRideManager keeps the cableway stopped and it is not started again. The motor's coupling drum
-// turns while the cableway runs. Halfway up the ride M3.5 plays.
+// turns while the cableway runs. The first skip on the ride plays M3.5 at the
+// viewpoint it lands on, and halfway up M3.6 plays.
 public sealed class Level3HintFlowManager : MonoBehaviour
 {
     private const string LowerStationId = "lower_station";
@@ -98,7 +99,8 @@ public sealed class Level3HintFlowManager : MonoBehaviour
             monologue.Play("M3.3");
         }
 
-        if (cablewayRide.PastMidRide) monologue.Play("M3.5");
+        if (cablewayRide.SkippedToViewpoint) monologue.Play("M3.5");
+        if (cablewayRide.PastMidRide) monologue.Play("M3.6");
     }
 
     // Checked by position rather than trigger callbacks, the same way every other step is checked.

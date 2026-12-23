@@ -42,7 +42,7 @@ public sealed class CablewayRideManager : MonoBehaviour
     [SerializeField] private float promptHeight = 1f;
 
     [Header("Mid Ride")]
-    // How far short of the stop point the ride counts as halfway, where M3.5 looks out over the empty country.
+    // How far short of the stop point the ride counts as halfway, where M3.6 looks out over the empty country.
     // Nearer than the viewpoint, so a rider who skips there still gets the line, a little after the blink.
     [SerializeField] private float midRideDistance = 560f;
 
@@ -88,7 +88,8 @@ public sealed class CablewayRideManager : MonoBehaviour
     // For CablewaySound, which follows the ride rather than being called by it.
     public Stage CurrentStage => stage;
     public Transform RidingBucket => ridingBucket;
-    // For Level3HintFlowManager, which plays M3.5 on it.
+    // For Level3HintFlowManager, which plays M3.5 on the first once the blink has cleared, and M3.6 on the second.
+    public bool SkippedToViewpoint { get; private set; }
     public bool PastMidRide => stage == Stage.Riding && !blinking
         && cableway.DistanceUntil(ridingBucket, stopPoint.position) <= midRideDistance;
 
@@ -158,7 +159,13 @@ public sealed class CablewayRideManager : MonoBehaviour
         skipHeld = 0f;
         skipPrompt.Progress = 0f;
         skipPrompt.Visible = false;
-        cutscene.Blink(OnViewpointBlack, () => blinking = false);
+        cutscene.Blink(OnViewpointBlack, OnViewpointShown);
+    }
+
+    private void OnViewpointShown()
+    {
+        blinking = false;
+        SkippedToViewpoint = true;
     }
 
     // The cableway keeps running from here; only the travel jumps ahead.
