@@ -15,6 +15,8 @@ using UnityEngine.UI;
 // fades back in and onFinished is called. Input is locked throughout the way the main menu locks it,
 // and put back as it was before. Given several ids, their paragraphs are read on one after another
 // in the same black screen, such as leaving the dormitory straight into level 3's opening.
+// PlayUnderSky shows a cutscene over the scene instead, such as the ending on the ridge: the view tilts up to the sky
+// the way the opening's does, a dim veil stands in for the black, and the view comes back down as the veil lifts.
 public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
 {
     [Serializable]
@@ -55,6 +57,10 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
     private const float NormalSpeed = 32f;
     private const float AcceleratedSpeed = 128f;
     private const float TextFadeDuration = 0.35f;
+    // The opening's tilt to the sky and the veil its text sits on.
+    private const float SkyPitch = -65f;
+    private const float SkyTiltDuration = 1.5f;
+    private const float SkyVeilAlpha = 0.45f;
 
     private Phase phase;
     private float visibleCharacters;
@@ -64,6 +70,8 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
     private Tween backdropTween;
     private Tween textTween;
     private Tween arrowTween;
+    private Tween tiltTween;
+    private bool underSky;
 
     private bool previousAllowControl;
     private bool previousGameplayEnabled;
@@ -96,7 +104,13 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
     public void Play(string cutsceneId, Action onBlack, Action onFinished) =>
         Play(new[] { cutsceneId }, onBlack, onFinished);
 
-    public void Play(string[] cutsceneIds, Action onBlack, Action onFinished)
+    public void PlayUnderSky(string cutsceneId, Action onFinished) =>
+        Play(new[] { cutsceneId }, null, onFinished, true);
+
+    public void Play(string[] cutsceneIds, Action onBlack, Action onFinished) =>
+        Play(cutsceneIds, onBlack, onFinished, false);
+
+    private void Play(string[] cutsceneIds, Action onBlack, Action onFinished, bool skyView)
     {
         if (phase != Phase.Idle) return;
 
@@ -116,6 +130,7 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
         }
 
         phase = Phase.Transition;
+        underSky = skyView;
         LockInput();
         StartCoroutine(PlayCutscene(paragraphs.ToArray(), sources.ToArray(), onBlack, onFinished));
     }
@@ -128,8 +143,18 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
 
         backdrop.gameObject.SetActive(true);
         SetBackdropAlpha(0f);
-        backdropTween = backdrop.DOFade(1f, screenFadeDuration).SetEase(Ease.InOutSine).SetUpdate(true);
-        yield return backdropTween.WaitForCompletion(true);
+        float returnPitch = playerMovement.Pitch;
+        if (underSky)
+        {
+            backdropTween = backdrop.DOFade(SkyVeilAlpha, SkyTiltDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            tiltTween = playerMovement.TweenPitch(SkyPitch, SkyTiltDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            yield return tiltTween.WaitForCompletion(true);
+        }
+        else
+        {
+            backdropTween = backdrop.DOFade(1f, screenFadeDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            yield return backdropTween.WaitForCompletion(true);
+        }
         onBlack?.Invoke();
 
         // The cursor is free only on the black screen, to click the text.
@@ -157,8 +182,17 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
         Cursor.lockState = previousCursorLock;
         Cursor.visible = previousCursorVisible;
 
-        backdropTween = backdrop.DOFade(0f, screenFadeDuration).SetEase(Ease.InOutSine).SetUpdate(true);
-        yield return backdropTween.WaitForCompletion(true);
+        if (underSky)
+        {
+            backdropTween = backdrop.DOFade(0f, SkyTiltDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            tiltTween = playerMovement.TweenPitch(returnPitch, SkyTiltDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            yield return tiltTween.WaitForCompletion(true);
+        }
+        else
+        {
+            backdropTween = backdrop.DOFade(0f, screenFadeDuration).SetEase(Ease.InOutSine).SetUpdate(true);
+            yield return backdropTween.WaitForCompletion(true);
+        }
         backdrop.gameObject.SetActive(false);
 
         phase = Phase.Idle;
@@ -245,6 +279,7 @@ public sealed class CutsceneTextUI : MonoBehaviour, IPointerClickHandler
         backdropTween?.Kill();
         textTween?.Kill();
         arrowTween?.Kill();
+        tiltTween?.Kill();
         phase = Phase.Idle;
     }
 }

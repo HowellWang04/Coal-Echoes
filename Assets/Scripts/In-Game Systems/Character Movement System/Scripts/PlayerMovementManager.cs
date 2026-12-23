@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -208,6 +209,17 @@ namespace Controller.FinalCharacterController
 
             allowControl = value;
         }
+
+        public float Pitch => pitch;
+
+        // Tilts the view up or down without turning the body, for a cutscene that looks at the sky while control is
+        // off. The pitch kept here moves with it, so looking around picks up from wherever the tween leaves the view.
+        public Tween TweenPitch(float target, float duration) =>
+            DOTween.To(() => pitch, value =>
+            {
+                pitch = value;
+                playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }, target, duration);
 
         // Puts the player's feet on the target, facing its forward and looking level.
         // Yaw and pitch are kept here and the CharacterController pushes back a moved Transform,

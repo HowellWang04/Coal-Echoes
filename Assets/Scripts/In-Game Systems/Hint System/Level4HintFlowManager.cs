@@ -16,8 +16,8 @@ using UnityEngine;
 // M4.5, both from their onCaptured. T4.3_frame_dormitory and T4.3_focus_dormitory also tick here as the dormitory
 // is framed and brought into focus. T4.5 asks for both of those photos in the scrapbook: its subtasks tick once a
 // photo of each echo has been added to the scrapbook, and once one of each lies on a page.
-// Once every hint has shown and the Player's Panel is closed, the ending cutscene plays and fades back in on the
-// lookout, where the player may stay as long as they like. Reading it is recorded, so it plays once. From then on
+// Once every hint has shown and the Player's Panel is closed, the ending cutscene plays over the stars, the view
+// tilted up to the sky and back down after, on the lookout, where the player may stay as long as they like. Reading it is recorded, so it plays once. From then on
 // MainMenuReturnUI offers the way back to the main menu whenever the player is free to walk about.
 public sealed class Level4HintFlowManager : MonoBehaviour
 {
@@ -135,7 +135,7 @@ public sealed class Level4HintFlowManager : MonoBehaviour
         if (dormitorySharp) hintPopup.CompleteTask("T4.3_focus_dormitory");
 
         if (hintPopup.Finished && !playerPanel.IsOpen && !cutscene.IsPlaying && !GameProgress.IsUsed(EndingReadId))
-            cutscene.Play(EndingCutsceneId, null, () => GameProgress.MarkUsed(EndingReadId));
+            cutscene.PlayUnderSky(EndingCutsceneId, () => GameProgress.MarkUsed(EndingReadId));
 
         // Its hint sits where the camera's key hints do, so it stays away while the camera is up, like the skip hint.
         mainMenuReturn.Available = GameProgress.IsUsed(EndingReadId) && !cutscene.IsPlaying && !playerPanel.IsOpen
